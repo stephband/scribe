@@ -1,0 +1,27 @@
+# Giant Steps (B♭)
+0 meter 4/4
+0 key C
+
+0.00 sequence 1 0 1 transpose 0
+0.25 sequence 2 0 1 transpose 2
+1.25 sequence 3 0 1 transpose 4
+2.25 sequence 2 0 1 transpose 5
+3.25 sequence 2 0 1 transpose 7
+4.25 sequence 2 0 1 transpose 9
+5.25 sequence 3 0 1 transpose 11
+6.25 sequence 2 0 1 transpose 12
+
+#1 down
+0.00 note 60 ff 0.25
+
+#2 down
+0.00 note 62 ff 0.25
+0.25 note 61 mf 0.25
+0.50 note 59 f  0.25
+0.75 note 60 mp 0.25
+
+#3 up
+0.00 note 61 ff 0.25
+0.25 note 58 mf 0.25
+0.50 note 59 f  0.25
+0.75 note 60 mp 0.25
