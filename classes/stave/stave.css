@@ -341,7 +341,7 @@
     height: 1em;
 }
 
-.stave > .acci {
+.stave > music-acci {
     grid-row-end: span 1;
     align-self: center;
 }
@@ -443,3 +443,8 @@
     margin-right: 0;
     transform: translateX(-50%);
 }
+
+/* SMuFL bar repeat glyphs via ::before, keyed on count */
+music-barrepeat[count="1"]::before { content: '\E500'; }
+music-barrepeat[count="2"]::before { content: '\E501'; }
+music-barrepeat[count="4"]::before { content: '\E502'; }

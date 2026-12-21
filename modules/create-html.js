@@ -10,22 +10,6 @@ import config            from './config.js';
 
 const abs = Math.abs;
 
-const acciClasses = {
-    '2':  'acci acci-doublesharp',
-    '1':  'acci acci-sharp',
-    '0':  'acci acci-natural',
-    '-1': 'acci acci-flat',
-    '-2': 'acci acci-doubleflat'
-};
-
-const acciGlyphs = {
-    '2':  glyphs.acciDoubleSharp,
-    '1':  glyphs.acciSharp,
-    '0':  glyphs.acciNatural,
-    '-1': glyphs.acciFlat,
-    '-2': glyphs.acciDoubleFlat
-};
-
 const clefGlyphs = {
     'treble':      glyphs.clefTreble,
     'treble-down': glyphs.clefTrebleDown,
@@ -51,17 +35,6 @@ function toEventIds(symbol) {
         if (id !== undefined) string += (string ? ' ' : '') + id;
     }
     return string;
-}
-
-function toRestGlyph(duration) {
-    // Duplet or dotted rest
-    const glyph = glyphs['rest' + (duration + '').replace('.', '')];
-    if (glyph) return glyph;
-
-    // Tuplet rest
-    let d = 0.0625;
-    while (duration > (d *= 2));
-    return glyphs['rest' + (d + '').replace('.', '')];
 }
 
 function toChordHTML(_, $root, $ext, $sub, $sup, $bass) {
@@ -92,7 +65,7 @@ Serialises a stave symbol descriptor object to an HTML string.
 **/
 export const createSymbolHTML = overload(get('type'), {
     barrepeat: ({ count, voice }) =>
-        `<music-barrepeat class="barrepeat" count="${ count }"${ voice ? ` voice="${ voice.name }"` : '' }>${ glyphs['barRepeat' + count] }</music-barrepeat>`,
+        `<music-barrepeat class="barrepeat" count="${ count }"${ voice ? ` voice="${ voice.name }"` : '' }></music-barrepeat>`,
 
     clef: ({ clef }) =>
         `<music-clef class="${ clef === 'alto' || clef === 'tenor' ? 'c' : clef }-clef clef">${ clefGlyphs[clef] }</music-clef>`,
@@ -110,8 +83,10 @@ export const createSymbolHTML = overload(get('type'), {
     text: ({ value, beat, duration, event }) =>
         `<span class="lyric" part="lyric" beat="${ truncate(4, beat) }" duration="${ truncate(4, duration) }"${ toEventAttr(event) }>${ value }</span>`,
 
-    acci: ({ value, clump, cluster, beat, pitch, voice, event }) =>
-        `<music-acci class="${ acciClasses[value] || 'acci' }${ clump ? ' acci-' + clump : '' }${ cluster ? ' acci-cluster' : '' }"${ beat !== undefined ? ` beat="${ beat && truncate(4, beat) }"` : '' } pitch="${ pitch }" voice="${ voice.name }"${ toEventAttr(event) }>${ acciGlyphs[value] || glyphs.acciNatural }</music-acci>`,
+    acci: ({ clump, cluster, beat, pitch, voice, event }) => {
+        const className = (clump ? 'acci-' + clump : '') + (cluster ? (clump ? ' ' : '') + 'acci-cluster' : '');
+        return `<music-acci${ className ? ` class="${ className }"` : '' }${ beat !== undefined ? ` beat="${ beat && truncate(4, beat) }"` : '' } pitch="${ pitch }" voice="${ voice.name }"${ toEventAttr(event) }></music-acci>`;
+    },
 
     accent: ({ dynamic, stave, stemup, beat, pitch, voice, event }) => {
         const isMarcato   = dynamic >= config.marcatoThreshold;
@@ -131,7 +106,7 @@ export const createSymbolHTML = overload(get('type'), {
     beam: (symbol) => {
         const { stemup, range, stub, beat, duration, y, pitch, divisor, voice, id } = symbol;
         const events = symbol.length ? toEventIds(symbol) : '';
-        return `<music-beam class="${ stemup ? 'up' : 'down' }-beam ${ range < 0 ? 'rise-beam ' : '' }${ stub ? stub + '-beam' : '' }" style="--beat: ${ truncate(6, beat) }; --duration: ${ truncate(6, duration) };${ y ? ' --translate-y: ' + truncate(6, y * 0.125) + ';' : '' }${ range ? ' --range: ' + truncate(6, abs(range)) + ';' : '' }" beat="${ truncate(4, beat) }" pitch="${ pitch }"${ divisor !== undefined ? ` divisor="${ divisor }"` : '' } voice="${ voice.name }" beam="${ id }"${ events ? ` events="${ events }"` : '' }></music-beam>`;
+        return `<music-beam class="${ stemup ? 'up' : 'down' }-beam ${ range < 0 ? 'rise-beam ' : '' }${ stub ? stub + '-beam' : '' }" style="--beat: ${ truncate(6, beat) };${ y ? ' --translate-y: ' + truncate(6, y * 0.125) + ';' : '' }${ range ? ' --range: ' + truncate(6, abs(range)) + ';' : '' }" beat="${ truncate(4, beat) }" duration="${ truncate(4, duration) }" pitch="${ pitch }"${ divisor !== undefined ? ` divisor="${ divisor }"` : '' } voice="${ voice.name }" beam="${ id }"${ events ? ` events="${ events }"` : '' }></music-beam>`;
     },
 
     note: ({ stemup, top, bottom, clusterup, clusterdown, beam, stemHeight, stave, pitch, dynamic, duration, event, beat, voice, staccato, tenuto }) =>
@@ -151,7 +126,7 @@ export const createSymbolHTML = overload(get('type'), {
         `<music-tuplet class="${ stemup ? 'up' : 'down' }-tuplet tuplet" beat="${ truncate(4, beat) }" pitch="${ pitch }" duration="${ truncate(4, duration) }" divisor="${ divisor }" rhythm="${ toRhythmBinary(divisor, rhythm) }" voice="${ voice.name }"${ angle ? ` style="--angle: ${ angle }deg;"` : '' }>${ glyphs['tuplet' + divisor] }</music-tuplet>`,
 
     rest: ({ beat, duration, voice, pitch, whole }) =>
-        `<music-rest class="${ whole && duration > 3 ? 'whole-rest rest' : 'rest' }" beat="${ truncate(4, beat) }" duration="${ truncate(4, duration) }"${ pitch !== undefined ? ` pitch="${ pitch }"` : '' } voice="${ voice.name }" aria-hidden="true">${ whole && duration > 3 ? glyphs.rest4 : toRestGlyph(duration) }</music-rest>`,
+        `<music-rest class="${ whole && duration > 3 ? 'whole-rest rest' : 'rest' }" beat="${ truncate(4, beat) }" duration="${ truncate(4, duration) }"${ pitch !== undefined ? ` pitch="${ pitch }"` : '' } voice="${ voice.name }" aria-hidden="true"></music-rest>`,
 
     warning: ({ stemHeight, stave, pitch, dynamic, duration, beat, voice, beam, event }) =>
         `<data class="warning-note note"${ stemHeight ? ` style="--stem-height: ${ stemHeight };"` : '' } title="${ pitch } (${ toNoteNumber(pitch) })" beat="${ truncate(4, beat) }" duration="${ truncate(4, duration) }" pitch="${ pitch }" voice="${ voice.name }"${ beam && beam.id !== undefined ? ` beam="${ beam.id }"` : '' }${ toEventAttr(event) }>${ stave.getNoteHTML(pitch, dynamic, duration) }</data>`,

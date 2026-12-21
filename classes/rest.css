@@ -46,3 +46,92 @@
     margin-left: 0.575em;
     margin-right: 0.575em;
 }
+
+/* SMuFL glyphs via ::before, keyed on duration (including tuplet slots) */
+
+/* 32nd rest: 0.125 and tuplets <= 0.125 */
+music-rest[duration^="0.0"]::before,
+music-rest[duration="0.1"]::before,
+music-rest[duration^="0.11"]::before,
+music-rest[duration="0.125"]::before {
+    content: '\E4E8';
+}
+
+/* Dotted 32nd rest */
+music-rest[duration="0.1875"]::before {
+    content: '\E4E8\E1E7';
+}
+
+/* 16th rest: 0.25 and tuplets in (0.125, 0.25] */
+music-rest[duration^="0.14"]::before,
+music-rest[duration^="0.16"]::before,
+music-rest[duration^="0.181"]::before,
+music-rest[duration="0.2"]::before,
+music-rest[duration^="0.22"]::before,
+music-rest[duration="0.25"]::before {
+    content: '\E4E7';
+}
+
+/* Dotted 16th rest */
+music-rest[duration="0.375"]::before {
+    content: '\E4E7\E1E7';
+}
+
+/* 8th rest: 0.5 and tuplets in (0.25, 0.5] */
+music-rest[duration^="0.28"]::before,
+music-rest[duration^="0.33"]::before,
+music-rest[duration^="0.36"]::before,
+music-rest[duration="0.4"]::before,
+music-rest[duration^="0.44"]::before,
+music-rest[duration="0.5"]::before {
+    content: '\E4E6';
+}
+
+/* Dotted 8th rest */
+music-rest[duration="0.75"]::before {
+    content: '\E4E6\E1E7';
+}
+
+/* Quarter rest: 1 and tuplets in (0.5, 1] */
+music-rest[duration^="0.57"]::before,
+music-rest[duration^="0.66"]::before,
+music-rest[duration^="0.72"]::before,
+music-rest[duration="0.8"]::before,
+music-rest[duration^="0.88"]::before,
+music-rest[duration="1"]::before {
+    content: '\E4E5';
+}
+
+/* Dotted quarter rest (hair space separates dot in Jazz font) */
+music-rest[duration="1.5"]::before {
+    content: '\E4E5\200A\E1E7';
+}
+
+/* Half rest: 2 and tuplets in (1, 2] */
+music-rest[duration^="1.14"]::before,
+music-rest[duration^="1.33"]::before,
+music-rest[duration="1.6"]::before,
+music-rest[duration="2"]::before {
+    content: '\E4E4';
+}
+
+/* Dotted half rest (hair space separates dot in Jazz font) */
+music-rest[duration="3"]::before {
+    content: '\E4E4\200A\E1E7';
+}
+
+/* Whole rest: 4 and tuplets in (2, 4] */
+music-rest[duration^="2.66"]::before,
+music-rest[duration="4"]::before {
+    content: '\E4E3';
+}
+
+/* Dotted whole rest (hair space separates dot in Jazz font) */
+music-rest[duration="6"]::before {
+    content: '\E4E3\200A\E1E7';
+}
+
+/* Whole-bar rest overrides dotted/multi-beat durations (e.g. 6/4, 5/4) */
+music-rest.whole-rest::before {
+    content: '\E4E3';
+}

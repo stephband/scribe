@@ -45,7 +45,7 @@ https://web.mit.edu/merolish/Public/drums.pdf
 /* TEMP */
 .percussion-stave > .ledge,
 /* Just a precaution. */
-.percussion-stave > .acci {
+.percussion-stave > music-acci {
     display: none !important;
 }
 

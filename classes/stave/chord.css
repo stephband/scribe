@@ -25,7 +25,7 @@
 /* TEMP */
 /* Just a precaution. */
 .chord-stave > .ledge,
-.chord-stave > .acci {
+.chord-stave > music-acci {
     display: none !important;
 }
 

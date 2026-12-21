@@ -151,7 +151,7 @@ export async function runSpellerTests(testSource = tests, containerId = 'tests-c
 
             // Give rendered note/accidental symbols the error class ONLY when spelling differed
             if (!spellingMatch) {
-                barEl.querySelectorAll(`.note${beatSelector}, .acci${beatSelector}, .note[event="${eventId}"], .note[data-event="${eventId}"], .acci[event="${eventId}"], .acci[data-event="${eventId}"]`)
+                barEl.querySelectorAll(`.note${beatSelector}, music-acci${beatSelector}, .note[event="${eventId}"], .note[data-event="${eventId}"], music-acci[event="${eventId}"], music-acci[data-event="${eventId}"]`)
                     .forEach(el => {
                         el.classList.add('error');
                         el.title = `Expected: ${expectedSpelling}, Predicted: ${predictedSpelling}`;

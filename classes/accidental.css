@@ -1,5 +1,5 @@
 
-.acci {
+music-acci {
     /* Make it's box two stave spaces high */
     line-height: 0.5em;
     height: auto;
@@ -9,3 +9,19 @@
     min-width: 0.25em;
     text-align: center;
 }
+
+/* SMuFL accidental glyphs via ::before, keyed on pitch (defaults to natural) */
+music-acci::before,
+music-acci[pitch*="♮"]::before { content: '\E261'; }
+
+/* Single accidentals (must precede double accidentals of equal specificity) */
+music-acci[pitch*="♭"]::before,
+music-acci[pitch*="b"]::before { content: '\E260'; }
+music-acci[pitch*="♯"]::before,
+music-acci[pitch*="#"]::before { content: '\E262'; }
+
+/* Double accidentals override single ASCII matches */
+music-acci[pitch*="𝄫"]::before,
+music-acci[pitch*="bb"]::before { content: '\E264'; }
+music-acci[pitch*="𝄪"]::before,
+music-acci[pitch*="##"]::before { content: '\E263'; }

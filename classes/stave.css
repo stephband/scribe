@@ -85,7 +85,7 @@
     align-self: center;
 }
 
-.bar .acci:not([beat]) {
+.bar music-acci:not([beat]) {
     /* Accidental with no beat belongs to key signature in the first column */
     grid-column-start: 1;
     justify-self: start;
@@ -97,7 +97,7 @@
     margin-right: 0.25em;
 }
 
-.stave > .acci:not([beat]) + .acci:not([beat]) {
+.stave > music-acci:not([beat]) + music-acci:not([beat]) {
     margin-left: 0.03125em;
 }
 

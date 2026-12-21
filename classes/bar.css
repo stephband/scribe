@@ -159,7 +159,7 @@
     --timesig-gap: 0.5em;
 }
 
-.bar .acci:not([beat]) + .timesig {
+.bar music-acci:not([beat]) + .timesig {
     /* If they are preceded by a stave, move them right */
     --timesig-gap:   0.3em;
     --clef-acci-gap: 0.9em;
@@ -169,38 +169,38 @@
 
 /* Sort out ordering of clef / keysig / timesig */
 
-.bar .clef ~ .acci:not([beat]) {
+.bar .clef ~ music-acci:not([beat]) {
     /* If they are preceded by a stave, move them right */
     --clef-acci-gap: 0.9em;
 }
 
-.bar .acci-flat:not([beat]) + .acci:not([beat])                                                                                                                               { margin-left: calc(1em * var(--acci-flat-size)); }
-.bar .acci-flat:not([beat]) + .acci:not([beat]) + .acci:not([beat])                                                                                                      { margin-left: calc(2em * var(--acci-flat-size)); }
-.bar .acci-flat:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat])                                                                             { margin-left: calc(3em * var(--acci-flat-size)); }
-.bar .acci-flat:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat])                                                    { margin-left: calc(4em * var(--acci-flat-size)); }
-.bar .acci-flat:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat])                           { margin-left: calc(5em * var(--acci-flat-size)); }
-.bar .acci-flat:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat])  { margin-left: calc(6em * var(--acci-flat-size)); }
+.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat])                                                                                                                               { margin-left: calc(1em * var(--acci-flat-size)); }
+.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat])                                                                                                      { margin-left: calc(2em * var(--acci-flat-size)); }
+.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat])                                                                             { margin-left: calc(3em * var(--acci-flat-size)); }
+.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat])                                                    { margin-left: calc(4em * var(--acci-flat-size)); }
+.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat])                           { margin-left: calc(5em * var(--acci-flat-size)); }
+.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat])  { margin-left: calc(6em * var(--acci-flat-size)); }
 
-.bar .acci-sharp:not([beat]) + .acci:not([beat])                                                                                                                              { margin-left: calc(1em * var(--acci-sharp-size)); }
-.bar .acci-sharp:not([beat]) + .acci:not([beat]) + .acci:not([beat])                                                                                                     { margin-left: calc(2em * var(--acci-sharp-size)); }
-.bar .acci-sharp:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat])                                                                            { margin-left: calc(3em * var(--acci-sharp-size)); }
-.bar .acci-sharp:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat])                                                   { margin-left: calc(4em * var(--acci-sharp-size)); }
-.bar .acci-sharp:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat])                          { margin-left: calc(5em * var(--acci-sharp-size)); }
-.bar .acci-sharp:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) { margin-left: calc(6em * var(--acci-sharp-size)); }
+.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat])                                                                                                                              { margin-left: calc(1em * var(--acci-sharp-size)); }
+.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat])                                                                                                     { margin-left: calc(2em * var(--acci-sharp-size)); }
+.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat])                                                                            { margin-left: calc(3em * var(--acci-sharp-size)); }
+.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat])                                                   { margin-left: calc(4em * var(--acci-sharp-size)); }
+.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat])                          { margin-left: calc(5em * var(--acci-sharp-size)); }
+.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) { margin-left: calc(6em * var(--acci-sharp-size)); }
 
-.bar .acci-flat:not([beat]) + .timesig                                                                                                                               { margin-left: calc(1em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
-.bar .acci-flat:not([beat]) + .acci:not([beat]) + .timesig                                                                                                      { margin-left: calc(2em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
-.bar .acci-flat:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .timesig                                                                             { margin-left: calc(3em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
-.bar .acci-flat:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .timesig                                                    { margin-left: calc(4em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
-.bar .acci-flat:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .timesig                           { margin-left: calc(5em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
-.bar .acci-flat:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .timesig  { margin-left: calc(6em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + .timesig                                                                                                                               { margin-left: calc(1em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + .timesig                                                                                                      { margin-left: calc(2em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + .timesig                                                                             { margin-left: calc(3em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + .timesig                                                    { margin-left: calc(4em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + .timesig                           { margin-left: calc(5em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + .timesig  { margin-left: calc(6em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
 
-.bar .acci-sharp:not([beat]) + .timesig                                                                                                                              { margin-left: calc(1em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
-.bar .acci-sharp:not([beat]) + .acci:not([beat]) + .timesig                                                                                                     { margin-left: calc(2em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
-.bar .acci-sharp:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .timesig                                                                            { margin-left: calc(3em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
-.bar .acci-sharp:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .timesig                                                   { margin-left: calc(4em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
-.bar .acci-sharp:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .timesig                          { margin-left: calc(5em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
-.bar .acci-sharp:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .acci:not([beat]) + .timesig { margin-left: calc(6em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + .timesig                                                                                                                              { margin-left: calc(1em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + .timesig                                                                                                     { margin-left: calc(2em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + .timesig                                                                            { margin-left: calc(3em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + .timesig                                                   { margin-left: calc(4em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + .timesig                          { margin-left: calc(5em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + .timesig { margin-left: calc(6em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
 
 /*
 .bar .timesig,
@@ -226,7 +226,7 @@ music-bar .percussion-clef + .timesig {
 
 /* Accidentals */
 
-.bar .acci {
+.bar music-acci {
     grid-column-end: span 1;
     justify-self: end;
     margin-left:  var(--acci-margin-left);
@@ -234,7 +234,10 @@ music-bar .percussion-clef + .timesig {
        before adding the proper margin, becuase they are aligned to the end of
        the column before their head. */
     margin-right: calc(-1 * var(--bar-column-gap) + 1em * var(--acci-margin-right));
-    /* Place accidentals in the column before their related heads */
+}
+
+/* Specificity (0,2,1) beats .bar [beat] (0,2,0) so in-bar accidentals sit in the preceding column */
+.bar music-acci[beat] {
     grid-column-start: calc(var(--column-beat-0) + round(var(--beat) * var(--columns-per-beat)) - 1);
 }
 

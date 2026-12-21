@@ -10,6 +10,7 @@ const STRIDE    = 8;
 
 function isRenderable(event) {
     switch (event[1]) {
+        case TYPES.sequence:
         case TYPES.note:
         case TYPES.chord:
         case TYPES.meter:
@@ -24,14 +25,16 @@ function isRenderable(event) {
 
 /**
 serialise(events)
-Packs an iterable of events (such as a `SequenceIterator` or ` event[]`) into a
+Packs an iterable of events (such as a `SequenceIterator` or `event[]`) into a
 stride-8 `Float64Array` plus a `texts` string lookup array for transfer to the
-render worker. Non-notation events (`sequence`, `rate`, `control`) are skipped.
+render worker. Non-notation events (`rate`, `control`) are skipped.
 **/
 
 export default function serialise(events) {
-    const kept  = [];
-    const texts = [];
+    // Capture root events array to distinguish top-level sequence events for double barlines
+    const rootEvents = events && events.events ? Data.objectOf(events.events) : undefined;
+    const kept       = [];
+    const texts      = [];
 
     for (let event of events) {
         if (!(event instanceof Event)) event = Event.from(event);
@@ -46,6 +49,12 @@ export default function serialise(events) {
         data[offset + 1] = event[1];                                       // type
 
         switch (event[1]) {
+            case TYPES.sequence:
+                data[offset + 2] = event[2];                                  // identifier
+                data[offset + 3] = typeof event[3] === 'number' ? event[3] : 0; // target
+                data[offset + 4] = event[4] || 0;                             // duration
+                break;
+
             case TYPES.note:
             case TYPES.chord:
                 data[offset + 2] = event[2]; // pitch / root
@@ -73,7 +82,10 @@ export default function serialise(events) {
         }
 
         data[offset + 5] = event.target !== undefined ? event.target : -1; // target (0+ int)
-        data[offset + 6] = event.voice  !== undefined ? event.voice  : -1; // voice
+        // Store top-level flag in slot 6 for sequence events (voice is unused on sequence)
+        data[offset + 6] = event[1] === TYPES.sequence ?
+            (rootEvents && event.events && Data.objectOf(event.events) === rootEvents ? 1 : 0) :
+            (event.voice !== undefined ? event.voice : -1) ;               // voice
         data[offset + 7] = identify(Data.objectOf(original(event))) || 0;  // id
 
         offset += STRIDE;

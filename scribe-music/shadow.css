@@ -239,11 +239,11 @@ music-sig > music-stave:last-of-type::before {
     display: block;
 }
 
-.side + music-bar .acci:not([beat]) {
+.side + music-bar music-acci:not([beat]) {
     display: none;
 }
 
-.side + music-bar .acci:not([beat]) + .timesig {
+.side + music-bar music-acci:not([beat]) + .timesig {
     margin-left: 0 !important;
 }
 
