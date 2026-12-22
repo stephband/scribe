@@ -1,0 +1,50 @@
+music-staff[type="treble+8ve"] {
+    padding-top: 0.0625em;
+    padding-bottom: 0.0625em;
+    grid-template-rows:
+        [max A7] 0.125em
+        [G7] 0.125em
+        [F7 chords] 0.125em
+        [E7] 0.125em
+        [D7] 0.125em
+        [C7] 0.125em
+        [B6] 0.125em
+        [A6] 0.125em
+        [G6] 0.125em
+        [F6 stave-top] 0.125em
+        [E6] 0.125em
+        [D6] 0.125em
+        [C6] 0.125em
+        [B5 stave-center] 0.125em
+        [A5] 0.125em
+        [G5] 0.125em
+        [F5] 0.125em
+        [E5] 0.125em
+        [D5 stave-bottom] 0.125em
+        [C5 barcount] 0.125em
+        [B4] 0.125em
+        [A4] 0.125em
+        [G4] 0.125em
+        [F4] 0.125em
+        [E4] 0.125em
+        [D4] 0.125em
+        [C4 lyrics] 0.125em
+        [min];
+}
+
+/* Map unoctaved pitches to stave lines for key signatures. */
+music-staff[type="treble+8ve"] > [pitch="F♭"] { grid-row-start: F5; }
+music-staff[type="treble+8ve"] > [pitch="C♭"] { grid-row-start: C6; }
+music-staff[type="treble+8ve"] > [pitch="G♭"] { grid-row-start: G5; }
+music-staff[type="treble+8ve"] > [pitch="D♭"] { grid-row-start: D6; }
+music-staff[type="treble+8ve"] > [pitch="A♭"] { grid-row-start: A5; }
+music-staff[type="treble+8ve"] > [pitch="E♭"] { grid-row-start: E6; }
+music-staff[type="treble+8ve"] > [pitch="B♭"] { grid-row-start: B5; }
+music-staff[type="treble+8ve"] > [pitch="F♯"] { grid-row-start: F6; }
+music-staff[type="treble+8ve"] > [pitch="C♯"] { grid-row-start: C6; }
+music-staff[type="treble+8ve"] > [pitch="G♯"] { grid-row-start: G6; }
+music-staff[type="treble+8ve"] > [pitch="D♯"] { grid-row-start: D6; }
+music-staff[type="treble+8ve"] > [pitch="A♯"] { grid-row-start: A5; }
+music-staff[type="treble+8ve"] > [pitch="E♯"] { grid-row-start: E6; }
+music-staff[type="treble+8ve"] > [pitch="B♯"] { grid-row-start: B5; }
+

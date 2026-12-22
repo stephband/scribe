@@ -148,11 +148,6 @@ export const marcatoDown     = '&#xE4AD;';
 .top-note[stem="down"] > .accent  { margin-bottom: 0.5em; }
 .bottom-note[stem="up"] > .accent { margin-top: 0.5em; }
 
-[stem="down"] > .staccato-accent::before { content: '\E4A2'; }
-[stem="up"]   > .staccato-accent::before { content: '\E4A3'; }
-[stem="down"] > .tenuto-accent::before   { content: '\E4A4'; }
-[stem="up"]   > .tenuto-accent::before   { content: '\E4A5'; }
-
 
 /*
 Flags

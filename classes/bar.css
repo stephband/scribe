@@ -47,7 +47,7 @@
     align-items: stretch;
     justify-content: stretch;
     justify-items: stretch;
-    padding-left:  var(--bar-padding-left);
+    padding-left:  var(--bar-padding-left, 0.125em);
     padding-right: var(--bar-padding-right);
 }
 
@@ -139,18 +139,18 @@
 }
 */
 
-.bar + .bar .clef {
+.bar + .bar music-clef {
     display: none;
 }
 
-.bar .clef {
+.bar music-clef {
     justify-self: start;
     grid-column: 1 / span 1;
     margin-left: -0.125em;
     margin-right: 0.25em;
 }
 
-.bar .timesig {
+.bar music-time {
     justify-self: start;
     grid-column: 1 / span 1;
     margin-left: 0;
@@ -159,7 +159,7 @@
     --timesig-gap: 0.5em;
 }
 
-.bar music-acci:not([beat]) + .timesig {
+.bar music-acci:not([beat]) + music-time {
     /* If they are preceded by a stave, move them right */
     --timesig-gap:   0.3em;
     --clef-acci-gap: 0.9em;
@@ -169,7 +169,7 @@
 
 /* Sort out ordering of clef / keysig / timesig */
 
-.bar .clef ~ music-acci:not([beat]) {
+.bar music-clef ~ music-acci:not([beat]) {
     /* If they are preceded by a stave, move them right */
     --clef-acci-gap: 0.9em;
 }
@@ -188,19 +188,19 @@
 .bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat])                          { margin-left: calc(5em * var(--acci-sharp-size)); }
 .bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) { margin-left: calc(6em * var(--acci-sharp-size)); }
 
-.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + .timesig                                                                                                                               { margin-left: calc(1em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
-.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + .timesig                                                                                                      { margin-left: calc(2em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
-.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + .timesig                                                                             { margin-left: calc(3em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
-.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + .timesig                                                    { margin-left: calc(4em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
-.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + .timesig                           { margin-left: calc(5em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
-.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + .timesig  { margin-left: calc(6em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-time                                                                                                                               { margin-left: calc(1em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-time                                                                                                      { margin-left: calc(2em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-time                                                                             { margin-left: calc(3em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-time                                                    { margin-left: calc(4em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-time                           { margin-left: calc(5em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-time  { margin-left: calc(6em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
 
-.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + .timesig                                                                                                                              { margin-left: calc(1em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
-.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + .timesig                                                                                                     { margin-left: calc(2em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
-.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + .timesig                                                                            { margin-left: calc(3em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
-.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + .timesig                                                   { margin-left: calc(4em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
-.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + .timesig                          { margin-left: calc(5em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
-.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + .timesig { margin-left: calc(6em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-time                                                                                                                              { margin-left: calc(1em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-time                                                                                                     { margin-left: calc(2em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-time                                                                            { margin-left: calc(3em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-time                                                   { margin-left: calc(4em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-time                          { margin-left: calc(5em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
+.bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-time { margin-left: calc(6em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
 
 /*
 .bar .timesig,
@@ -211,15 +211,15 @@
 }
 */
 
-music-sig .drum-clef,
-music-sig .percussion-clef,
-music-bar .drum-clef,
-music-bar .percussion-clef {
+music-sig music-clef[type="drum"],
+music-sig music-clef[type="percussion"],
+music-bar music-clef[type="drum"],
+music-bar music-clef[type="percussion"] {
     margin-left: 0.125em;
 }
 
-music-bar .drum-clef + .timesig,
-music-bar .percussion-clef + .timesig {
+music-bar music-clef[type="drum"] + music-time,
+music-bar music-clef[type="percussion"] + music-time {
 	--clef-timesig: 0.2em;
 }
 
@@ -426,7 +426,7 @@ in their duration span. */
     grid-column-end: span calc(round(nearest, var(--duration) * var(--columns-per-beat)));
 }
 
-.bar .tie {
+.bar music-tie {
 	justify-self: stretch;
 	/* Make tie span from end of one head to start of next. */
 	margin-left: calc(1.125em * var(--head-1-size));
@@ -435,94 +435,94 @@ in their duration span. */
     grid-column-end: span calc(round(var(--duration) * var(--columns-per-beat)) - 1);
 }
 
-.bar[duration="1"] .tie[beat^="0"][duration^="1"],
-.bar[duration="1"] .tie[beat^="0.25"][duration^="0.75"],
-.bar[duration="1"] .tie[beat^="0.33"][duration^="0.66"],
-.bar[duration="1"] .tie[beat^="0.5"][duration^="0.5"],
-.bar[duration="1"] .tie[beat^="0.62"][duration^="0.37"],
-.bar[duration="1"] .tie[beat^="0.66"][duration^="0.33"],
-.bar[duration="1"] .tie[beat^="0.75"][duration^="0.25"],
-.bar[duration="1"] .tie[beat^="0.83"][duration^="0.16"],
-.bar[duration="1"] .tie[beat^="0.87"][duration^="0.12"],
-.bar[duration="1"] .tie[beat^="0.91"][duration^="0.08"],
+.bar[duration="1"] music-tie[beat^="0"][duration^="1"],
+.bar[duration="1"] music-tie[beat^="0.25"][duration^="0.75"],
+.bar[duration="1"] music-tie[beat^="0.33"][duration^="0.66"],
+.bar[duration="1"] music-tie[beat^="0.5"][duration^="0.5"],
+.bar[duration="1"] music-tie[beat^="0.62"][duration^="0.37"],
+.bar[duration="1"] music-tie[beat^="0.66"][duration^="0.33"],
+.bar[duration="1"] music-tie[beat^="0.75"][duration^="0.25"],
+.bar[duration="1"] music-tie[beat^="0.83"][duration^="0.16"],
+.bar[duration="1"] music-tie[beat^="0.87"][duration^="0.12"],
+.bar[duration="1"] music-tie[beat^="0.91"][duration^="0.08"],
 
-.bar[duration="2"] .tie[beat^="0"][duration^="2"],
-.bar[duration="2"] .tie[beat^="0.5"][duration^="1.5"],
-.bar[duration="2"] .tie[beat^="0.66"][duration^="1.33"],
-.bar[duration="2"] .tie[beat^="1"][duration^="1"],
-.bar[duration="2"] .tie[beat^="1.25"][duration^="0.75"],
-.bar[duration="2"] .tie[beat^="1.33"][duration^="0.66"],
-.bar[duration="2"] .tie[beat^="1.5"][duration^="0.5"],
-.bar[duration="2"] .tie[beat^="1.62"][duration^="0.37"],
-.bar[duration="2"] .tie[beat^="1.66"][duration^="0.33"],
-.bar[duration="2"] .tie[beat^="1.75"][duration^="0.25"],
-.bar[duration="2"] .tie[beat^="1.83"][duration^="0.16"],
-.bar[duration="2"] .tie[beat^="1.87"][duration^="0.12"],
-.bar[duration="2"] .tie[beat^="1.91"][duration^="0.08"],
+.bar[duration="2"] music-tie[beat^="0"][duration^="2"],
+.bar[duration="2"] music-tie[beat^="0.5"][duration^="1.5"],
+.bar[duration="2"] music-tie[beat^="0.66"][duration^="1.33"],
+.bar[duration="2"] music-tie[beat^="1"][duration^="1"],
+.bar[duration="2"] music-tie[beat^="1.25"][duration^="0.75"],
+.bar[duration="2"] music-tie[beat^="1.33"][duration^="0.66"],
+.bar[duration="2"] music-tie[beat^="1.5"][duration^="0.5"],
+.bar[duration="2"] music-tie[beat^="1.62"][duration^="0.37"],
+.bar[duration="2"] music-tie[beat^="1.66"][duration^="0.33"],
+.bar[duration="2"] music-tie[beat^="1.75"][duration^="0.25"],
+.bar[duration="2"] music-tie[beat^="1.83"][duration^="0.16"],
+.bar[duration="2"] music-tie[beat^="1.87"][duration^="0.12"],
+.bar[duration="2"] music-tie[beat^="1.91"][duration^="0.08"],
 
-.bar[duration="3"] .tie[beat^="0"][duration^="3"],
-.bar[duration="3"] .tie[beat^="1"][duration^="2"],
-.bar[duration="3"] .tie[beat^="1.5"][duration^="1.5"],
-.bar[duration="3"] .tie[beat^="1.66"][duration^="1.33"],
-.bar[duration="3"] .tie[beat^="2"][duration^="1"],
-.bar[duration="3"] .tie[beat^="2.25"][duration^="0.75"],
-.bar[duration="3"] .tie[beat^="2.33"][duration^="0.66"],
-.bar[duration="3"] .tie[beat^="2.5"][duration^="0.5"],
-.bar[duration="3"] .tie[beat^="2.62"][duration^="0.37"],
-.bar[duration="3"] .tie[beat^="2.66"][duration^="0.33"],
-.bar[duration="3"] .tie[beat^="2.75"][duration^="0.25"],
-.bar[duration="3"] .tie[beat^="2.83"][duration^="0.16"],
-.bar[duration="3"] .tie[beat^="2.87"][duration^="0.12"],
-.bar[duration="3"] .tie[beat^="2.91"][duration^="0.08"],
+.bar[duration="3"] music-tie[beat^="0"][duration^="3"],
+.bar[duration="3"] music-tie[beat^="1"][duration^="2"],
+.bar[duration="3"] music-tie[beat^="1.5"][duration^="1.5"],
+.bar[duration="3"] music-tie[beat^="1.66"][duration^="1.33"],
+.bar[duration="3"] music-tie[beat^="2"][duration^="1"],
+.bar[duration="3"] music-tie[beat^="2.25"][duration^="0.75"],
+.bar[duration="3"] music-tie[beat^="2.33"][duration^="0.66"],
+.bar[duration="3"] music-tie[beat^="2.5"][duration^="0.5"],
+.bar[duration="3"] music-tie[beat^="2.62"][duration^="0.37"],
+.bar[duration="3"] music-tie[beat^="2.66"][duration^="0.33"],
+.bar[duration="3"] music-tie[beat^="2.75"][duration^="0.25"],
+.bar[duration="3"] music-tie[beat^="2.83"][duration^="0.16"],
+.bar[duration="3"] music-tie[beat^="2.87"][duration^="0.12"],
+.bar[duration="3"] music-tie[beat^="2.91"][duration^="0.08"],
 
-.bar[duration="4"] .tie[beat^="0"][duration^="4"],
-.bar[duration="4"] .tie[beat^="1"][duration^="3"],
-.bar[duration="4"] .tie[beat^="2"][duration^="2"],
-.bar[duration="4"] .tie[beat^="2.5"][duration^="1.5"],
-.bar[duration="4"] .tie[beat^="2.66"][duration^="1.33"],
-.bar[duration="4"] .tie[beat^="3"][duration^="1"],
-.bar[duration="4"] .tie[beat^="3.25"][duration^="0.75"],
-.bar[duration="4"] .tie[beat^="3.33"][duration^="0.66"],
-.bar[duration="4"] .tie[beat^="3.5"][duration^="0.5"],
-.bar[duration="4"] .tie[beat^="3.62"][duration^="0.37"],
-.bar[duration="4"] .tie[beat^="3.66"][duration^="0.33"],
-.bar[duration="4"] .tie[beat^="3.75"][duration^="0.25"],
-.bar[duration="4"] .tie[beat^="3.83"][duration^="0.16"],
-.bar[duration="4"] .tie[beat^="3.87"][duration^="0.12"],
-.bar[duration="4"] .tie[beat^="3.91"][duration^="0.08"],
+.bar[duration="4"] music-tie[beat^="0"][duration^="4"],
+.bar[duration="4"] music-tie[beat^="1"][duration^="3"],
+.bar[duration="4"] music-tie[beat^="2"][duration^="2"],
+.bar[duration="4"] music-tie[beat^="2.5"][duration^="1.5"],
+.bar[duration="4"] music-tie[beat^="2.66"][duration^="1.33"],
+.bar[duration="4"] music-tie[beat^="3"][duration^="1"],
+.bar[duration="4"] music-tie[beat^="3.25"][duration^="0.75"],
+.bar[duration="4"] music-tie[beat^="3.33"][duration^="0.66"],
+.bar[duration="4"] music-tie[beat^="3.5"][duration^="0.5"],
+.bar[duration="4"] music-tie[beat^="3.62"][duration^="0.37"],
+.bar[duration="4"] music-tie[beat^="3.66"][duration^="0.33"],
+.bar[duration="4"] music-tie[beat^="3.75"][duration^="0.25"],
+.bar[duration="4"] music-tie[beat^="3.83"][duration^="0.16"],
+.bar[duration="4"] music-tie[beat^="3.87"][duration^="0.12"],
+.bar[duration="4"] music-tie[beat^="3.91"][duration^="0.08"],
 
-.bar[duration="5"] .tie[beat^="1"][duration^="4"],
-.bar[duration="5"] .tie[beat^="2"][duration^="3"],
-.bar[duration="5"] .tie[beat^="3"][duration^="2"],
-.bar[duration="5"] .tie[beat^="3.5"][duration^="1.5"],
-.bar[duration="5"] .tie[beat^="3.66"][duration^="1.33"],
-.bar[duration="5"] .tie[beat^="4"][duration^="1"],
-.bar[duration="5"] .tie[beat^="4.25"][duration^="0.75"],
-.bar[duration="5"] .tie[beat^="4.33"][duration^="0.66"],
-.bar[duration="5"] .tie[beat^="4.5"][duration^="0.5"],
-.bar[duration="5"] .tie[beat^="4.62"][duration^="0.37"],
-.bar[duration="5"] .tie[beat^="4.66"][duration^="0.33"],
-.bar[duration="5"] .tie[beat^="4.75"][duration^="0.25"],
-.bar[duration="5"] .tie[beat^="4.83"][duration^="0.16"],
-.bar[duration="5"] .tie[beat^="4.87"][duration^="0.12"],
-.bar[duration="5"] .tie[beat^="4.91"][duration^="0.08"],
+.bar[duration="5"] music-tie[beat^="1"][duration^="4"],
+.bar[duration="5"] music-tie[beat^="2"][duration^="3"],
+.bar[duration="5"] music-tie[beat^="3"][duration^="2"],
+.bar[duration="5"] music-tie[beat^="3.5"][duration^="1.5"],
+.bar[duration="5"] music-tie[beat^="3.66"][duration^="1.33"],
+.bar[duration="5"] music-tie[beat^="4"][duration^="1"],
+.bar[duration="5"] music-tie[beat^="4.25"][duration^="0.75"],
+.bar[duration="5"] music-tie[beat^="4.33"][duration^="0.66"],
+.bar[duration="5"] music-tie[beat^="4.5"][duration^="0.5"],
+.bar[duration="5"] music-tie[beat^="4.62"][duration^="0.37"],
+.bar[duration="5"] music-tie[beat^="4.66"][duration^="0.33"],
+.bar[duration="5"] music-tie[beat^="4.75"][duration^="0.25"],
+.bar[duration="5"] music-tie[beat^="4.83"][duration^="0.16"],
+.bar[duration="5"] music-tie[beat^="4.87"][duration^="0.12"],
+.bar[duration="5"] music-tie[beat^="4.91"][duration^="0.08"],
 
-.bar[duration="6"] .tie[beat^="0"][duration^="6"],
-.bar[duration="6"] .tie[beat^="2"][duration^="4"],
-.bar[duration="6"] .tie[beat^="3"][duration^="3"],
-.bar[duration="6"] .tie[beat^="4"][duration^="2"],
-.bar[duration="6"] .tie[beat^="4.5"][duration^="1.5"],
-.bar[duration="6"] .tie[beat^="4.66"][duration^="1.33"],
-.bar[duration="6"] .tie[beat^="5"][duration^="1"],
-.bar[duration="6"] .tie[beat^="5.25"][duration^="0.75"],
-.bar[duration="6"] .tie[beat^="5.33"][duration^="0.66"],
-.bar[duration="6"] .tie[beat^="5.5"][duration^="0.5"],
-.bar[duration="6"] .tie[beat^="5.62"][duration^="0.37"],
-.bar[duration="6"] .tie[beat^="5.66"][duration^="0.33"],
-.bar[duration="6"] .tie[beat^="5.75"][duration^="0.25"],
-.bar[duration="6"] .tie[beat^="5.83"][duration^="0.16"],
-.bar[duration="6"] .tie[beat^="5.87"][duration^="0.12"],
-.bar[duration="6"] .tie[beat^="5.91"][duration^="0.08"] {
+.bar[duration="6"] music-tie[beat^="0"][duration^="6"],
+.bar[duration="6"] music-tie[beat^="2"][duration^="4"],
+.bar[duration="6"] music-tie[beat^="3"][duration^="3"],
+.bar[duration="6"] music-tie[beat^="4"][duration^="2"],
+.bar[duration="6"] music-tie[beat^="4.5"][duration^="1.5"],
+.bar[duration="6"] music-tie[beat^="4.66"][duration^="1.33"],
+.bar[duration="6"] music-tie[beat^="5"][duration^="1"],
+.bar[duration="6"] music-tie[beat^="5.25"][duration^="0.75"],
+.bar[duration="6"] music-tie[beat^="5.33"][duration^="0.66"],
+.bar[duration="6"] music-tie[beat^="5.5"][duration^="0.5"],
+.bar[duration="6"] music-tie[beat^="5.62"][duration^="0.37"],
+.bar[duration="6"] music-tie[beat^="5.66"][duration^="0.33"],
+.bar[duration="6"] music-tie[beat^="5.75"][duration^="0.25"],
+.bar[duration="6"] music-tie[beat^="5.83"][duration^="0.16"],
+.bar[duration="6"] music-tie[beat^="5.87"][duration^="0.12"],
+.bar[duration="6"] music-tie[beat^="5.91"][duration^="0.08"] {
     /* Stretch ties over following bar line */
     /* - bar start gap - half of head width */
     margin-right: -0.375em;

@@ -1,0 +1,49 @@
+
+music-accent,
+.accent {
+    display: inline-block;
+    line-height: 0.25em;
+    height: 0.25em;
+}
+
+/* Stem-down notes get accents above */
+music-accent[stem="down"] {
+    transform: translateY(-0.25em);
+}
+
+/* Stem-up notes get accents below */
+music-accent[stem="up"] {
+    transform: translateY(0.25em);
+}
+
+/* Default glyphs when stem is omitted (above-note orientation) */
+music-accent::before                  { content: '\E4A0'; }
+music-accent[type="marcato"]::before  { content: '\E4AC'; }
+music-accent[type="staccato"]::before { content: '\E4A2'; }
+music-accent[type="tenuto"]::before   { content: '\E4A4'; }
+
+/* SMuFL accent glyphs via ::before (pitched staves: stem-up puts accent below) */
+music-accent[stem="up"]::before                   { content: '\E4A1'; }
+music-accent[stem="down"]::before                 { content: '\E4A0'; }
+music-accent[stem="up"][type="marcato"]::before   { content: '\E4AD'; }
+music-accent[stem="down"][type="marcato"]::before { content: '\E4AC'; }
+
+/* Staccato and tenuto glyphs (nested under stemmed note or standalone with stem) */
+music-accent[stem="down"][type="staccato"]::before,
+[stem="down"] > music-accent[type="staccato"]::before { content: '\E4A2'; }
+music-accent[stem="up"][type="staccato"]::before,
+[stem="up"] > music-accent[type="staccato"]::before   { content: '\E4A3'; }
+music-accent[stem="down"][type="tenuto"]::before,
+[stem="down"] > music-accent[type="tenuto"]::before   { content: '\E4A4'; }
+music-accent[stem="up"][type="tenuto"]::before,
+[stem="up"] > music-accent[type="tenuto"]::before     { content: '\E4A5'; }
+
+/* Drum and percussion staves place stem-up accents above, stem-down below */
+.drum-stave > music-accent[stem="up"]::before,
+.percussion-stave > music-accent[stem="up"]::before                   { content: '\E4A0'; }
+.drum-stave > music-accent[stem="down"]::before,
+.percussion-stave > music-accent[stem="down"]::before                 { content: '\E4A1'; }
+.drum-stave > music-accent[stem="up"][type="marcato"]::before,
+.percussion-stave > music-accent[stem="up"][type="marcato"]::before   { content: '\E4AC'; }
+.drum-stave > music-accent[stem="down"][type="marcato"]::before,
+.percussion-stave > music-accent[stem="down"][type="marcato"]::before { content: '\E4AD'; }

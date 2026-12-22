@@ -68,14 +68,8 @@ export default class GrandStave extends Stave {
 
     getTimeSigHTML(numerator, denominator, eventId) {
         const attr = eventId !== undefined ? ` event="${ eventId }"` : '';
-        return `<span class="timesig"${ attr } voice="rh">
-            <sup>${ glyphs['timeSig' + numerator] }</sup>
-            <sub>${ glyphs['timeSig' + denominator] }</sub>
-        </span>
-        <span class="timesig"${ attr } voice="lh">
-            <sup>${ glyphs['timeSig' + numerator] }</sup>
-            <sub>${ glyphs['timeSig' + denominator] }</sub>
-        </span>`;
+        return `<music-time signature="${ numerator }/${ denominator }" voice="rh"${ attr }></music-time>
+        <music-time signature="${ numerator }/${ denominator }" voice="lh"${ attr }></music-time>`;
     }
 
     staffs = ['treble', 'bass'];

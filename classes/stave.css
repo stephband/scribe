@@ -93,7 +93,7 @@
     --acci-acci-gap: 0.3em;
 }
 
-.stave > .clef {
+.stave > music-clef {
     margin-right: 0.25em;
 }
 

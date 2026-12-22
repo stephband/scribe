@@ -10,17 +10,6 @@ import config            from './config.js';
 
 const abs = Math.abs;
 
-const clefGlyphs = {
-    'treble':      glyphs.clefTreble,
-    'treble-down': glyphs.clefTrebleDown,
-    'treble-up':   glyphs.clefTrebleUp,
-    'alto':        glyphs.clefC,
-    'tenor':       glyphs.clefC,
-    'bass':        glyphs.clefBass,
-    'drum':        glyphs.clefDrum,
-    'percussion':  glyphs.clefDrum
-};
-
 //                    (C         )(7            )(sus      )(♭9      )(/G              )
 const rchordparts = /^([A-G][♭♯]?)([∆\-ø+°♭♯\d]*)([a-zA-Z]*)([♭♯]?\d+)?(?:\/([A-G][♭♯]?))?$/;
 
@@ -68,14 +57,14 @@ export const createSymbolHTML = overload(get('type'), {
         `<music-barrepeat class="barrepeat" count="${ count }"${ voice ? ` voice="${ voice.name }"` : '' }></music-barrepeat>`,
 
     clef: ({ clef }) =>
-        `<music-clef class="${ clef === 'alto' || clef === 'tenor' ? 'c' : clef }-clef clef">${ clefGlyphs[clef] }</music-clef>`,
+        `<music-clef type="${ clef }"></music-clef>`,
 
     chord: ({ beat, duration, name, event }) =>
         `<abbr class="chord chord-abbr" title="" beat="${ truncate(4, beat) }" duration="${ truncate(4, duration) }"${ toEventAttr(event) }>${ name.replace(rchordparts, toChordHTML) }</abbr>`,
 
     timesig: ({ stave, numerator, denominator, event }) => stave.getTimeSigHTML ?
         stave.getTimeSigHTML(numerator, denominator, event && event.id) :
-        `<music-timesig class="timesig"${ toEventAttr(event) }><sup>${ glyphs['timeSig' + numerator] }</sup><sub>${ glyphs['timeSig' + denominator] }</sub></music-timesig>`,
+        `<music-time signature="${ numerator }/${ denominator }"${ toEventAttr(event) }></music-time>`,
 
     symbolcoda: () =>
         `<p class="coda">${ glyphs.coda }</p>`,
@@ -88,16 +77,9 @@ export const createSymbolHTML = overload(get('type'), {
         return `<music-acci${ className ? ` class="${ className }"` : '' }${ beat !== undefined ? ` beat="${ beat && truncate(4, beat) }"` : '' } pitch="${ pitch }" voice="${ voice.name }"${ toEventAttr(event) }></music-acci>`;
     },
 
-    accent: ({ dynamic, stave, stemup, beat, pitch, voice, event }) => {
-        const isMarcato   = dynamic >= config.marcatoThreshold;
-        const isDrumStave = stave.type === 'drum' || stave.type === 'percussion';
-        const glyph = isDrumStave ?
-            isMarcato ? stemup ? glyphs.marcatoUp : glyphs.marcatoDown :
-            stemup ? glyphs.accentUp : glyphs.accentDown :
-            isMarcato ? stemup ? glyphs.marcatoDown : glyphs.marcatoUp :
-            stemup ? glyphs.accentDown : glyphs.accentUp;
-
-        return `<music-accent class="${ stemup ? 'up' : 'down' }-accent accent${ isMarcato ? ' marcato-accent' : '' }" beat="${ truncate(4, beat) }" pitch="${ pitch }" voice="${ voice.name }"${ toEventAttr(event) }>${ glyph }</music-accent>`;
+    accent: ({ dynamic, stemup, beat, pitch, voice, event }) => {
+        const type = dynamic >= config.marcatoThreshold ? 'marcato' : 'accent';
+        return `<music-accent class="accent" type="${ type }" beat="${ truncate(4, beat) }" pitch="${ pitch }" stem="${ stemup ? 'up' : 'down' }" voice="${ voice.name }"${ toEventAttr(event) }></music-accent>`;
     },
 
     ledge: ({ rows, beat, pitch, voice }) =>
@@ -117,10 +99,10 @@ export const createSymbolHTML = overload(get('type'), {
                 clusterup % 2 === 1 ? 'cluster-note ' : '' :
                 // Stem down, top note cannot be clustered
                 clusterdown % 2 === 1 ? 'cluster-note ' : ''
-        }${ beam ? 'beam-note ' : '' }${ staccato ? 'staccato-note ' : '' }${ tenuto ? 'tenuto-note ' : '' }note"${ stemHeight ? ` style="--stem-height: ${ stemHeight };"` : '' } title="${ pitch } (${ event[2] })" beat="${ truncate(4, beat) }" duration="${ truncate(4, duration) }" pitch="${ pitch }" voice="${ voice.name }" stem="${ stemup ? 'up' : 'down' }"${ beam && beam.id !== undefined ? ` beam="${ beam.id }"` : '' }${ toEventAttr(event) }>${ stave.getNoteHTML(pitch, dynamic, duration, staccato, tenuto) }${ staccato ? '<music-accent class="staccato-accent accent"></music-accent>' : '' }${ tenuto ? '<music-accent class="tenuto-accent accent"></music-accent>' : '' }</music-note>`,
+        }${ beam ? 'beam-note ' : '' }${ staccato ? 'staccato-note ' : '' }${ tenuto ? 'tenuto-note ' : '' }note"${ stemHeight ? ` style="--stem-height: ${ stemHeight };"` : '' } title="${ pitch } (${ event[2] })" beat="${ truncate(4, beat) }" duration="${ truncate(4, duration) }" pitch="${ pitch }" voice="${ voice.name }" stem="${ stemup ? 'up' : 'down' }"${ beam && beam.id !== undefined ? ` beam="${ beam.id }"` : '' }${ toEventAttr(event) }>${ stave.getNoteHTML(pitch, dynamic, duration, staccato, tenuto) }${ staccato ? '<music-accent class="accent" type="staccato"></music-accent>' : '' }${ tenuto ? '<music-accent class="accent" type="tenuto"></music-accent>' : '' }</music-note>`,
 
     tie: ({ beat, duration, pitch, voice, stemup, event }) =>
-        `<svg class="${ stemup ? 'down' : 'up' }-tie tie" viewBox="0 0 1 1" preserveAspectRatio="none" beat="${ truncate(4, beat) }" pitch="${ pitch }" duration="${ truncate(4, duration) }" voice="${ voice.name }"${ toEventAttr(event) }><path class="tie-path" transform="translate(0, 0.14) scale(1 0.6)" d="M0.979174733,0.0124875307 C0.650597814,1.1195554 0.135029714,1.00095361 0.0165376402,0.026468657 C0.0113570514,0.0135475362 0.00253387291,0.00218807553 0,0 C0.0977526897,1.29523004 0.656681642,1.37089992 1,2.43111793e-08 C0.991901367,2.43111797e-08 0.987703936,0.01248753 0.979174733,0.0124875307 Z M0.979174733,0.0124875307"></path></svg>`,
+        `<music-tie beat="${ truncate(4, beat) }" duration="${ truncate(4, duration) }" pitch="${ pitch }" stem="${ stemup ? 'up' : 'down' }" voice="${ voice.name }"${ toEventAttr(event) }></music-tie>`,
 
     tuplet: ({ beat, duration, divisor, rhythm, voice, pitch, stemup, angle }) =>
         `<music-tuplet class="${ stemup ? 'up' : 'down' }-tuplet tuplet" beat="${ truncate(4, beat) }" pitch="${ pitch }" duration="${ truncate(4, duration) }" divisor="${ divisor }" rhythm="${ toRhythmBinary(divisor, rhythm) }" voice="${ voice.name }"${ angle ? ` style="--angle: ${ angle }deg;"` : '' }>${ glyphs['tuplet' + divisor] }</music-tuplet>`,

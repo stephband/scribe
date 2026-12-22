@@ -1,4 +1,6 @@
+
 music-beam {
+    display: inline-block;
     --beam-thickness: calc(1.1 * 0.125em);
 
     background: currentColor;

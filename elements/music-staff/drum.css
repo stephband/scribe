@@ -1,0 +1,113 @@
+
+/*
+Useful on drum notation:
+https://drumbeatsonline.com/blog/drum-notation-sheet-music-how-to-read-it
+https://web.mit.edu/merolish/Public/drums.pdf
+*/
+
+music-staff[type="drum"] {
+    padding-top: 0.0625em;
+    padding-bottom: 0.0625em;
+    grid-template-rows:
+        [max up-beam]      0.125em
+        [chords]           0.125em
+        0.125em
+        /* Splash, Chinese */
+        [splash-cymbal chinese-cymbal]   0.125em
+        /* Crash 2 */
+        [crash-cymbal-2]          0.125em
+        /* Crash */
+        [crash-cymbal crash-cymbal-1]          0.125em
+        /* Ride Cymbal, Ride Bell */
+        [ride-cymbal ride-cymbal-1 ride-cymbal-2 ride-bell] 0.125em
+        /* Closed Hi-hat, Open Hi-hat */
+        [hi-hat closed-hi-hat open-hi-hat stave-top] 0.125em
+        /* High tom, Cowbell */
+        [high-tom cowbell] 0.125em
+        /* Low mid tom, High mid tom */
+        [low-mid-tom high-mid-tom stave-upper] 0.125em
+        /* Snare drum */
+        [snare-drum snare-drum-1 snare-drum-2 side-stick] 0.125em
+        /* Low tom, Sticks, Hand clap, Tambourine */
+        [low-tom sticks hand-clap tambourine stave-center] 0.125em
+        /* High floor tom */
+        [high-floor-tom]   0.125em
+        /* Low floor tom */
+        [low-floor-tom]    0.125em
+        /* Bass drum, Low bass drum, High bass drum */
+        [bass-drum low-bass-drum high-bass-drum]        0.125em
+        [stave-lower] 0.125em
+        /* Pedal Hi-hat */
+        [pedal-hi-hat stave-bottom] 0.125em
+        [foot barcount]    0.125em
+        0.125em
+        0.125em
+        0.125em
+        0.125em
+        [down-beam lyrics] 0.125em
+        [min];
+}
+
+music-staff[type="drum"] > [pitch="pedal-hi-hat"]   { grid-row: pedal-hi-hat; }
+music-staff[type="drum"] > [pitch$="bass-drum"]     { grid-row: bass-drum; }
+music-staff[type="drum"] > [pitch="low-floor-tom"]  { grid-row: low-floor-tom; }
+music-staff[type="drum"] > [pitch="high-floor-tom"] { grid-row: high-floor-tom; }
+music-staff[type="drum"] > [pitch="low-tom"]        { grid-row: low-tom; }
+music-staff[type="drum"] > [pitch="sticks"]         { grid-row: sticks; }
+music-staff[type="drum"] > [pitch="hand-clap"]      { grid-row: hand-clap; }
+music-staff[type="drum"] > [pitch="tambourine"]     { grid-row: tambourine; }
+music-staff[type="drum"] > [pitch^="snare-drum"]    { grid-row: snare-drum; }
+music-staff[type="drum"] > [pitch="side-stick"]     { grid-row: side-stick; }
+music-staff[type="drum"] > [pitch="low-mid-tom"]    { grid-row: low-mid-tom; }
+music-staff[type="drum"] > [pitch="high-mid-tom"]   { grid-row: high-mid-tom; }
+music-staff[type="drum"] > [pitch="high-tom"]       { grid-row: high-tom; }
+music-staff[type="drum"] > [pitch="cowbell"]        { grid-row: cowbell; }
+music-staff[type="drum"] > [pitch="closed-hi-hat"],
+music-staff[type="drum"] > [pitch="open-hi-hat"]    { grid-row: hi-hat; }
+music-staff[type="drum"] > [pitch^="ride"]          { grid-row: ride-cymbal; }
+music-staff[type="drum"] > [pitch="crash-cymbal-1"] { grid-row: crash-cymbal-1; }
+music-staff[type="drum"] > [pitch="crash-cymbal-2"] { grid-row: crash-cymbal-2; }
+music-staff[type="drum"] > [pitch="splash-cymbal"]  { grid-row: splash-cymbal; }
+music-staff[type="drum"] > [pitch="chinese-cymbal"] { grid-row: chinese-cymbal; }
+
+/* Just a precaution. */
+music-staff[type="drum"] > music-acci {
+    display: none !important;
+}
+
+music-staff[type="drum"] > .rest[duration="4"],
+music-staff[type="drum"] > .rest[duration="6"] {
+    grid-row: 10;
+}
+
+music-staff[type="drum"] > .rest { font-size: 0.9375em; }
+music-staff[type="drum"] > .rest[voice="lower"] { grid-row: stave-lower; }
+music-staff[type="drum"] > .rest[voice="upper"] { grid-row: stave-top; }
+
+music-staff[type="drum"] > music-beam.up-beam   {
+    --translate-y: -0.0625;
+    grid-row: up-beam;
+    position: static;
+}
+
+music-staff[type="drum"] > music-beam.down-beam {
+    grid-row: down-beam;
+    position: static;
+}
+
+/* Accents for cymbal parts (stem-up) go above the stave */
+music-staff[type="drum"] > music-accent[stem="up"] {
+    grid-row: up-beam;
+    transform: translateY(-0.1875em);
+}
+
+music-staff[type="drum"] > music-accent[stem="down"] {
+    grid-row: down-beam;
+    transform: translateY(0.1875em);
+}
+
+music-staff[type="drum"] > .beam-note[pitch^="ride"]        { --stem-height: 0.85; }
+music-staff[type="drum"] > .beam-note[pitch^="snare"]       { --stem-height: 1.5; }
+music-staff[type="drum"] > .beam-note[pitch="pedal-hi-hat"] { --stem-height: 0.7; }
+
+music-staff[type="drum"] > .tuplet[voice="upper"] { grid-row: stave-top; }

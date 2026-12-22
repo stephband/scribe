@@ -1,0 +1,10 @@
+
+music-barrepeat {
+    display: inline-block;
+    height: 1lh;
+    line-height: 1em;
+}
+
+music-barrepeat::before            { content: '\E500'; }
+music-barrepeat[count="2"]::before { content: '\E501'; }
+music-barrepeat[count="4"]::before { content: '\E502'; }

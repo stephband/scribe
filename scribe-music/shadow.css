@@ -3,22 +3,24 @@
 @import '../attributes/divisor.css';
 @import '../attributes/duration.css';
 
+@import '../elements/music-time.css';
+@import '../elements/music-acci.css';
+@import '../elements/music-clef.css';
+@import '../elements/music-tie.css';
+@import '../elements/music-accent.css';
+@import '../elements/music-rest.css';
+@import '../elements/music-barrepeat.css';
+@import '../elements/music-beam.css';
+
 @import '../classes/instruction.css';
-@import '../classes/accidental.css';
-@import '../classes/accent.css';
 @import '../classes/stave.css';
 @import '../classes/bar.css';
-@import '../classes/clef.css';
-@import '../classes/timesig.css';
 @import '../classes/glyph.css';
 @import '../classes/chord.css';
 @import '../classes/note.css';
 @import '../classes/head.css';
 @import '../classes/ledge.css';
-@import '../classes/rest.css';
 @import '../classes/tuplet.css';
-@import '../classes/beam.css';
-@import '../classes/tie.css';
 @import '../classes/lyric.css';
 @import '../classes/svg.css';
 @import '../classes/part.css';
@@ -235,7 +237,7 @@ music-sig > music-stave:last-of-type::before {
     min-width: 100%;
 }
 
-.side + music-bar ~ music-bar .clef {
+.side + music-bar ~ music-bar music-clef {
     display: block;
 }
 
@@ -243,7 +245,7 @@ music-sig > music-stave:last-of-type::before {
     display: none;
 }
 
-.side + music-bar music-acci:not([beat]) + .timesig {
+.side + music-bar music-acci:not([beat]) + music-time {
     margin-left: 0 !important;
 }
 

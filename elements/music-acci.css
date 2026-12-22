@@ -1,5 +1,7 @@
 
 music-acci {
+    display: inline-block;
+
     /* Make it's box two stave spaces high */
     line-height: 0.5em;
     height: auto;

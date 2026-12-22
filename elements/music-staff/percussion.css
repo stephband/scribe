@@ -1,0 +1,83 @@
+
+/*
+Useful on drum notation:
+https://drumbeatsonline.com/blog/drum-notation-sheet-music-how-to-read-it
+https://web.mit.edu/merolish/Public/drums.pdf
+*/
+
+music-staff[type="percussion"] {
+    padding-top: 0.0625em;
+    padding-bottom: 0.0625em;
+    grid-template-rows:
+        [max] 0.125em
+        0.125em
+        0.125em
+        0.125em
+        [stave-top] 0.125em
+        0.125em
+        0.125em
+        [stave-center] 0.125em
+        0.125em
+        0.125em
+        0.125em
+        [stave-bottom] 0.125em
+        [barcount] 0.125em
+        0.125em
+        [lyrics] 0.125em
+        [min];
+
+    /*background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 -2.5 1 5" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">\
+        <style>line{vector-effect:non-scaling-stroke;stroke:currentcolor;stroke-width:0.04em;stroke-linejoin:round;stroke-linecap:round;fill:none;}</style>\
+        <line x1="0" x2="1" y1="0" y2="0"></line>\
+    </svg>');
+
+    background-size: 100% 0.625em;*/
+
+    background-image: linear-gradient(to bottom,
+        transparent 0%,
+        transparent calc(0.125em - 0.5 * var(--line-thickness)), currentcolor calc(0.125em - 0.5 * var(--line-thickness)), currentcolor calc(0.125em + 0.5 * var(--line-thickness)), transparent calc(0.125em + 0.5 * var(--line-thickness)),
+        transparent 100%
+    );
+
+    background-size: 100% 0.25em;
+}
+
+/* TEMP */
+music-staff[type="percussion"] > .ledge,
+/* Just a precaution. */
+music-staff[type="percussion"] > music-acci {
+    display: none !important;
+}
+
+music-staff[type="percussion"] > music-beam {
+    grid-row-start: stave-center;
+}
+
+music-staff[type="percussion"] > music-beam[stem="up"] {
+    /* Related to beamThickness in beam.js - TODO: expose beamThickness as CSS var */
+    --translate-y: 0.00625;
+}
+
+
+/* Moved all pitched symbols to the central stave line. Selectors must match
+   the importance of pitch selectors found on the base class .stave, hence
+   the double attribute selector. */
+music-staff[type="percussion"] > [pitch][pitch]  {
+    grid-row: stave-center;
+}
+
+music-staff[type="percussion"] > music-rest[duration="4"],
+music-staff[type="percussion"] > music-rest[duration="6"] {
+    grid-row: stave-center;
+}
+
+/* Accents for cymbal parts (stem-up) go above the stave */
+music-staff[type="percussion"] > music-accent[stem="up"] {
+    grid-row: cymbals-beam;
+    transform: translateY(-0.25em);
+}
+
+/* Accents for drum parts (stem-down) use default positioning */
+music-staff[type="percussion"] > music-accent[stem="down"] {
+    /* Uses default positioning */
+}

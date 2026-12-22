@@ -290,36 +290,37 @@
     overflow: visible;
 }
 
-.stave > .clef {
+.stave > music-clef {
     align-self: center;
 }
 
-.stave > .treble-clef {
+.stave > music-clef[type="treble"] {
     grid-row: G4;
 }
 
-.stave > .treble-up-clef {
+.stave > music-clef[type="treble-up"] {
     grid-row: G5;
 }
 
-.stave > .treble-down-clef {
+.stave > music-clef[type="treble-down"] {
     grid-row: G3;
 }
 
-.stave > .bass-clef {
+.stave > music-clef[type="bass"] {
     grid-row: F3;
 }
 
-.stave > .c-clef {
+.stave > music-clef[type="alto"],
+.stave > music-clef[type="tenor"] {
     grid-row: C4;
 }
 
-.stave > .drum-clef,
-.stave > .percussion-clef {
+.stave > music-clef[type="drum"],
+.stave > music-clef[type="percussion"] {
     grid-row: stave-center;
 }
 
-.stave > .timesig {
+.stave > music-time {
     grid-row: stave-center;
     align-self: center;
 }
@@ -406,14 +407,14 @@
     grid-row: 13;
 }
 
-.stave > .tie,
-.stave > .down-tie,
-.stave > .up-note + .tie  {
+.stave > music-tie,
+.stave > music-tie[stem="up"],
+.stave > .up-note + music-tie  {
     align-self: start;
     margin-top: 0.225em;
 }
 
-.stave > .up-tie {
+.stave > music-tie[stem="down"] {
     align-self: end;
     margin-bottom: 0.225em;
 }
@@ -443,8 +444,3 @@
     margin-right: 0;
     transform: translateX(-50%);
 }
-
-/* SMuFL bar repeat glyphs via ::before, keyed on count */
-music-barrepeat[count="1"]::before { content: '\E500'; }
-music-barrepeat[count="2"]::before { content: '\E501'; }
-music-barrepeat[count="4"]::before { content: '\E502'; }

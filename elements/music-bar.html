@@ -1,0 +1,46 @@
+<style>
+    @import '../fonts/jazz.css';
+    @import '../attributes/beat.css';
+    @import '../attributes/divisor.css';
+    @import '../attributes/duration.css';
+    @import '../attributes/pitch.css';
+    @import './music-bar.css';
+    @import './music-clef.css';
+    @import './music-staff.css';
+    @import './music-rest.css';
+    @import './music-time.css';
+    @import './music-barrepeat.css';
+
+    .orange-bg { background-color: orange; }
+    .yellow-bg { background-color: yellow; }
+</style>
+
+<music-bar class="jazz-font orange-bg"></music-bar>
+
+<music-bar class="jazz-font orange-bg" duration="2"></music-bar>
+
+<music-bar class="jazz-font orange-bg" duration="2">
+    <music-staff></music-staff>
+</music-bar>
+
+<music-bar class="jazz-font orange-bg" duration="2">
+    <music-staff type="treble"></music-staff>
+</music-bar>
+
+<music-bar class="jazz-font orange-bg" duration="4">
+    <music-staff type="treble">
+        <music-clef></music-clef>
+        <music-rest beat="0" duration="2"></music-rest>
+        <music-rest beat="2" duration="1"></music-rest>
+        <music-rest beat="3" duration="0.5"></music-rest>
+        <music-rest beat="3.5" duration="0.25"></music-rest>
+        <music-rest beat="3.75" duration="0.125"></music-rest>
+        <music-rest beat="3.875" duration="0.125"></music-rest>
+    </music-staff>
+</music-bar>
+
+<music-bar class="jazz-font orange-bg" duration="4">
+    <music-staff type="treble">
+        <music-barrepeat></music-barrepeat>
+    </music-staff>
+</music-bar>

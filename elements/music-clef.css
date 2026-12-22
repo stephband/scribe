@@ -1,0 +1,26 @@
+
+music-clef {
+    pointer-events: none;
+    display: inline-block;
+    height: auto;
+}
+
+music-clef::before,
+music-clef::after {
+    display: inline-block;
+    pointer-events: auto;
+    min-width: 0.5em;
+    min-height: 1em;
+    text-align: center;
+}
+
+[type="treble"]      > music-clef::before, music-clef[type="treble"]::before      { content: '\E050'; line-height: 2.25em; }
+[type="treble-8ve"]  > music-clef::before, music-clef[type="treble-8ve"]::before  { content: '\E052'; line-height: 2.25em; }
+[type="treble+8ve"]  > music-clef::before, music-clef[type="treble+8ve"]::before  { content: '\E053'; line-height: 2.25em; }
+[type="alto"]        > music-clef::before, music-clef[type="alto"]::before        { content: '\E05C'; line-height: 1em; }
+[type="tenor"]       > music-clef::before, music-clef[type="tenor"]::before       { content: '\E05C'; line-height: 1em; }
+[type="bass"]        > music-clef::before, music-clef[type="bass"]::before        { content: '\E062'; line-height: 1.5em;}
+[type="grand"]       > music-clef::before, music-clef[type="grand"]::before       { content: '\E050'; line-height: 2.25em; }
+[type="grand"]       > music-clef::after,  music-clef[type="grand"]::after        { content: '\E062'; line-height: 2.25em; }
+[type="drum"]        > music-clef::before, music-clef[type="drum"]::before        { content: '\E069'; line-height: 1em; }
+[type="percussion"]  > music-clef::before, music-clef[type="percussion"]::before  { content: '\E069'; line-height: 1em; }

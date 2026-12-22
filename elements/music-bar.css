@@ -1,0 +1,585 @@
+
+/* Bars */
+
+music-bar {
+    --columns-per-beat: 24;
+    --column-beat-0: 3;
+    --barline-thickness: 0.04em;
+
+    font-size: 2em;
+
+    display: inline-grid;
+    box-sizing: border-box;
+    min-width: 1em;
+    min-height: 1em;
+    vertical-align: middle;
+    grid-auto-columns: 0px;
+    align-content: stretch;
+    align-items: stretch;
+    justify-content: stretch;
+    justify-items: stretch;
+    column-gap:    var(--bar-column-gap, 0.015625em);
+    padding-left:  0;
+    padding-right: 0;
+
+    /* Default alignment to prevent bar stretching vertically in a flexbox */
+    align-self: start;
+
+    /*
+    Beat grid. Bars are divided into:
+    1  bar-begin column (for clef/key/timesig)
+    1  pre-beat column  (for accidentals)
+    24 beat duration columns
+    1  bar-end column
+    */
+    grid-template-columns:
+        [bar-begin]
+        max-content
+        repeat(calc(var(--duration) * var(--columns-per-beat) + 1), minmax(max-content, auto))
+        max-content
+        [bar-end];
+}
+
+music-bar > music-staff {
+    /* Keep stave the same scale as bar */
+    font-size: 1em;
+    /* Make stave inherit the horizontal grid */
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    column-gap: var(--bar-column-gap);
+    align-content: stretch;
+    align-items: stretch;
+    justify-content: stretch;
+    justify-items: stretch;
+    padding-left:  var(--bar-padding-left, 0.1875em);
+    padding-right: var(--bar-padding-right, 0.1875em);
+}
+
+music-bar[duration] > music-staff::after {
+    content: '';
+    grid-column: -1;
+    grid-row: stave-top / stave-bottom;
+    align-self: stretch;
+    justify-self: end;
+    margin-top: calc(0.0625em - 0.5 * var(--barline-thickness));
+    margin-bottom: calc(0.0625em - 0.5 * var(--barline-thickness));
+    margin-right: calc(-1 * var(--bar-padding-right, 0.1875em));
+    width: var(--barline-thickness);
+    background: currentcolor;
+}
+
+.end-bar[duration] > music-staff::after {
+    width: 0.11em;
+    border-left: var(--barline-thickness) solid currentcolor;
+    border-right: var(--barline-thickness) solid currentcolor;
+    background: transparent;
+}
+
+/*
+.end-bar:last-child::after {
+    width: 0.17em;
+    border-left: var(--barline-thickness) solid currentcolor;
+    border-right: calc(2 * var(--barline-thickness)) solid currentcolor;
+    background: transparent;
+}
+*/
+
+music-bar.error {
+    color: red !important;
+}
+
+music-bar > music-staff-svg {
+    color: green;
+    background: rgba(210, 160, 80, 0.2);
+    grid-row: 9 / span 9;
+    grid-column: 1 / span 24;
+    align-self: stretch;
+}
+
+music-bar [beat] {
+    /* Place symbol with a beat in its beat column */
+    grid-column-start: calc(var(--column-beat-0) + round(var(--beat) * var(--columns-per-beat)));
+}
+
+
+
+
+/*
+music-bar::before,
+music-bar::after {
+    content: '';
+    width: var(--bar-line-size, 1px);
+    background: currentcolor;
+    grid-row: stave-top / stave-bottom;
+    align-self: stretch;
+    margin-top: 0.0625em;
+    margin-bottom: 0.0625em;
+}
+
+music-bar::before {
+    grid-column: bar-begin;
+    justify-self: start;
+    margin-left: calc(-1 * var(--bar-padding-left));
+}
+
+music-bar::after {
+    grid-column: bar-end;
+    justify-self: end;
+    margin-right: calc(-1 * var(--bar-padding-right));
+}
+*/
+
+.safari music-bar::after,
+:host(.safari) > music-bar::after {
+    /* Overlap bar lines to disguise Safari rounding errors */
+    margin-right: calc(-0.5 * var(--bar-line-size, 1px) - var(--bar-padding-right));
+}
+
+/*
+music-bar::before {
+    grid-column: 1;
+    justify-self: start;
+    width: auto;
+}
+*/
+
+
+
+music-bar music-clef {
+    justify-self: start;
+    grid-column: 1 / span 1;
+    /* Add clef margin, negate normal bar padding */
+    margin-left: calc(0.125em - var(--bar-padding-left, 0.1875em));
+    /* Create space */
+    margin-right: 0.25em;
+}
+
+music-bar music-time {
+    justify-self: start;
+    grid-column: 1 / span 1;
+    margin-left: 0;
+    margin-right: 0.5em;
+
+    --timesig-gap: 0.5em;
+}
+
+music-bar music-acci:not([beat]) + music-time {
+    /* If they are preceded by a stave, move them right */
+    --timesig-gap:   0.3em;
+    --clef-acci-gap: 0.9em;
+    --acci-acci-gap: 0.3em;
+}
+
+
+/* Sort out ordering of clef / keysig / timesig */
+
+music-bar music-clef ~ music-acci:not([beat]) {
+    /* If they are preceded by a stave, move them right */
+    --clef-acci-gap: 0.9em;
+}
+
+music-bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat])                                                                                                                               { margin-left: calc(1em * var(--acci-flat-size)); }
+music-bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat])                                                                                                      { margin-left: calc(2em * var(--acci-flat-size)); }
+music-bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat])                                                                             { margin-left: calc(3em * var(--acci-flat-size)); }
+music-bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat])                                                    { margin-left: calc(4em * var(--acci-flat-size)); }
+music-bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat])                           { margin-left: calc(5em * var(--acci-flat-size)); }
+music-bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat])  { margin-left: calc(6em * var(--acci-flat-size)); }
+
+music-bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat])                                                                                                                              { margin-left: calc(1em * var(--acci-sharp-size)); }
+music-bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat])                                                                                                     { margin-left: calc(2em * var(--acci-sharp-size)); }
+music-bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat])                                                                            { margin-left: calc(3em * var(--acci-sharp-size)); }
+music-bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat])                                                   { margin-left: calc(4em * var(--acci-sharp-size)); }
+music-bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat])                          { margin-left: calc(5em * var(--acci-sharp-size)); }
+music-bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) { margin-left: calc(6em * var(--acci-sharp-size)); }
+
+music-bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-time                                                                                                                               { margin-left: calc(1em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
+music-bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-time                                                                                                      { margin-left: calc(2em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
+music-bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-time                                                                             { margin-left: calc(3em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
+music-bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-time                                                    { margin-left: calc(4em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
+music-bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-time                           { margin-left: calc(5em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
+music-bar :is([pitch*="♭"], [pitch*="b"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-time  { margin-left: calc(6em * var(--acci-flat-size) + 1em * var(--acci-timesig-gap)); }
+
+music-bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-time                                                                                                                              { margin-left: calc(1em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
+music-bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-time                                                                                                     { margin-left: calc(2em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
+music-bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-time                                                                            { margin-left: calc(3em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
+music-bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-time                                                   { margin-left: calc(4em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
+music-bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-time                          { margin-left: calc(5em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
+music-bar :is([pitch*="♯"], [pitch*="#"]):not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-acci:not([beat]) + music-time { margin-left: calc(6em * var(--acci-sharp-size) + 1em * var(--acci-timesig-gap)); }
+
+/*
+music-bar .timesig,
+music-bar .clef + .timesig,
+music-bar .clef + .timesig + .timesig {
+    --clef-timesig: 1em;
+    margin-left: var(--clef-timesig);
+}
+*/
+
+music-sig music-clef[type="drum"],
+music-sig music-clef[type="percussion"],
+music-bar music-clef[type="drum"],
+music-bar music-clef[type="percussion"] {
+    margin-left: 0.125em;
+}
+
+music-bar music-clef[type="drum"] + music-time,
+music-bar music-clef[type="percussion"] + music-time {
+    --clef-timesig: 0.2em;
+}
+
+
+/* Accidentals */
+
+music-bar music-acci {
+    grid-column-end: span 1;
+    justify-self: end;
+    margin-left:  var(--acci-margin-left);
+    /* Accidentals must have column gap and head margin on their right negated
+       before adding the proper margin, becuase they are aligned to the end of
+       the column before their head. */
+    margin-right: calc(-1 * var(--bar-column-gap) + 1em * var(--acci-margin-right));
+}
+
+/* Specificity (0,2,1) beats music-bar [beat] (0,2,0) so in-bar accidentals sit in the preceding column */
+music-bar music-acci[beat] {
+    grid-column-start: calc(var(--column-beat-0) + round(var(--beat) * var(--columns-per-beat)) - 1);
+}
+
+music-bar .acci-1 { margin-right: calc(-1 * var(--bar-column-gap) + 1em * var(--acci-margin-right) + 0.27em) }
+music-bar .acci-2 { margin-right: calc(-1 * var(--bar-column-gap) + 1em * var(--acci-margin-right) + 0.54em) }
+music-bar .acci-3 { margin-right: calc(-1 * var(--bar-column-gap) + 1em * var(--acci-margin-right) + 0.09em) }
+music-bar .acci-4 { margin-right: calc(-1 * var(--bar-column-gap) + 1em * var(--acci-margin-right) + 0.36em) }
+music-bar .acci-5 { margin-right: calc(-1 * var(--bar-column-gap) + 1em * var(--acci-margin-right) + 0.63em) }
+
+music-bar .acci-cluster        { margin-right: calc(-1 * var(--bar-column-gap) + 1em * var(--acci-margin-right) + 1em * var(--head-1-size)) }
+music-bar .acci-cluster.acci-1 { margin-right: calc(-1 * var(--bar-column-gap) + 1em * var(--acci-margin-right) + 0.27em + 1em * var(--head-1-size)) }
+music-bar .acci-cluster.acci-2 { margin-right: calc(-1 * var(--bar-column-gap) + 1em * var(--acci-margin-right) + 0.54em + 1em * var(--head-1-size)) }
+music-bar .acci-cluster.acci-3 { margin-right: calc(-1 * var(--bar-column-gap) + 1em * var(--acci-margin-right) + 0.09em + 1em * var(--head-1-size)) }
+music-bar .acci-cluster.acci-4 { margin-right: calc(-1 * var(--bar-column-gap) + 1em * var(--acci-margin-right) + 0.36em + 1em * var(--head-1-size)) }
+music-bar .acci-cluster.acci-5 { margin-right: calc(-1 * var(--bar-column-gap) + 1em * var(--acci-margin-right) + 0.63em + 1em * var(--head-1-size)) }
+
+
+/* Notes and ledges */
+
+music-bar .note,
+music-bar .ledge {
+    grid-column-end: span 1;
+    justify-self: start;
+}
+
+music-bar .note {
+    margin-right: var(--note-margin-right, 0.09375em);
+}
+
+music-bar .cluster-note.up-note {
+    margin-left: calc(1em * var(--head-1-size));
+}
+
+/* ------------------------------------------------ Too hacky --------------- */
+music-bar .cluster-note.down-note {
+    justify-self: end;
+    /* Push cluster notes on down stems into preceding column */
+    /* TODO: This is going to cause a problem with accidentals!! It doesnt really
+       work anyway, its all a bit of a hacky clusterfuck */
+    grid-column-start: calc(var(--column-beat-0) + round(var(--beat) * var(--columns-per-beat)) - 1);
+    margin-right: calc(-1em * var(--stem-width) + -1 * var(--bar-column-gap) - 0.003em);
+}
+
+music-bar .cluster-note.down-note::before {
+    /* Move flag back into position */
+    transform: translate(calc(1em * var(--head-1-size)), calc(var(--stem-height) * 1em));
+}
+/* -------------------------------------------------------------------------- */
+
+music-bar .ledge {
+    width: 0.625em;
+    /* Make ledger take up same space as head */
+    margin-left:  calc(-0.5 * (0.625em - 1em * var(--head-1-size)));
+    margin-right: calc(-0.5 * (0.625em - 1em * var(--head-1-size)));
+}
+
+
+/* Accents */
+
+music-bar .accent {
+    grid-column-end: span 1;
+    justify-self: start;
+    width: calc(1em * var(--head-1-size));
+    text-align: center;
+}
+
+
+/* Rests
+   Short rests inhabit one column, longer rests are centred in their duration
+   span. */
+
+music-bar music-rest {
+    justify-self: start;
+    grid-column-end: span 1;
+}
+
+/* Anything shorter than a quarter rest */
+music-bar music-rest[duration^="."],
+music-bar music-rest[duration^="0."] {
+    margin-left:  0.03125em;
+    margin-right: 0.03125em;
+}
+
+/* Triplet quarter rest */
+music-bar music-rest[duration="0.66"],
+/* A quarter rest */
+music-bar music-rest[duration="1"],
+/* A dotted quarter rest */
+music-bar music-rest[duration^="1.5"],
+/* A double dotted quarter rest */
+music-bar music-rest[duration^="1.75"] {
+    margin-left:  0.0625em;
+    margin-right: 0.0625em;
+}
+
+music-bar music-rest[duration^="1.33"] {
+    justify-self: center;
+    margin-left: 0.5em;
+    margin-right: 0.5em;
+    /* Make 2 beat rest span its durations */
+    grid-column-end: span calc(round(var(--columns-per-beat) * var(--duration)) - 1);
+}
+
+music-bar music-rest[duration="2"],
+music-bar music-rest[duration="3"],
+music-bar music-rest[duration="3.5"],
+music-bar music-rest[duration^="4"],
+music-bar music-rest[duration^="6"],
+music-bar music-rest[duration^="7"],
+music-bar music-rest[duration^="8"],
+music-bar .whole-rest {
+    justify-self: center;
+    margin-left: 0.625em;
+    margin-right: 0.625em;
+    /* Make 2 beat rests and longer span their durations */
+    grid-column-end: span calc(round(var(--columns-per-beat) * var(--duration)) - 1);
+}
+
+music-bar music-rest[duration="1"] + music-rest[duration="2"] {
+    margin-left: 0.5em;
+}
+
+
+/* Tuplets */
+
+music-bar .tuplet {
+    justify-self: stretch;
+    align-self: center;
+    /* Make tuplets span their heads and rests and no more */
+    grid-column-end: span calc(1 + round(var(--duration) * var(--columns-per-beat) * (var(--divisor) - 1) / var(--divisor)));
+}
+
+music-bar .tuplet[duration="4"][divisor="3"][rhythm$="0"],  /* 4 beat triplet ending in rest */
+music-bar .tuplet[duration="8"][divisor="3"][rhythm$="0"],  /* 8 beat triplet ending in rest */
+music-bar .tuplet[duration="8"][divisor="5"][rhythm$="0"],  /* 8 beat quintuplet ending in rest */
+music-bar .tuplet[duration="8"][divisor="6"][rhythm$="0"],  /* 8 beat sextuplet ending in rest */
+music-bar .tuplet[duration="8"][divisor="7"][rhythm$="0"],  /* 8 beat septuplet ending in rest */
+music-bar .tuplet[duration="8"][divisor="8"][rhythm$="0"] { /* 8 beat nonuplet ending in rest */
+    /* Make tuplets span minim and whole rests, symbols that span multiple columns */
+    grid-column-end: span calc(round(var(--duration) * var(--columns-per-beat) - 1));
+}
+
+
+/* Beams */
+
+music-bar music-beam {
+    justify-self: stretch;
+    width: auto;
+    max-width: none;
+    /* Beams span from first head column to last head column */
+    grid-column-end: span calc(round((var(--beat) + var(--duration)) * var(--columns-per-beat)) - round(var(--beat) * var(--columns-per-beat)));
+    /* TODO: Doesn't account for different head sizes (eg. drum parts) */
+    margin-right: calc(-0.8em * var(--stem-width) - var(--bar-column-gap));
+}
+
+music-bar music-beam {
+    transform: translate3d(0, calc(1em * var(--translate-y, 0)), 0);
+}
+
+music-bar music-beam[stem="up"] {
+    /* TODO: This doesnt take account of different head sizes */
+    transform: translate3d(calc(1em * var(--head-1-size) - 1px), calc(1em * var(--translate-y, 0)), 0);
+}
+
+music-bar .beam-note:has([glyph="headX"]) + music-beam[stem="up"] {
+    /* TODO: This does, but the selector is dodgy, it doesnt target exactly what
+       we need to target, it gets the last note of a beam rather than the first */
+    transform: translate3d(calc(1em * var(--head-x-size) - 0.5px), calc(1em * var(--translate-y, 0) - 0.2px), 0);
+}
+
+
+
+/* Words */
+
+music-bar .chord {
+    justify-self: start;
+    margin-left:  0;
+    margin-right: 0.25em;
+    /* Make chords span their full duration */
+    grid-column-end: span calc(round(nearest, var(--duration) * var(--columns-per-beat)));
+}
+
+music-bar .lyric {
+    justify-self: start;
+    /* Move words away from descending stalks just a fraction */
+    margin-left:  0.125em;
+    margin-right: 0.125em;
+    grid-column-end: span calc(round(nearest, var(--duration) * var(--columns-per-beat)));
+}
+
+music-bar music-tie {
+    justify-self: stretch;
+    /* Make tie span from end of one head to start of next. */
+    margin-left: calc(1.125em * var(--head-1-size));
+    min-width: 0.5em;
+    /* Ties span from one head to another minus the accidentals column */
+    grid-column-end: span calc(round(var(--duration) * var(--columns-per-beat)) - 1);
+}
+
+music-bar[duration="1"] music-tie[beat^="0"][duration^="1"],
+music-bar[duration="1"] music-tie[beat^="0.25"][duration^="0.75"],
+music-bar[duration="1"] music-tie[beat^="0.33"][duration^="0.66"],
+music-bar[duration="1"] music-tie[beat^="0.5"][duration^="0.5"],
+music-bar[duration="1"] music-tie[beat^="0.62"][duration^="0.37"],
+music-bar[duration="1"] music-tie[beat^="0.66"][duration^="0.33"],
+music-bar[duration="1"] music-tie[beat^="0.75"][duration^="0.25"],
+music-bar[duration="1"] music-tie[beat^="0.83"][duration^="0.16"],
+music-bar[duration="1"] music-tie[beat^="0.87"][duration^="0.12"],
+music-bar[duration="1"] music-tie[beat^="0.91"][duration^="0.08"],
+
+music-bar[duration="2"] music-tie[beat^="0"][duration^="2"],
+music-bar[duration="2"] music-tie[beat^="0.5"][duration^="1.5"],
+music-bar[duration="2"] music-tie[beat^="0.66"][duration^="1.33"],
+music-bar[duration="2"] music-tie[beat^="1"][duration^="1"],
+music-bar[duration="2"] music-tie[beat^="1.25"][duration^="0.75"],
+music-bar[duration="2"] music-tie[beat^="1.33"][duration^="0.66"],
+music-bar[duration="2"] music-tie[beat^="1.5"][duration^="0.5"],
+music-bar[duration="2"] music-tie[beat^="1.62"][duration^="0.37"],
+music-bar[duration="2"] music-tie[beat^="1.66"][duration^="0.33"],
+music-bar[duration="2"] music-tie[beat^="1.75"][duration^="0.25"],
+music-bar[duration="2"] music-tie[beat^="1.83"][duration^="0.16"],
+music-bar[duration="2"] music-tie[beat^="1.87"][duration^="0.12"],
+music-bar[duration="2"] music-tie[beat^="1.91"][duration^="0.08"],
+
+music-bar[duration="3"] music-tie[beat^="0"][duration^="3"],
+music-bar[duration="3"] music-tie[beat^="1"][duration^="2"],
+music-bar[duration="3"] music-tie[beat^="1.5"][duration^="1.5"],
+music-bar[duration="3"] music-tie[beat^="1.66"][duration^="1.33"],
+music-bar[duration="3"] music-tie[beat^="2"][duration^="1"],
+music-bar[duration="3"] music-tie[beat^="2.25"][duration^="0.75"],
+music-bar[duration="3"] music-tie[beat^="2.33"][duration^="0.66"],
+music-bar[duration="3"] music-tie[beat^="2.5"][duration^="0.5"],
+music-bar[duration="3"] music-tie[beat^="2.62"][duration^="0.37"],
+music-bar[duration="3"] music-tie[beat^="2.66"][duration^="0.33"],
+music-bar[duration="3"] music-tie[beat^="2.75"][duration^="0.25"],
+music-bar[duration="3"] music-tie[beat^="2.83"][duration^="0.16"],
+music-bar[duration="3"] music-tie[beat^="2.87"][duration^="0.12"],
+music-bar[duration="3"] music-tie[beat^="2.91"][duration^="0.08"],
+
+music-bar[duration="4"] music-tie[beat^="0"][duration^="4"],
+music-bar[duration="4"] music-tie[beat^="1"][duration^="3"],
+music-bar[duration="4"] music-tie[beat^="2"][duration^="2"],
+music-bar[duration="4"] music-tie[beat^="2.5"][duration^="1.5"],
+music-bar[duration="4"] music-tie[beat^="2.66"][duration^="1.33"],
+music-bar[duration="4"] music-tie[beat^="3"][duration^="1"],
+music-bar[duration="4"] music-tie[beat^="3.25"][duration^="0.75"],
+music-bar[duration="4"] music-tie[beat^="3.33"][duration^="0.66"],
+music-bar[duration="4"] music-tie[beat^="3.5"][duration^="0.5"],
+music-bar[duration="4"] music-tie[beat^="3.62"][duration^="0.37"],
+music-bar[duration="4"] music-tie[beat^="3.66"][duration^="0.33"],
+music-bar[duration="4"] music-tie[beat^="3.75"][duration^="0.25"],
+music-bar[duration="4"] music-tie[beat^="3.83"][duration^="0.16"],
+music-bar[duration="4"] music-tie[beat^="3.87"][duration^="0.12"],
+music-bar[duration="4"] music-tie[beat^="3.91"][duration^="0.08"],
+
+music-bar[duration="5"] music-tie[beat^="1"][duration^="4"],
+music-bar[duration="5"] music-tie[beat^="2"][duration^="3"],
+music-bar[duration="5"] music-tie[beat^="3"][duration^="2"],
+music-bar[duration="5"] music-tie[beat^="3.5"][duration^="1.5"],
+music-bar[duration="5"] music-tie[beat^="3.66"][duration^="1.33"],
+music-bar[duration="5"] music-tie[beat^="4"][duration^="1"],
+music-bar[duration="5"] music-tie[beat^="4.25"][duration^="0.75"],
+music-bar[duration="5"] music-tie[beat^="4.33"][duration^="0.66"],
+music-bar[duration="5"] music-tie[beat^="4.5"][duration^="0.5"],
+music-bar[duration="5"] music-tie[beat^="4.62"][duration^="0.37"],
+music-bar[duration="5"] music-tie[beat^="4.66"][duration^="0.33"],
+music-bar[duration="5"] music-tie[beat^="4.75"][duration^="0.25"],
+music-bar[duration="5"] music-tie[beat^="4.83"][duration^="0.16"],
+music-bar[duration="5"] music-tie[beat^="4.87"][duration^="0.12"],
+music-bar[duration="5"] music-tie[beat^="4.91"][duration^="0.08"],
+
+music-bar[duration="6"] music-tie[beat^="0"][duration^="6"],
+music-bar[duration="6"] music-tie[beat^="2"][duration^="4"],
+music-bar[duration="6"] music-tie[beat^="3"][duration^="3"],
+music-bar[duration="6"] music-tie[beat^="4"][duration^="2"],
+music-bar[duration="6"] music-tie[beat^="4.5"][duration^="1.5"],
+music-bar[duration="6"] music-tie[beat^="4.66"][duration^="1.33"],
+music-bar[duration="6"] music-tie[beat^="5"][duration^="1"],
+music-bar[duration="6"] music-tie[beat^="5.25"][duration^="0.75"],
+music-bar[duration="6"] music-tie[beat^="5.33"][duration^="0.66"],
+music-bar[duration="6"] music-tie[beat^="5.5"][duration^="0.5"],
+music-bar[duration="6"] music-tie[beat^="5.62"][duration^="0.37"],
+music-bar[duration="6"] music-tie[beat^="5.66"][duration^="0.33"],
+music-bar[duration="6"] music-tie[beat^="5.75"][duration^="0.25"],
+music-bar[duration="6"] music-tie[beat^="5.83"][duration^="0.16"],
+music-bar[duration="6"] music-tie[beat^="5.87"][duration^="0.12"],
+music-bar[duration="6"] music-tie[beat^="5.91"][duration^="0.08"] {
+    /* Stretch ties over following bar line */
+    /* - bar start gap - half of head width */
+    margin-right: -0.375em;
+}
+
+
+
+/* Double bar line */
+
+music-bar > music-barline {
+    grid-column: -1;
+    white-space: nowrap;
+}
+
+music-bar {
+    position: relative;
+}
+
+music-bar > music-barcount {
+    position: absolute;
+    grid-column: auto;
+    grid-row: auto;
+    left: -1em;
+    top: calc(50% + 2.4em);
+    width: 2em;
+    font-family: system-ui;
+    font-size: 0.3125em;
+    line-height: 0.8em;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.end-bar + music-bar::before {
+    /* Bar count */
+    content: attr(count);
+    position: absolute;
+    grid-column: 1;
+    grid-row: 1;
+    left: 0; /*calc(-1 * var(--bar-padding-left));/* - 1em / 0.3125);*/
+    top: 2em;
+    width: 2em;
+    margin-left: -1em;
+    margin-right: -1em;
+    font-family: system-ui;
+    font-size: 0.3125em;
+    line-height: 0.8em;
+    text-align: center;
+    white-space: nowrap;
+}
+
+music-bar:first-child::before,
+:not(music-bar) + music-bar::before {
+    display: none;
+}

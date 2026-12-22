@@ -1,0 +1,104 @@
+/*
+.timesig {
+    display: grid;
+    grid-auto-flow: rows;
+}
+
+.timesig > * {
+    font-weight: bold;
+    align-self: end;
+    justify-self: center;
+    margin: 0;
+}
+
+.timesig > * + * {
+    align-self: start;
+    justify-self: center;
+}
+*/
+
+/* The 'new' way! */
+
+music-time {
+    display: inline-grid;
+    row-gap: 0;
+    max-height: 1.84em;
+}
+
+music-time::before,
+music-time::after {
+    display: block;
+    position: static;
+
+    font-size: inherit;
+    line-height: 0.625em;
+
+    margin: 0;
+    grid-column: 1;
+    justify-self: center;
+    vertical-align: baseline;
+}
+
+music-time::before {
+    grid-row: 1;
+    align-self: end;
+}
+
+music-time::after {
+    grid-row: 2;
+    align-self: start;
+}
+
+/* Time signature numerators via ::before */
+music-time[signature^="0/"]::before  { content: '\E080'; }
+music-time[signature^="1/"]::before  { content: '\E081'; }
+music-time[signature^="2/"]::before  { content: '\E082'; }
+music-time[signature^="3/"]::before  { content: '\E083'; }
+music-time[signature^="4/"]::before  { content: '\E084'; }
+music-time[signature^="5/"]::before  { content: '\E085'; }
+music-time[signature^="6/"]::before  { content: '\E086'; }
+music-time[signature^="7/"]::before  { content: '\E087'; }
+music-time[signature^="8/"]::before  { content: '\E088'; }
+music-time[signature^="9/"]::before  { content: '\E089'; }
+music-time[signature^="10/"]::before { content: '\E081\E080'; }
+music-time[signature^="11/"]::before { content: '\E081\E081'; }
+music-time[signature^="12/"]::before { content: '\E081\E082'; }
+music-time[signature^="13/"]::before { content: '\E081\E083'; }
+music-time[signature^="14/"]::before { content: '\E081\E084'; }
+music-time[signature^="15/"]::before { content: '\E081\E085'; }
+music-time[signature^="16/"]::before { content: '\E081\E086'; }
+music-time[signature^="17/"]::before { content: '\E081\E087'; }
+music-time[signature^="18/"]::before { content: '\E081\E088'; }
+music-time[signature^="19/"]::before { content: '\E081\E089'; }
+music-time[signature^="20/"]::before { content: '\E082\E080'; }
+music-time[signature^="21/"]::before { content: '\E082\E081'; }
+
+/* Time signature denominators via ::after */
+music-time[signature$="/1"]::after  { content: '\E081'; }
+music-time[signature$="/2"]::after  { content: '\E082'; }
+music-time[signature$="/4"]::after  { content: '\E084'; }
+music-time[signature$="/8"]::after  { content: '\E088'; }
+music-time[signature$="/16"]::after { content: '\E081\E086'; }
+music-time[signature$="/32"]::after { content: '\E083\E082'; }
+
+/* Common and cut time symbols span both rows */
+music-time[signature="common"]::before,
+music-time[signature="C"]::before {
+    content: '\E08A';
+    grid-row: 1 / span 2;
+    align-self: center;
+    line-height: 1em;
+}
+
+music-time[signature="cut"]::before {
+    content: '\E08B';
+    grid-row: 1 / span 2;
+    align-self: center;
+    line-height: 1em;
+}
+
+music-time[signature="common"]::after,
+music-time[signature="C"]::after,
+music-time[signature="cut"]::after {
+    content: none;
+}

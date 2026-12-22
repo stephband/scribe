@@ -1,0 +1,191 @@
+
+music-staff[type="grand"] {
+    padding-top: 0.0625em;
+    padding-bottom: 0.0625em;
+    /* Total 6em height */
+    grid-template-rows:
+        [A6 max] 0.125em
+        [G6] 0.125em
+        [F6 chords] 0.125em
+        [E6] 0.125em
+        [D6] 0.125em
+        [C6] 0.125em
+        [B5] 0.125em
+        [A5] 0.125em
+        [G5] 0.125em
+        [F5 rh-top stave-top] 0.125em
+        [E5] 0.125em
+        [D5] 0.125em
+        [C5] 0.125em
+        [B4 rh-center] 0.125em
+        [A4] 0.125em
+        [G4] 0.125em
+        [F4] 0.125em
+        [E4] 0.125em
+        [D4 rh-bottom] 0.125em
+        [C4] 0.125em
+        [rh-B3] 0.125em
+        [lh-B4 rh-A3] 0.125em
+        [lh-A4 rh-G3] 0.125em
+        [stave-center lyrics lh-G4 rh-F3] 0.125em
+        [lh-F4 rh-E3] 0.125em
+        [lh-E4 rh-D3] 0.125em
+        [lh-D4] 0.125em
+        [lh-C4] 0.125em
+        [B3] 0.125em
+        [A3 lh-top] 0.125em
+        [G3] 0.125em
+        [F3] 0.125em
+        [E3] 0.125em
+        [D3 lh-center] 0.125em
+        [C3] 0.125em
+        [B2] 0.125em
+        [A2] 0.125em
+        [G2] 0.125em
+        [F2 lh-bottom stave-bottom] 0.125em
+        [E2 barcount] 0.125em
+        [D2] 0.125em
+        [C2] 0.125em
+        [B1] 0.125em
+        [A1] 0.125em
+        [G1] 0.125em
+        [F1] 0.125em
+        [E1] 0.125em
+        [min];
+
+    /*background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 -14.5 1 29" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">\
+        <style>line{vector-effect:non-scaling-stroke;stroke:currentcolor;stroke-width:0.04em;stroke-linejoin:round;stroke-linecap:round;fill:none;}</style>\
+        <line x1="0" x2="1" y1="-14" y2="-14"></line>\
+        <line x1="0" x2="1" y1="-12" y2="-12"></line>\
+        <line x1="0" x2="1" y1="-10" y2="-10"></line>\
+        <line x1="0" x2="1" y1="-8"  y2="-8"></line>\
+        <line x1="0" x2="1" y1="-6"  y2="-6"></line>\
+        <line x1="0" x2="1" y1="6"   y2="6"></line>\
+        <line x1="0" x2="1" y1="8"   y2="8"></line>\
+        <line x1="0" x2="1" y1="10"  y2="10"></line>\
+        <line x1="0" x2="1" y1="12"  y2="12"></line>\
+        <line x1="0" x2="1" y1="14"  y2="14"></line>\
+    </svg>');
+
+    background-size: 100% 3.625em;*/
+
+    background-image: linear-gradient(to bottom,
+        transparent 0,
+        transparent calc(0.125em - 0.5 * var(--line-thickness)), currentcolor calc(0.125em - 0.5 * var(--line-thickness)), currentcolor calc(0.125em + 0.5 * var(--line-thickness)), transparent calc(0.125em + 0.5 * var(--line-thickness)),
+        transparent calc(0.375em - 0.5 * var(--line-thickness)), currentcolor calc(0.375em - 0.5 * var(--line-thickness)), currentcolor calc(0.375em + 0.5 * var(--line-thickness)), transparent calc(0.375em + 0.5 * var(--line-thickness)),
+        transparent calc(0.625em - 0.5 * var(--line-thickness)), currentcolor calc(0.625em - 0.5 * var(--line-thickness)), currentcolor calc(0.625em + 0.5 * var(--line-thickness)), transparent calc(0.625em + 0.5 * var(--line-thickness)),
+        transparent calc(0.875em - 0.5 * var(--line-thickness)), currentcolor calc(0.875em - 0.5 * var(--line-thickness)), currentcolor calc(0.875em + 0.5 * var(--line-thickness)), transparent calc(0.875em + 0.5 * var(--line-thickness)),
+        transparent calc(1.125em - 0.5 * var(--line-thickness)), currentcolor calc(1.125em - 0.5 * var(--line-thickness)), currentcolor calc(1.125em + 0.5 * var(--line-thickness)), transparent calc(1.125em + 0.5 * var(--line-thickness)),
+
+        transparent calc(2.625em - 0.5 * var(--line-thickness)), currentcolor calc(2.625em - 0.5 * var(--line-thickness)), currentcolor calc(2.625em + 0.5 * var(--line-thickness)), transparent calc(2.625em + 0.5 * var(--line-thickness)),
+        transparent calc(2.875em - 0.5 * var(--line-thickness)), currentcolor calc(2.875em - 0.5 * var(--line-thickness)), currentcolor calc(2.875em + 0.5 * var(--line-thickness)), transparent calc(2.875em + 0.5 * var(--line-thickness)),
+        transparent calc(3.125em - 0.5 * var(--line-thickness)), currentcolor calc(3.125em - 0.5 * var(--line-thickness)), currentcolor calc(3.125em + 0.5 * var(--line-thickness)), transparent calc(3.125em + 0.5 * var(--line-thickness)),
+        transparent calc(3.375em - 0.5 * var(--line-thickness)), currentcolor calc(3.375em - 0.5 * var(--line-thickness)), currentcolor calc(3.375em + 0.5 * var(--line-thickness)), transparent calc(3.375em + 0.5 * var(--line-thickness)),
+        transparent calc(3.625em - 0.5 * var(--line-thickness)), currentcolor calc(3.625em - 0.5 * var(--line-thickness)), currentcolor calc(3.625em + 0.5 * var(--line-thickness)), transparent calc(3.625em + 0.5 * var(--line-thickness)),
+        transparent 100%
+    );
+
+    background-size: 100% 3.75em;
+}
+
+music-staff[type="grand"] > music-rest,
+music-staff[type="grand"] > music-time,
+music-staff[type="grand"] > music-barrepeat,
+music-staff[type="grand"] > music-rest[voice="rh"],
+music-staff[type="grand"] > music-time[voice="rh"],
+music-staff[type="grand"] > music-barrepeat[voice="rh"] {
+    grid-row: B4;
+}
+
+music-staff[type="grand"] > music-rest[voice="lh"],
+music-staff[type="grand"] > music-time[voice="lh"],
+music-staff[type="grand"] > music-barrepeat[voice="lh"] {
+    grid-row: D3;
+}
+
+music-staff[type="grand"] > .text {
+    align-self: center;
+}
+
+/* Map left and right hand specific pitches to rows between treble and bass staves */
+music-staff[type="grand"] > [voice^="rh"][pitch^="B"][pitch$="3"]  { grid-row: rh-B3; }
+music-staff[type="grand"] > [voice^="rh"][pitch^="A"][pitch$="3"]  { grid-row: rh-A3; }
+music-staff[type="grand"] > [voice^="rh"][pitch^="G"][pitch$="3"]  { grid-row: rh-G3; }
+music-staff[type="grand"] > [voice^="rh"][pitch^="F"][pitch$="3"]  { grid-row: rh-F3; }
+music-staff[type="grand"] > [voice^="rh"][pitch^="E"][pitch$="3"]  { grid-row: rh-E3; }
+music-staff[type="grand"] > [voice^="rh"][pitch^="D"][pitch$="3"]  { grid-row: rh-D3; }
+/* Fudge */
+music-staff[type="grand"] > [voice^="alto"][pitch^="B"][pitch$="3"]  { grid-row: rh-B3; }
+music-staff[type="grand"] > [voice^="alto"][pitch^="A"][pitch$="3"]  { grid-row: rh-A3; }
+music-staff[type="grand"] > [voice^="alto"][pitch^="G"][pitch$="3"]  { grid-row: rh-G3; }
+music-staff[type="grand"] > [voice^="alto"][pitch^="F"][pitch$="3"]  { grid-row: rh-F3; }
+music-staff[type="grand"] > [voice^="alto"][pitch^="E"][pitch$="3"]  { grid-row: rh-E3; }
+music-staff[type="grand"] > [voice^="alto"][pitch^="D"][pitch$="3"]  { grid-row: rh-D3; }
+
+music-staff[type="grand"] > [voice^="lh"][pitch^="B"][pitch$="4"]  { grid-row: lh-B4; }
+music-staff[type="grand"] > [voice^="lh"][pitch^="A"][pitch$="4"]  { grid-row: lh-A4; }
+music-staff[type="grand"] > [voice^="lh"][pitch^="G"][pitch$="4"]  { grid-row: lh-G4; }
+music-staff[type="grand"] > [voice^="lh"][pitch^="F"][pitch$="4"]  { grid-row: lh-F4; }
+music-staff[type="grand"] > [voice^="lh"][pitch^="E"][pitch$="4"]  { grid-row: lh-E4; }
+music-staff[type="grand"] > [voice^="lh"][pitch^="D"][pitch$="4"]  { grid-row: lh-D4; }
+music-staff[type="grand"] > [voice^="lh"][pitch^="C"][pitch$="4"]  { grid-row: lh-C4; }
+/* Fudge */
+music-staff[type="grand"] > [voice^="tenor"][pitch^="B"][pitch$="4"]  { grid-row: lh-B4; }
+music-staff[type="grand"] > [voice^="tenor"][pitch^="A"][pitch$="4"]  { grid-row: lh-A4; }
+music-staff[type="grand"] > [voice^="tenor"][pitch^="G"][pitch$="4"]  { grid-row: lh-G4; }
+music-staff[type="grand"] > [voice^="tenor"][pitch^="F"][pitch$="4"]  { grid-row: lh-F4; }
+music-staff[type="grand"] > [voice^="tenor"][pitch^="E"][pitch$="4"]  { grid-row: lh-E4; }
+music-staff[type="grand"] > [voice^="tenor"][pitch^="D"][pitch$="4"]  { grid-row: lh-D4; }
+music-staff[type="grand"] > [voice^="tenor"][pitch^="C"][pitch$="4"]  { grid-row: lh-C4; }
+
+music-staff[type="grand"] > [voice^="bass"][pitch^="B"][pitch$="4"]  { grid-row: lh-B4; }
+music-staff[type="grand"] > [voice^="bass"][pitch^="A"][pitch$="4"]  { grid-row: lh-A4; }
+music-staff[type="grand"] > [voice^="bass"][pitch^="G"][pitch$="4"]  { grid-row: lh-G4; }
+music-staff[type="grand"] > [voice^="bass"][pitch^="F"][pitch$="4"]  { grid-row: lh-F4; }
+music-staff[type="grand"] > [voice^="bass"][pitch^="E"][pitch$="4"]  { grid-row: lh-E4; }
+music-staff[type="grand"] > [voice^="bass"][pitch^="D"][pitch$="4"]  { grid-row: lh-D4; }
+music-staff[type="grand"] > [voice^="bass"][pitch^="C"][pitch$="4"]  { grid-row: lh-C4; }
+
+/* Map unoctaved pitches to stave lines for key signatures. */
+music-staff[type="grand"] > [pitch="F♭"] { grid-row-start: F4; }
+music-staff[type="grand"] > [pitch="C♭"] { grid-row-start: C5; }
+music-staff[type="grand"] > [pitch="G♭"] { grid-row-start: G4; }
+music-staff[type="grand"] > [pitch="D♭"] { grid-row-start: D5; }
+music-staff[type="grand"] > [pitch="A♭"] { grid-row-start: A4; }
+music-staff[type="grand"] > [pitch="E♭"] { grid-row-start: E5; }
+music-staff[type="grand"] > [pitch="B♭"] { grid-row-start: B4; }
+music-staff[type="grand"] > [pitch="F♯"] { grid-row-start: F5; }
+music-staff[type="grand"] > [pitch="C♯"] { grid-row-start: C5; }
+music-staff[type="grand"] > [pitch="G♯"] { grid-row-start: G5; }
+music-staff[type="grand"] > [pitch="D♯"] { grid-row-start: D5; }
+music-staff[type="grand"] > [pitch="A♯"] { grid-row-start: A4; }
+music-staff[type="grand"] > [pitch="E♯"] { grid-row-start: E5; }
+music-staff[type="grand"] > [pitch="B♯"] { grid-row-start: B4; }
+
+music-staff[type="grand"] > [pitch="F♭"][voice="lh"] { grid-row-start: F2; }
+music-staff[type="grand"] > [pitch="C♭"][voice="lh"] { grid-row-start: C3; }
+music-staff[type="grand"] > [pitch="G♭"][voice="lh"] { grid-row-start: G2; }
+music-staff[type="grand"] > [pitch="D♭"][voice="lh"] { grid-row-start: D3; }
+music-staff[type="grand"] > [pitch="A♭"][voice="lh"] { grid-row-start: A2; }
+music-staff[type="grand"] > [pitch="E♭"][voice="lh"] { grid-row-start: E3; }
+music-staff[type="grand"] > [pitch="B♭"][voice="lh"] { grid-row-start: B2; }
+music-staff[type="grand"] > [pitch="F♯"][voice="lh"] { grid-row-start: F3; }
+music-staff[type="grand"] > [pitch="C♯"][voice="lh"] { grid-row-start: C3; }
+music-staff[type="grand"] > [pitch="G♯"][voice="lh"] { grid-row-start: G3; }
+music-staff[type="grand"] > [pitch="D♯"][voice="lh"] { grid-row-start: D3; }
+music-staff[type="grand"] > [pitch="A♯"][voice="lh"] { grid-row-start: A2; }
+music-staff[type="grand"] > [pitch="E♯"][voice="lh"] { grid-row-start: E3; }
+music-staff[type="grand"] > [pitch="B♯"][voice="lh"] { grid-row-start: B2; }
+
+music-staff[type="grand"] > .up-ledge[voice="soprano"],
+music-staff[type="grand"] > .up-ledge[voice="alto"],
+music-staff[type="grand"] > .up-ledge[voice="rh"]   { grid-row-end:   rh-top; }
+music-staff[type="grand"] > .down-ledge[voice="soprano"],
+music-staff[type="grand"] > .down-ledge[voice="alto"],
+music-staff[type="grand"] > .down-ledge[voice="rh"] { grid-row-start: rh-bottom; }
+music-staff[type="grand"] > .up-ledge[voice="tenor"],
+music-staff[type="grand"] > .up-ledge[voice="bass"],
+music-staff[type="grand"] > .up-ledge[voice="lh"] { grid-row-end:   lh-top; }
+music-staff[type="grand"] > .down-ledge[voice="tenor"],
+music-staff[type="grand"] > .down-ledge[voice="bass"],
+music-staff[type="grand"] > .down-ledge[voice="lh"] { grid-row-start: lh-bottom; }

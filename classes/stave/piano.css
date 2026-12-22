@@ -91,14 +91,14 @@
 
 .grand-stave > .rest,
 .piano-stave > .rest,
-.grand-stave > .timesig,
-.piano-stave > .timesig,
+.grand-stave > music-time,
+.piano-stave > music-time,
 .grand-stave > .barrepeat,
 .piano-stave > .barrepeat,
 .grand-stave > .rest[voice="rh"],
 .piano-stave > .rest[voice="rh"],
-.grand-stave > .timesig[voice="rh"],
-.piano-stave > .timesig[voice="rh"],
+.grand-stave > music-time[voice="rh"],
+.piano-stave > music-time[voice="rh"],
 .grand-stave > .barrepeat[voice="rh"],
 .piano-stave > .barrepeat[voice="rh"] {
     grid-row: B4;
@@ -106,8 +106,8 @@
 
 .grand-stave > .rest[voice="lh"],
 .piano-stave > .rest[voice="lh"],
-.grand-stave > .timesig[voice="lh"],
-.piano-stave > .timesig[voice="lh"],
+.grand-stave > music-time[voice="lh"],
+.piano-stave > music-time[voice="lh"],
 .grand-stave > .barrepeat[voice="lh"],
 .piano-stave > .barrepeat[voice="lh"] {
     grid-row: D3;

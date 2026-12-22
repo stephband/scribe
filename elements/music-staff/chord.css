@@ -1,0 +1,34 @@
+
+music-staff[type="chord"] {
+    grid-template-rows:
+        [max] 0.125em
+        0.125em
+        0.125em
+        [stave-top] 0.125em
+        0.125em
+        0.125em
+        0.125em
+        0.125em
+        [stave-center stave-top] 0.125em
+        0.125em
+        0.125em
+        [chords] 0.125em
+        0.125em
+        [stave-bottom] 0.125em
+        [barcount] 0.125em
+        [lyrics] 0.125em
+        [min];
+
+    background-image: none;
+}
+
+/* TEMP */
+/* Just a precaution. */
+music-staff[type="chord"] > .ledge,
+music-staff[type="chord"] > music-acci {
+    display: none !important;
+}
+
+music-staff[type="chord"] > [pitch]  {
+    display: none !important;
+}

@@ -1,4 +1,7 @@
+
+music-rest,
 .rest {
+    display: inline-block;
     justify-self: center;
     line-height: 0.75em;
     height: auto;
