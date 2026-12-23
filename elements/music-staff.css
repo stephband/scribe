@@ -25,6 +25,11 @@ music-staff {
     padding-left: 0.125em;
     padding-right: 0.125em;
 
+    padding-top: 0.0625em;
+    padding-bottom: 0.0625em;
+    grid-template-rows:
+        [A4 stave-top stave-center stave-bottom max] 0.125em
+        [min];
     /* Prevent stray content from breaking layout */
     grid-auto-rows: 0;
     row-gap: 0;
@@ -87,210 +92,210 @@ music-staff {
     );
 }
 
-music-staff > [pitch^="G"][pitch$="9"] { grid-row: G9; }
-music-staff > [pitch^="F"][pitch$="9"] { grid-row: F9; }
-music-staff > [pitch^="E"][pitch$="9"] { grid-row: E9; }
-music-staff > [pitch^="D"][pitch$="9"] { grid-row: D9; }
-music-staff > [pitch^="C"][pitch$="9"] { grid-row: C9; }
-music-staff > [pitch^="B"][pitch$="8"] { grid-row: B8; }
-music-staff > [pitch^="A"][pitch$="8"] { grid-row: A8; }
-music-staff > [pitch^="G"][pitch$="8"] { grid-row: G8; }
-music-staff > [pitch^="F"][pitch$="8"] { grid-row: F8; }
-music-staff > [pitch^="E"][pitch$="8"] { grid-row: E8; }
-music-staff > [pitch^="D"][pitch$="8"] { grid-row: D8; }
-music-staff > [pitch^="C"][pitch$="8"] { grid-row: C8; }
-music-staff > [pitch^="B"][pitch$="7"] { grid-row: B7; }
-music-staff > [pitch^="A"][pitch$="7"] { grid-row: A7; }
-music-staff > [pitch^="G"][pitch$="7"] { grid-row: G7; }
-music-staff > [pitch^="F"][pitch$="7"] { grid-row: F7; }
-music-staff > [pitch^="E"][pitch$="7"] { grid-row: E7; }
-music-staff > [pitch^="D"][pitch$="7"] { grid-row: D7; }
-music-staff > [pitch^="C"][pitch$="7"] { grid-row: C7; }
-music-staff > [pitch^="B"][pitch$="6"] { grid-row: B6; }
-music-staff > [pitch^="A"][pitch$="6"] { grid-row: A6; }
-music-staff > [pitch^="G"][pitch$="6"] { grid-row: G6; }
-music-staff > [pitch^="F"][pitch$="6"] { grid-row: F6; }
-music-staff > [pitch^="E"][pitch$="6"] { grid-row: E6; }
-music-staff > [pitch^="D"][pitch$="6"] { grid-row: D6; }
-music-staff > [pitch^="C"][pitch$="6"] { grid-row: C6; }
-music-staff > [pitch^="B"][pitch$="5"] { grid-row: B5; }
-music-staff > [pitch^="A"][pitch$="5"] { grid-row: A5; }
-music-staff > [pitch^="G"][pitch$="5"] { grid-row: G5; }
-music-staff > [pitch^="F"][pitch$="5"] { grid-row: F5; }
-music-staff > [pitch^="E"][pitch$="5"] { grid-row: E5; }
-music-staff > [pitch^="D"][pitch$="5"] { grid-row: D5; }
-music-staff > [pitch^="C"][pitch$="5"] { grid-row: C5; }
-music-staff > [pitch^="B"][pitch$="4"] { grid-row: B4; }
-music-staff > [pitch^="A"][pitch$="4"] { grid-row: A4; }
-music-staff > [pitch^="G"][pitch$="4"] { grid-row: G4; }
-music-staff > [pitch^="F"][pitch$="4"] { grid-row: F4; }
-music-staff > [pitch^="E"][pitch$="4"] { grid-row: E4; }
-music-staff > [pitch^="D"][pitch$="4"] { grid-row: D4; }
-music-staff > [pitch^="C"][pitch$="4"] { grid-row: C4; }
-music-staff > [pitch^="B"][pitch$="3"] { grid-row: B3; }
-music-staff > [pitch^="A"][pitch$="3"] { grid-row: A3; }
-music-staff > [pitch^="G"][pitch$="3"] { grid-row: G3; }
-music-staff > [pitch^="F"][pitch$="3"] { grid-row: F3; }
-music-staff > [pitch^="E"][pitch$="3"] { grid-row: E3; }
-music-staff > [pitch^="D"][pitch$="3"] { grid-row: D3; }
-music-staff > [pitch^="C"][pitch$="3"] { grid-row: C3; }
-music-staff > [pitch^="B"][pitch$="2"] { grid-row: B2; }
-music-staff > [pitch^="A"][pitch$="2"] { grid-row: A2; }
-music-staff > [pitch^="G"][pitch$="2"] { grid-row: G2; }
-music-staff > [pitch^="F"][pitch$="2"] { grid-row: F2; }
-music-staff > [pitch^="E"][pitch$="2"] { grid-row: E2; }
-music-staff > [pitch^="D"][pitch$="2"] { grid-row: D2; }
-music-staff > [pitch^="C"][pitch$="2"] { grid-row: C2; }
-music-staff > [pitch^="B"][pitch$="1"] { grid-row: B1; }
-music-staff > [pitch^="A"][pitch$="1"] { grid-row: A1; }
-music-staff > [pitch^="G"][pitch$="1"] { grid-row: G1; }
-music-staff > [pitch^="F"][pitch$="1"] { grid-row: F1; }
-music-staff > [pitch^="E"][pitch$="1"] { grid-row: E1; }
-music-staff > [pitch^="D"][pitch$="1"] { grid-row: D1; }
-music-staff > [pitch^="C"][pitch$="1"] { grid-row: C1; }
-music-staff > [pitch^="B"][pitch$="0"] { grid-row: B0; }
-music-staff > [pitch^="A"][pitch$="0"] { grid-row: A0; }
-music-staff > [pitch^="G"][pitch$="0"] { grid-row: G0; }
-music-staff > [pitch^="F"][pitch$="0"] { grid-row: F0; }
-music-staff > [pitch^="E"][pitch$="0"] { grid-row: E0; }
-music-staff > [pitch^="D"][pitch$="0"] { grid-row: D0; }
-music-staff > [pitch^="C"][pitch$="0"] { grid-row: C0; }
-music-staff > [pitch^="B"][pitch$="-1"] { grid-row: B-1; }
-music-staff > [pitch^="A"][pitch$="-1"] { grid-row: A-1; }
-music-staff > [pitch^="G"][pitch$="-1"] { grid-row: G-1; }
-music-staff > [pitch^="F"][pitch$="-1"] { grid-row: F-1; }
-music-staff > [pitch^="E"][pitch$="-1"] { grid-row: E-1; }
-music-staff > [pitch^="D"][pitch$="-1"] { grid-row: D-1; }
-music-staff > [pitch^="C"][pitch$="-1"] { grid-row: C-1; }
+music-staff [pitch^="G"][pitch$="9"] { grid-row: G9; }
+music-staff [pitch^="F"][pitch$="9"] { grid-row: F9; }
+music-staff [pitch^="E"][pitch$="9"] { grid-row: E9; }
+music-staff [pitch^="D"][pitch$="9"] { grid-row: D9; }
+music-staff [pitch^="C"][pitch$="9"] { grid-row: C9; }
+music-staff [pitch^="B"][pitch$="8"] { grid-row: B8; }
+music-staff [pitch^="A"][pitch$="8"] { grid-row: A8; }
+music-staff [pitch^="G"][pitch$="8"] { grid-row: G8; }
+music-staff [pitch^="F"][pitch$="8"] { grid-row: F8; }
+music-staff [pitch^="E"][pitch$="8"] { grid-row: E8; }
+music-staff [pitch^="D"][pitch$="8"] { grid-row: D8; }
+music-staff [pitch^="C"][pitch$="8"] { grid-row: C8; }
+music-staff [pitch^="B"][pitch$="7"] { grid-row: B7; }
+music-staff [pitch^="A"][pitch$="7"] { grid-row: A7; }
+music-staff [pitch^="G"][pitch$="7"] { grid-row: G7; }
+music-staff [pitch^="F"][pitch$="7"] { grid-row: F7; }
+music-staff [pitch^="E"][pitch$="7"] { grid-row: E7; }
+music-staff [pitch^="D"][pitch$="7"] { grid-row: D7; }
+music-staff [pitch^="C"][pitch$="7"] { grid-row: C7; }
+music-staff [pitch^="B"][pitch$="6"] { grid-row: B6; }
+music-staff [pitch^="A"][pitch$="6"] { grid-row: A6; }
+music-staff [pitch^="G"][pitch$="6"] { grid-row: G6; }
+music-staff [pitch^="F"][pitch$="6"] { grid-row: F6; }
+music-staff [pitch^="E"][pitch$="6"] { grid-row: E6; }
+music-staff [pitch^="D"][pitch$="6"] { grid-row: D6; }
+music-staff [pitch^="C"][pitch$="6"] { grid-row: C6; }
+music-staff [pitch^="B"][pitch$="5"] { grid-row: B5; }
+music-staff [pitch^="A"][pitch$="5"] { grid-row: A5; }
+music-staff [pitch^="G"][pitch$="5"] { grid-row: G5; }
+music-staff [pitch^="F"][pitch$="5"] { grid-row: F5; }
+music-staff [pitch^="E"][pitch$="5"] { grid-row: E5; }
+music-staff [pitch^="D"][pitch$="5"] { grid-row: D5; }
+music-staff [pitch^="C"][pitch$="5"] { grid-row: C5; }
+music-staff [pitch^="B"][pitch$="4"] { grid-row: B4; }
+music-staff [pitch^="A"][pitch$="4"] { grid-row: A4; }
+music-staff [pitch^="G"][pitch$="4"] { grid-row: G4; }
+music-staff [pitch^="F"][pitch$="4"] { grid-row: F4; }
+music-staff [pitch^="E"][pitch$="4"] { grid-row: E4; }
+music-staff [pitch^="D"][pitch$="4"] { grid-row: D4; }
+music-staff [pitch^="C"][pitch$="4"] { grid-row: C4; }
+music-staff [pitch^="B"][pitch$="3"] { grid-row: B3; }
+music-staff [pitch^="A"][pitch$="3"] { grid-row: A3; }
+music-staff [pitch^="G"][pitch$="3"] { grid-row: G3; }
+music-staff [pitch^="F"][pitch$="3"] { grid-row: F3; }
+music-staff [pitch^="E"][pitch$="3"] { grid-row: E3; }
+music-staff [pitch^="D"][pitch$="3"] { grid-row: D3; }
+music-staff [pitch^="C"][pitch$="3"] { grid-row: C3; }
+music-staff [pitch^="B"][pitch$="2"] { grid-row: B2; }
+music-staff [pitch^="A"][pitch$="2"] { grid-row: A2; }
+music-staff [pitch^="G"][pitch$="2"] { grid-row: G2; }
+music-staff [pitch^="F"][pitch$="2"] { grid-row: F2; }
+music-staff [pitch^="E"][pitch$="2"] { grid-row: E2; }
+music-staff [pitch^="D"][pitch$="2"] { grid-row: D2; }
+music-staff [pitch^="C"][pitch$="2"] { grid-row: C2; }
+music-staff [pitch^="B"][pitch$="1"] { grid-row: B1; }
+music-staff [pitch^="A"][pitch$="1"] { grid-row: A1; }
+music-staff [pitch^="G"][pitch$="1"] { grid-row: G1; }
+music-staff [pitch^="F"][pitch$="1"] { grid-row: F1; }
+music-staff [pitch^="E"][pitch$="1"] { grid-row: E1; }
+music-staff [pitch^="D"][pitch$="1"] { grid-row: D1; }
+music-staff [pitch^="C"][pitch$="1"] { grid-row: C1; }
+music-staff [pitch^="B"][pitch$="0"] { grid-row: B0; }
+music-staff [pitch^="A"][pitch$="0"] { grid-row: A0; }
+music-staff [pitch^="G"][pitch$="0"] { grid-row: G0; }
+music-staff [pitch^="F"][pitch$="0"] { grid-row: F0; }
+music-staff [pitch^="E"][pitch$="0"] { grid-row: E0; }
+music-staff [pitch^="D"][pitch$="0"] { grid-row: D0; }
+music-staff [pitch^="C"][pitch$="0"] { grid-row: C0; }
+music-staff [pitch^="B"][pitch$="-1"] { grid-row: B-1; }
+music-staff [pitch^="A"][pitch$="-1"] { grid-row: A-1; }
+music-staff [pitch^="G"][pitch$="-1"] { grid-row: G-1; }
+music-staff [pitch^="F"][pitch$="-1"] { grid-row: F-1; }
+music-staff [pitch^="E"][pitch$="-1"] { grid-row: E-1; }
+music-staff [pitch^="D"][pitch$="-1"] { grid-row: D-1; }
+music-staff [pitch^="C"][pitch$="-1"] { grid-row: C-1; }
 
-music-staff > [pitch="N127"] { grid-row: N127; }
-music-staff > [pitch="N126"] { grid-row: N126; }
-music-staff > [pitch="N125"] { grid-row: N125; }
-music-staff > [pitch="N124"] { grid-row: N124; }
-music-staff > [pitch="N123"] { grid-row: N123; }
-music-staff > [pitch="N122"] { grid-row: N122; }
-music-staff > [pitch="N121"] { grid-row: N121; }
-music-staff > [pitch="N120"] { grid-row: N120; }
-music-staff > [pitch="N119"] { grid-row: N119; }
-music-staff > [pitch="N118"] { grid-row: N118; }
-music-staff > [pitch="N117"] { grid-row: N117; }
-music-staff > [pitch="N116"] { grid-row: N116; }
-music-staff > [pitch="N115"] { grid-row: N115; }
-music-staff > [pitch="N114"] { grid-row: N114; }
-music-staff > [pitch="N113"] { grid-row: N113; }
-music-staff > [pitch="N112"] { grid-row: N112; }
-music-staff > [pitch="N111"] { grid-row: N111; }
-music-staff > [pitch="N110"] { grid-row: N110; }
-music-staff > [pitch="N109"] { grid-row: N109; }
-music-staff > [pitch="N108"] { grid-row: N108; }
-music-staff > [pitch="N107"] { grid-row: N107; }
-music-staff > [pitch="N106"] { grid-row: N106; }
-music-staff > [pitch="N105"] { grid-row: N105; }
-music-staff > [pitch="N104"] { grid-row: N104; }
-music-staff > [pitch="N103"] { grid-row: N103; }
-music-staff > [pitch="N102"] { grid-row: N102; }
-music-staff > [pitch="N101"] { grid-row: N101; }
-music-staff > [pitch="N100"] { grid-row: N100; }
-music-staff > [pitch="N99"]  { grid-row: N99; }
-music-staff > [pitch="N98"]  { grid-row: N98; }
-music-staff > [pitch="N97"]  { grid-row: N97; }
-music-staff > [pitch="N96"]  { grid-row: N96; }
-music-staff > [pitch="N95"]  { grid-row: N95; }
-music-staff > [pitch="N94"]  { grid-row: N94; }
-music-staff > [pitch="N93"]  { grid-row: N93; }
-music-staff > [pitch="N92"]  { grid-row: N92; }
-music-staff > [pitch="N91"]  { grid-row: N91; }
-music-staff > [pitch="N90"]  { grid-row: N90; }
-music-staff > [pitch="N89"]  { grid-row: N89; }
-music-staff > [pitch="N88"]  { grid-row: N88; }
-music-staff > [pitch="N87"]  { grid-row: N87; }
-music-staff > [pitch="N86"]  { grid-row: N86; }
-music-staff > [pitch="N85"]  { grid-row: N85; }
-music-staff > [pitch="N84"]  { grid-row: N84; }
-music-staff > [pitch="N83"]  { grid-row: N83; }
-music-staff > [pitch="N82"]  { grid-row: N82; }
-music-staff > [pitch="N81"]  { grid-row: N81; }
-music-staff > [pitch="N80"]  { grid-row: N80; }
-music-staff > [pitch="N79"]  { grid-row: N79; }
-music-staff > [pitch="N78"]  { grid-row: N78; }
-music-staff > [pitch="N77"]  { grid-row: N77; }
-music-staff > [pitch="N76"]  { grid-row: N76; }
-music-staff > [pitch="N75"]  { grid-row: N75; }
-music-staff > [pitch="N74"]  { grid-row: N74; }
-music-staff > [pitch="N73"]  { grid-row: N73; }
-music-staff > [pitch="N72"]  { grid-row: N72; }
-music-staff > [pitch="N71"]  { grid-row: N71; }
-music-staff > [pitch="N70"]  { grid-row: N70; }
-music-staff > [pitch="N69"]  { grid-row: N69; }
-music-staff > [pitch="N68"]  { grid-row: N68; }
-music-staff > [pitch="N67"]  { grid-row: N67; }
-music-staff > [pitch="N66"]  { grid-row: N66; }
-music-staff > [pitch="N65"]  { grid-row: N65; }
-music-staff > [pitch="N64"]  { grid-row: N64; }
-music-staff > [pitch="N63"]  { grid-row: N63; }
-music-staff > [pitch="N62"]  { grid-row: N62; }
-music-staff > [pitch="N61"]  { grid-row: N61; }
-music-staff > [pitch="N60"]  { grid-row: N60; }
-music-staff > [pitch="N59"]  { grid-row: N59; }
-music-staff > [pitch="N58"]  { grid-row: N58; }
-music-staff > [pitch="N57"]  { grid-row: N57; }
-music-staff > [pitch="N56"]  { grid-row: N56; }
-music-staff > [pitch="N55"]  { grid-row: N55; }
-music-staff > [pitch="N54"]  { grid-row: N54; }
-music-staff > [pitch="N53"]  { grid-row: N53; }
-music-staff > [pitch="N52"]  { grid-row: N52; }
-music-staff > [pitch="N51"]  { grid-row: N51; }
-music-staff > [pitch="N50"]  { grid-row: N50; }
-music-staff > [pitch="N49"]  { grid-row: N49; }
-music-staff > [pitch="N48"]  { grid-row: N48; }
-music-staff > [pitch="N47"]  { grid-row: N47; }
-music-staff > [pitch="N46"]  { grid-row: N46; }
-music-staff > [pitch="N45"]  { grid-row: N45; }
-music-staff > [pitch="N44"]  { grid-row: N44; }
-music-staff > [pitch="N43"]  { grid-row: N43; }
-music-staff > [pitch="N42"]  { grid-row: N42; }
-music-staff > [pitch="N41"]  { grid-row: N41; }
-music-staff > [pitch="N40"]  { grid-row: N40; }
-music-staff > [pitch="N39"]  { grid-row: N39; }
-music-staff > [pitch="N38"]  { grid-row: N38; }
-music-staff > [pitch="N37"]  { grid-row: N37; }
-music-staff > [pitch="N36"]  { grid-row: N36; }
-music-staff > [pitch="N35"]  { grid-row: N35; }
-music-staff > [pitch="N34"]  { grid-row: N34; }
-music-staff > [pitch="N33"]  { grid-row: N33; }
-music-staff > [pitch="N32"]  { grid-row: N32; }
-music-staff > [pitch="N31"]  { grid-row: N31; }
-music-staff > [pitch="N30"]  { grid-row: N30; }
-music-staff > [pitch="N29"]  { grid-row: N29; }
-music-staff > [pitch="N28"]  { grid-row: N28; }
-music-staff > [pitch="N27"]  { grid-row: N27; }
-music-staff > [pitch="N26"]  { grid-row: N26; }
-music-staff > [pitch="N25"]  { grid-row: N25; }
-music-staff > [pitch="N24"]  { grid-row: N24; }
-music-staff > [pitch="N23"]  { grid-row: N23; }
-music-staff > [pitch="N22"]  { grid-row: N22; }
-music-staff > [pitch="N21"]  { grid-row: N21; }
-music-staff > [pitch="N20"]  { grid-row: N20; }
-music-staff > [pitch="N19"]  { grid-row: N19; }
-music-staff > [pitch="N18"]  { grid-row: N18; }
-music-staff > [pitch="N17"]  { grid-row: N17; }
-music-staff > [pitch="N16"]  { grid-row: N16; }
-music-staff > [pitch="N15"]  { grid-row: N15; }
-music-staff > [pitch="N14"]  { grid-row: N14; }
-music-staff > [pitch="N13"]  { grid-row: N13; }
-music-staff > [pitch="N12"]  { grid-row: N12; }
-music-staff > [pitch="N11"]  { grid-row: N11; }
-music-staff > [pitch="N10"]  { grid-row: N10; }
-music-staff > [pitch="N9"]   { grid-row: N9; }
-music-staff > [pitch="N8"]   { grid-row: N8; }
-music-staff > [pitch="N7"]   { grid-row: N7; }
-music-staff > [pitch="N6"]   { grid-row: N6; }
-music-staff > [pitch="N5"]   { grid-row: N5; }
-music-staff > [pitch="N4"]   { grid-row: N4; }
-music-staff > [pitch="N3"]   { grid-row: N3; }
-music-staff > [pitch="N2"]   { grid-row: N2; }
-music-staff > [pitch="N1"]   { grid-row: N1; }
-music-staff > [pitch="N0"]   { grid-row: N0; }
+music-staff [pitch="N127"] { grid-row: N127; }
+music-staff [pitch="N126"] { grid-row: N126; }
+music-staff [pitch="N125"] { grid-row: N125; }
+music-staff [pitch="N124"] { grid-row: N124; }
+music-staff [pitch="N123"] { grid-row: N123; }
+music-staff [pitch="N122"] { grid-row: N122; }
+music-staff [pitch="N121"] { grid-row: N121; }
+music-staff [pitch="N120"] { grid-row: N120; }
+music-staff [pitch="N119"] { grid-row: N119; }
+music-staff [pitch="N118"] { grid-row: N118; }
+music-staff [pitch="N117"] { grid-row: N117; }
+music-staff [pitch="N116"] { grid-row: N116; }
+music-staff [pitch="N115"] { grid-row: N115; }
+music-staff [pitch="N114"] { grid-row: N114; }
+music-staff [pitch="N113"] { grid-row: N113; }
+music-staff [pitch="N112"] { grid-row: N112; }
+music-staff [pitch="N111"] { grid-row: N111; }
+music-staff [pitch="N110"] { grid-row: N110; }
+music-staff [pitch="N109"] { grid-row: N109; }
+music-staff [pitch="N108"] { grid-row: N108; }
+music-staff [pitch="N107"] { grid-row: N107; }
+music-staff [pitch="N106"] { grid-row: N106; }
+music-staff [pitch="N105"] { grid-row: N105; }
+music-staff [pitch="N104"] { grid-row: N104; }
+music-staff [pitch="N103"] { grid-row: N103; }
+music-staff [pitch="N102"] { grid-row: N102; }
+music-staff [pitch="N101"] { grid-row: N101; }
+music-staff [pitch="N100"] { grid-row: N100; }
+music-staff [pitch="N99"]  { grid-row: N99; }
+music-staff [pitch="N98"]  { grid-row: N98; }
+music-staff [pitch="N97"]  { grid-row: N97; }
+music-staff [pitch="N96"]  { grid-row: N96; }
+music-staff [pitch="N95"]  { grid-row: N95; }
+music-staff [pitch="N94"]  { grid-row: N94; }
+music-staff [pitch="N93"]  { grid-row: N93; }
+music-staff [pitch="N92"]  { grid-row: N92; }
+music-staff [pitch="N91"]  { grid-row: N91; }
+music-staff [pitch="N90"]  { grid-row: N90; }
+music-staff [pitch="N89"]  { grid-row: N89; }
+music-staff [pitch="N88"]  { grid-row: N88; }
+music-staff [pitch="N87"]  { grid-row: N87; }
+music-staff [pitch="N86"]  { grid-row: N86; }
+music-staff [pitch="N85"]  { grid-row: N85; }
+music-staff [pitch="N84"]  { grid-row: N84; }
+music-staff [pitch="N83"]  { grid-row: N83; }
+music-staff [pitch="N82"]  { grid-row: N82; }
+music-staff [pitch="N81"]  { grid-row: N81; }
+music-staff [pitch="N80"]  { grid-row: N80; }
+music-staff [pitch="N79"]  { grid-row: N79; }
+music-staff [pitch="N78"]  { grid-row: N78; }
+music-staff [pitch="N77"]  { grid-row: N77; }
+music-staff [pitch="N76"]  { grid-row: N76; }
+music-staff [pitch="N75"]  { grid-row: N75; }
+music-staff [pitch="N74"]  { grid-row: N74; }
+music-staff [pitch="N73"]  { grid-row: N73; }
+music-staff [pitch="N72"]  { grid-row: N72; }
+music-staff [pitch="N71"]  { grid-row: N71; }
+music-staff [pitch="N70"]  { grid-row: N70; }
+music-staff [pitch="N69"]  { grid-row: N69; }
+music-staff [pitch="N68"]  { grid-row: N68; }
+music-staff [pitch="N67"]  { grid-row: N67; }
+music-staff [pitch="N66"]  { grid-row: N66; }
+music-staff [pitch="N65"]  { grid-row: N65; }
+music-staff [pitch="N64"]  { grid-row: N64; }
+music-staff [pitch="N63"]  { grid-row: N63; }
+music-staff [pitch="N62"]  { grid-row: N62; }
+music-staff [pitch="N61"]  { grid-row: N61; }
+music-staff [pitch="N60"]  { grid-row: N60; }
+music-staff [pitch="N59"]  { grid-row: N59; }
+music-staff [pitch="N58"]  { grid-row: N58; }
+music-staff [pitch="N57"]  { grid-row: N57; }
+music-staff [pitch="N56"]  { grid-row: N56; }
+music-staff [pitch="N55"]  { grid-row: N55; }
+music-staff [pitch="N54"]  { grid-row: N54; }
+music-staff [pitch="N53"]  { grid-row: N53; }
+music-staff [pitch="N52"]  { grid-row: N52; }
+music-staff [pitch="N51"]  { grid-row: N51; }
+music-staff [pitch="N50"]  { grid-row: N50; }
+music-staff [pitch="N49"]  { grid-row: N49; }
+music-staff [pitch="N48"]  { grid-row: N48; }
+music-staff [pitch="N47"]  { grid-row: N47; }
+music-staff [pitch="N46"]  { grid-row: N46; }
+music-staff [pitch="N45"]  { grid-row: N45; }
+music-staff [pitch="N44"]  { grid-row: N44; }
+music-staff [pitch="N43"]  { grid-row: N43; }
+music-staff [pitch="N42"]  { grid-row: N42; }
+music-staff [pitch="N41"]  { grid-row: N41; }
+music-staff [pitch="N40"]  { grid-row: N40; }
+music-staff [pitch="N39"]  { grid-row: N39; }
+music-staff [pitch="N38"]  { grid-row: N38; }
+music-staff [pitch="N37"]  { grid-row: N37; }
+music-staff [pitch="N36"]  { grid-row: N36; }
+music-staff [pitch="N35"]  { grid-row: N35; }
+music-staff [pitch="N34"]  { grid-row: N34; }
+music-staff [pitch="N33"]  { grid-row: N33; }
+music-staff [pitch="N32"]  { grid-row: N32; }
+music-staff [pitch="N31"]  { grid-row: N31; }
+music-staff [pitch="N30"]  { grid-row: N30; }
+music-staff [pitch="N29"]  { grid-row: N29; }
+music-staff [pitch="N28"]  { grid-row: N28; }
+music-staff [pitch="N27"]  { grid-row: N27; }
+music-staff [pitch="N26"]  { grid-row: N26; }
+music-staff [pitch="N25"]  { grid-row: N25; }
+music-staff [pitch="N24"]  { grid-row: N24; }
+music-staff [pitch="N23"]  { grid-row: N23; }
+music-staff [pitch="N22"]  { grid-row: N22; }
+music-staff [pitch="N21"]  { grid-row: N21; }
+music-staff [pitch="N20"]  { grid-row: N20; }
+music-staff [pitch="N19"]  { grid-row: N19; }
+music-staff [pitch="N18"]  { grid-row: N18; }
+music-staff [pitch="N17"]  { grid-row: N17; }
+music-staff [pitch="N16"]  { grid-row: N16; }
+music-staff [pitch="N15"]  { grid-row: N15; }
+music-staff [pitch="N14"]  { grid-row: N14; }
+music-staff [pitch="N13"]  { grid-row: N13; }
+music-staff [pitch="N12"]  { grid-row: N12; }
+music-staff [pitch="N11"]  { grid-row: N11; }
+music-staff [pitch="N10"]  { grid-row: N10; }
+music-staff [pitch="N9"]   { grid-row: N9; }
+music-staff [pitch="N8"]   { grid-row: N8; }
+music-staff [pitch="N7"]   { grid-row: N7; }
+music-staff [pitch="N6"]   { grid-row: N6; }
+music-staff [pitch="N5"]   { grid-row: N5; }
+music-staff [pitch="N4"]   { grid-row: N4; }
+music-staff [pitch="N3"]   { grid-row: N3; }
+music-staff [pitch="N2"]   { grid-row: N2; }
+music-staff [pitch="N1"]   { grid-row: N1; }
+music-staff [pitch="N0"]   { grid-row: N0; }
 
 /* Clefs inside staffs */
 
@@ -387,6 +392,208 @@ music-staff > music-acci {
 
 /* Notes */
 
+music-staff > music-note {
+    /* Inherit staff pitch rows so child heads/accidentals snap to named lines */
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    height: auto;
+}
+
+music-staff > music-note > * {
+    /* Vertically center noteheads and accidentals on their pitch rows */
+    align-self: center;
+}
+
+/* Track highest and lowest child noteheads via :has() cascade for stem spans */
+
+/* Ascending order so the highest head sets --stem-row-start and --stem-start */
+music-staff > music-note:has(> music-head[pitch^="C"][pitch$="-1"])                    { --stem-row-start: C-1; --stem-start: 0; }
+music-staff > music-note:has(> music-head[pitch^="D"][pitch$="-1"])                    { --stem-row-start: D-1; --stem-start: 1; }
+music-staff > music-note:has(> music-head[pitch^="E"][pitch$="-1"])                    { --stem-row-start: E-1; --stem-start: 2; }
+music-staff > music-note:has(> music-head[pitch^="F"][pitch$="-1"])                    { --stem-row-start: F-1; --stem-start: 3; }
+music-staff > music-note:has(> music-head[pitch^="G"][pitch$="-1"])                    { --stem-row-start: G-1; --stem-start: 4; }
+music-staff > music-note:has(> music-head[pitch^="A"][pitch$="-1"])                    { --stem-row-start: A-1; --stem-start: 5; }
+music-staff > music-note:has(> music-head[pitch^="B"][pitch$="-1"])                    { --stem-row-start: B-1; --stem-start: 6; }
+music-staff > music-note:has(> music-head[pitch^="C"][pitch$="0"])                     { --stem-row-start: C0; --stem-start: 7; }
+music-staff > music-note:has(> music-head[pitch^="D"][pitch$="0"])                     { --stem-row-start: D0; --stem-start: 8; }
+music-staff > music-note:has(> music-head[pitch^="E"][pitch$="0"])                     { --stem-row-start: E0; --stem-start: 9; }
+music-staff > music-note:has(> music-head[pitch^="F"][pitch$="0"])                     { --stem-row-start: F0; --stem-start: 10; }
+music-staff > music-note:has(> music-head[pitch^="G"][pitch$="0"])                     { --stem-row-start: G0; --stem-start: 11; }
+music-staff > music-note:has(> music-head[pitch^="A"][pitch$="0"])                     { --stem-row-start: A0; --stem-start: 12; }
+music-staff > music-note:has(> music-head[pitch^="B"][pitch$="0"])                     { --stem-row-start: B0; --stem-start: 13; }
+music-staff > music-note:has(> music-head[pitch^="C"][pitch$="1"]:where(:not([pitch$="-1"]))) { --stem-row-start: C1; --stem-start: 14; }
+music-staff > music-note:has(> music-head[pitch^="D"][pitch$="1"]:where(:not([pitch$="-1"]))) { --stem-row-start: D1; --stem-start: 15; }
+music-staff > music-note:has(> music-head[pitch^="E"][pitch$="1"]:where(:not([pitch$="-1"]))) { --stem-row-start: E1; --stem-start: 16; }
+music-staff > music-note:has(> music-head[pitch^="F"][pitch$="1"]:where(:not([pitch$="-1"]))) { --stem-row-start: F1; --stem-start: 17; }
+music-staff > music-note:has(> music-head[pitch^="G"][pitch$="1"]:where(:not([pitch$="-1"]))) { --stem-row-start: G1; --stem-start: 18; }
+music-staff > music-note:has(> music-head[pitch^="A"][pitch$="1"]:where(:not([pitch$="-1"]))) { --stem-row-start: A1; --stem-start: 19; }
+music-staff > music-note:has(> music-head[pitch^="B"][pitch$="1"]:where(:not([pitch$="-1"]))) { --stem-row-start: B1; --stem-start: 20; }
+music-staff > music-note:has(> music-head[pitch^="C"][pitch$="2"])                     { --stem-row-start: C2; --stem-start: 21; }
+music-staff > music-note:has(> music-head[pitch^="D"][pitch$="2"])                     { --stem-row-start: D2; --stem-start: 22; }
+music-staff > music-note:has(> music-head[pitch^="E"][pitch$="2"])                     { --stem-row-start: E2; --stem-start: 23; }
+music-staff > music-note:has(> music-head[pitch^="F"][pitch$="2"])                     { --stem-row-start: F2; --stem-start: 24; }
+music-staff > music-note:has(> music-head[pitch^="G"][pitch$="2"])                     { --stem-row-start: G2; --stem-start: 25; }
+music-staff > music-note:has(> music-head[pitch^="A"][pitch$="2"])                     { --stem-row-start: A2; --stem-start: 26; }
+music-staff > music-note:has(> music-head[pitch^="B"][pitch$="2"])                     { --stem-row-start: B2; --stem-start: 27; }
+music-staff > music-note:has(> music-head[pitch^="C"][pitch$="3"])                     { --stem-row-start: C3; --stem-start: 28; }
+music-staff > music-note:has(> music-head[pitch^="D"][pitch$="3"])                     { --stem-row-start: D3; --stem-start: 29; }
+music-staff > music-note:has(> music-head[pitch^="E"][pitch$="3"])                     { --stem-row-start: E3; --stem-start: 30; }
+music-staff > music-note:has(> music-head[pitch^="F"][pitch$="3"])                     { --stem-row-start: F3; --stem-start: 31; }
+music-staff > music-note:has(> music-head[pitch^="G"][pitch$="3"])                     { --stem-row-start: G3; --stem-start: 32; }
+music-staff > music-note:has(> music-head[pitch^="A"][pitch$="3"])                     { --stem-row-start: A3; --stem-start: 33; }
+music-staff > music-note:has(> music-head[pitch^="B"][pitch$="3"])                     { --stem-row-start: B3; --stem-start: 34; }
+music-staff > music-note:has(> music-head[pitch^="C"][pitch$="4"])                     { --stem-row-start: C4; --stem-start: 35; }
+music-staff > music-note:has(> music-head[pitch^="D"][pitch$="4"])                     { --stem-row-start: D4; --stem-start: 36; }
+music-staff > music-note:has(> music-head[pitch^="E"][pitch$="4"])                     { --stem-row-start: E4; --stem-start: 37; }
+music-staff > music-note:has(> music-head[pitch^="F"][pitch$="4"])                     { --stem-row-start: F4; --stem-start: 38; }
+music-staff > music-note:has(> music-head[pitch^="G"][pitch$="4"])                     { --stem-row-start: G4; --stem-start: 39; }
+music-staff > music-note:has(> music-head[pitch^="A"][pitch$="4"])                     { --stem-row-start: A4; --stem-start: 40; }
+music-staff > music-note:has(> music-head[pitch^="B"][pitch$="4"])                     { --stem-row-start: B4; --stem-start: 41; }
+music-staff > music-note:has(> music-head[pitch^="C"][pitch$="5"])                     { --stem-row-start: C5; --stem-start: 42; }
+music-staff > music-note:has(> music-head[pitch^="D"][pitch$="5"])                     { --stem-row-start: D5; --stem-start: 43; }
+music-staff > music-note:has(> music-head[pitch^="E"][pitch$="5"])                     { --stem-row-start: E5; --stem-start: 44; }
+music-staff > music-note:has(> music-head[pitch^="F"][pitch$="5"])                     { --stem-row-start: F5; --stem-start: 45; }
+music-staff > music-note:has(> music-head[pitch^="G"][pitch$="5"])                     { --stem-row-start: G5; --stem-start: 46; }
+music-staff > music-note:has(> music-head[pitch^="A"][pitch$="5"])                     { --stem-row-start: A5; --stem-start: 47; }
+music-staff > music-note:has(> music-head[pitch^="B"][pitch$="5"])                     { --stem-row-start: B5; --stem-start: 48; }
+music-staff > music-note:has(> music-head[pitch^="C"][pitch$="6"])                     { --stem-row-start: C6; --stem-start: 49; }
+music-staff > music-note:has(> music-head[pitch^="D"][pitch$="6"])                     { --stem-row-start: D6; --stem-start: 50; }
+music-staff > music-note:has(> music-head[pitch^="E"][pitch$="6"])                     { --stem-row-start: E6; --stem-start: 51; }
+music-staff > music-note:has(> music-head[pitch^="F"][pitch$="6"])                     { --stem-row-start: F6; --stem-start: 52; }
+music-staff > music-note:has(> music-head[pitch^="G"][pitch$="6"])                     { --stem-row-start: G6; --stem-start: 53; }
+music-staff > music-note:has(> music-head[pitch^="A"][pitch$="6"])                     { --stem-row-start: A6; --stem-start: 54; }
+music-staff > music-note:has(> music-head[pitch^="B"][pitch$="6"])                     { --stem-row-start: B6; --stem-start: 55; }
+music-staff > music-note:has(> music-head[pitch^="C"][pitch$="7"])                     { --stem-row-start: C7; --stem-start: 56; }
+music-staff > music-note:has(> music-head[pitch^="D"][pitch$="7"])                     { --stem-row-start: D7; --stem-start: 57; }
+music-staff > music-note:has(> music-head[pitch^="E"][pitch$="7"])                     { --stem-row-start: E7; --stem-start: 58; }
+music-staff > music-note:has(> music-head[pitch^="F"][pitch$="7"])                     { --stem-row-start: F7; --stem-start: 59; }
+music-staff > music-note:has(> music-head[pitch^="G"][pitch$="7"])                     { --stem-row-start: G7; --stem-start: 60; }
+music-staff > music-note:has(> music-head[pitch^="A"][pitch$="7"])                     { --stem-row-start: A7; --stem-start: 61; }
+music-staff > music-note:has(> music-head[pitch^="B"][pitch$="7"])                     { --stem-row-start: B7; --stem-start: 62; }
+music-staff > music-note:has(> music-head[pitch^="C"][pitch$="8"])                     { --stem-row-start: C8; --stem-start: 63; }
+music-staff > music-note:has(> music-head[pitch^="D"][pitch$="8"])                     { --stem-row-start: D8; --stem-start: 64; }
+music-staff > music-note:has(> music-head[pitch^="E"][pitch$="8"])                     { --stem-row-start: E8; --stem-start: 65; }
+music-staff > music-note:has(> music-head[pitch^="F"][pitch$="8"])                     { --stem-row-start: F8; --stem-start: 66; }
+music-staff > music-note:has(> music-head[pitch^="G"][pitch$="8"])                     { --stem-row-start: G8; --stem-start: 67; }
+music-staff > music-note:has(> music-head[pitch^="A"][pitch$="8"])                     { --stem-row-start: A8; --stem-start: 68; }
+music-staff > music-note:has(> music-head[pitch^="B"][pitch$="8"])                     { --stem-row-start: B8; --stem-start: 69; }
+music-staff > music-note:has(> music-head[pitch^="C"][pitch$="9"])                     { --stem-row-start: C9; --stem-start: 70; }
+music-staff > music-note:has(> music-head[pitch^="D"][pitch$="9"])                     { --stem-row-start: D9; --stem-start: 71; }
+music-staff > music-note:has(> music-head[pitch^="E"][pitch$="9"])                     { --stem-row-start: E9; --stem-start: 72; }
+music-staff > music-note:has(> music-head[pitch^="F"][pitch$="9"])                     { --stem-row-start: F9; --stem-start: 73; }
+music-staff > music-note:has(> music-head[pitch^="G"][pitch$="9"])                     { --stem-row-start: G9; --stem-start: 74; }
+
+/* Descending order so the lowest head sets --stem-row-end and --stem-end */
+music-staff > music-note:has(> music-head[pitch^="G"][pitch$="9"])                           { --stem-row-end: G9; --stem-end: 74; }
+music-staff > music-note:has(> music-head[pitch^="F"][pitch$="9"])                           { --stem-row-end: F9; --stem-end: 73; }
+music-staff > music-note:has(> music-head[pitch^="E"][pitch$="9"])                           { --stem-row-end: E9; --stem-end: 72; }
+music-staff > music-note:has(> music-head[pitch^="D"][pitch$="9"])                           { --stem-row-end: D9; --stem-end: 71; }
+music-staff > music-note:has(> music-head[pitch^="C"][pitch$="9"])                           { --stem-row-end: C9; --stem-end: 70; }
+music-staff > music-note:has(> music-head[pitch^="B"][pitch$="8"])                           { --stem-row-end: B8; --stem-end: 69; }
+music-staff > music-note:has(> music-head[pitch^="A"][pitch$="8"])                           { --stem-row-end: A8; --stem-end: 68; }
+music-staff > music-note:has(> music-head[pitch^="G"][pitch$="8"])                           { --stem-row-end: G8; --stem-end: 67; }
+music-staff > music-note:has(> music-head[pitch^="F"][pitch$="8"])                           { --stem-row-end: F8; --stem-end: 66; }
+music-staff > music-note:has(> music-head[pitch^="E"][pitch$="8"])                           { --stem-row-end: E8; --stem-end: 65; }
+music-staff > music-note:has(> music-head[pitch^="D"][pitch$="8"])                           { --stem-row-end: D8; --stem-end: 64; }
+music-staff > music-note:has(> music-head[pitch^="C"][pitch$="8"])                           { --stem-row-end: C8; --stem-end: 63; }
+music-staff > music-note:has(> music-head[pitch^="B"][pitch$="7"])                           { --stem-row-end: B7; --stem-end: 62; }
+music-staff > music-note:has(> music-head[pitch^="A"][pitch$="7"])                           { --stem-row-end: A7; --stem-end: 61; }
+music-staff > music-note:has(> music-head[pitch^="G"][pitch$="7"])                           { --stem-row-end: G7; --stem-end: 60; }
+music-staff > music-note:has(> music-head[pitch^="F"][pitch$="7"])                           { --stem-row-end: F7; --stem-end: 59; }
+music-staff > music-note:has(> music-head[pitch^="E"][pitch$="7"])                           { --stem-row-end: E7; --stem-end: 58; }
+music-staff > music-note:has(> music-head[pitch^="D"][pitch$="7"])                           { --stem-row-end: D7; --stem-end: 57; }
+music-staff > music-note:has(> music-head[pitch^="C"][pitch$="7"])                           { --stem-row-end: C7; --stem-end: 56; }
+music-staff > music-note:has(> music-head[pitch^="B"][pitch$="6"])                           { --stem-row-end: B6; --stem-end: 55; }
+music-staff > music-note:has(> music-head[pitch^="A"][pitch$="6"])                           { --stem-row-end: A6; --stem-end: 54; }
+music-staff > music-note:has(> music-head[pitch^="G"][pitch$="6"])                           { --stem-row-end: G6; --stem-end: 53; }
+music-staff > music-note:has(> music-head[pitch^="F"][pitch$="6"])                           { --stem-row-end: F6; --stem-end: 52; }
+music-staff > music-note:has(> music-head[pitch^="E"][pitch$="6"])                           { --stem-row-end: E6; --stem-end: 51; }
+music-staff > music-note:has(> music-head[pitch^="D"][pitch$="6"])                           { --stem-row-end: D6; --stem-end: 50; }
+music-staff > music-note:has(> music-head[pitch^="C"][pitch$="6"])                           { --stem-row-end: C6; --stem-end: 49; }
+music-staff > music-note:has(> music-head[pitch^="B"][pitch$="5"])                           { --stem-row-end: B5; --stem-end: 48; }
+music-staff > music-note:has(> music-head[pitch^="A"][pitch$="5"])                           { --stem-row-end: A5; --stem-end: 47; }
+music-staff > music-note:has(> music-head[pitch^="G"][pitch$="5"])                           { --stem-row-end: G5; --stem-end: 46; }
+music-staff > music-note:has(> music-head[pitch^="F"][pitch$="5"])                           { --stem-row-end: F5; --stem-end: 45; }
+music-staff > music-note:has(> music-head[pitch^="E"][pitch$="5"])                           { --stem-row-end: E5; --stem-end: 44; }
+music-staff > music-note:has(> music-head[pitch^="D"][pitch$="5"])                           { --stem-row-end: D5; --stem-end: 43; }
+music-staff > music-note:has(> music-head[pitch^="C"][pitch$="5"])                           { --stem-row-end: C5; --stem-end: 42; }
+music-staff > music-note:has(> music-head[pitch^="B"][pitch$="4"])                           { --stem-row-end: B4; --stem-end: 41; }
+music-staff > music-note:has(> music-head[pitch^="A"][pitch$="4"])                           { --stem-row-end: A4; --stem-end: 40; }
+music-staff > music-note:has(> music-head[pitch^="G"][pitch$="4"])                           { --stem-row-end: G4; --stem-end: 39; }
+music-staff > music-note:has(> music-head[pitch^="F"][pitch$="4"])                           { --stem-row-end: F4; --stem-end: 38; }
+music-staff > music-note:has(> music-head[pitch^="E"][pitch$="4"])                           { --stem-row-end: E4; --stem-end: 37; }
+music-staff > music-note:has(> music-head[pitch^="D"][pitch$="4"])                           { --stem-row-end: D4; --stem-end: 36; }
+music-staff > music-note:has(> music-head[pitch^="C"][pitch$="4"])                           { --stem-row-end: C4; --stem-end: 35; }
+music-staff > music-note:has(> music-head[pitch^="B"][pitch$="3"])                           { --stem-row-end: B3; --stem-end: 34; }
+music-staff > music-note:has(> music-head[pitch^="A"][pitch$="3"])                           { --stem-row-end: A3; --stem-end: 33; }
+music-staff > music-note:has(> music-head[pitch^="G"][pitch$="3"])                           { --stem-row-end: G3; --stem-end: 32; }
+music-staff > music-note:has(> music-head[pitch^="F"][pitch$="3"])                           { --stem-row-end: F3; --stem-end: 31; }
+music-staff > music-note:has(> music-head[pitch^="E"][pitch$="3"])                           { --stem-row-end: E3; --stem-end: 30; }
+music-staff > music-note:has(> music-head[pitch^="D"][pitch$="3"])                           { --stem-row-end: D3; --stem-end: 29; }
+music-staff > music-note:has(> music-head[pitch^="C"][pitch$="3"])                           { --stem-row-end: C3; --stem-end: 28; }
+music-staff > music-note:has(> music-head[pitch^="B"][pitch$="2"])                           { --stem-row-end: B2; --stem-end: 27; }
+music-staff > music-note:has(> music-head[pitch^="A"][pitch$="2"])                           { --stem-row-end: A2; --stem-end: 26; }
+music-staff > music-note:has(> music-head[pitch^="G"][pitch$="2"])                           { --stem-row-end: G2; --stem-end: 25; }
+music-staff > music-note:has(> music-head[pitch^="F"][pitch$="2"])                           { --stem-row-end: F2; --stem-end: 24; }
+music-staff > music-note:has(> music-head[pitch^="E"][pitch$="2"])                           { --stem-row-end: E2; --stem-end: 23; }
+music-staff > music-note:has(> music-head[pitch^="D"][pitch$="2"])                           { --stem-row-end: D2; --stem-end: 22; }
+music-staff > music-note:has(> music-head[pitch^="C"][pitch$="2"])                           { --stem-row-end: C2; --stem-end: 21; }
+music-staff > music-note:has(> music-head[pitch^="B"][pitch$="1"]:where(:not([pitch$="-1"]))) { --stem-row-end: B1; --stem-end: 20; }
+music-staff > music-note:has(> music-head[pitch^="A"][pitch$="1"]:where(:not([pitch$="-1"]))) { --stem-row-end: A1; --stem-end: 19; }
+music-staff > music-note:has(> music-head[pitch^="G"][pitch$="1"]:where(:not([pitch$="-1"]))) { --stem-row-end: G1; --stem-end: 18; }
+music-staff > music-note:has(> music-head[pitch^="F"][pitch$="1"]:where(:not([pitch$="-1"]))) { --stem-row-end: F1; --stem-end: 17; }
+music-staff > music-note:has(> music-head[pitch^="E"][pitch$="1"]:where(:not([pitch$="-1"]))) { --stem-row-end: E1; --stem-end: 16; }
+music-staff > music-note:has(> music-head[pitch^="D"][pitch$="1"]:where(:not([pitch$="-1"]))) { --stem-row-end: D1; --stem-end: 15; }
+music-staff > music-note:has(> music-head[pitch^="C"][pitch$="1"]:where(:not([pitch$="-1"]))) { --stem-row-end: C1; --stem-end: 14; }
+music-staff > music-note:has(> music-head[pitch^="B"][pitch$="0"])                           { --stem-row-end: B0; --stem-end: 13; }
+music-staff > music-note:has(> music-head[pitch^="A"][pitch$="0"])                           { --stem-row-end: A0; --stem-end: 12; }
+music-staff > music-note:has(> music-head[pitch^="G"][pitch$="0"])                           { --stem-row-end: G0; --stem-end: 11; }
+music-staff > music-note:has(> music-head[pitch^="F"][pitch$="0"])                           { --stem-row-end: F0; --stem-end: 10; }
+music-staff > music-note:has(> music-head[pitch^="E"][pitch$="0"])                           { --stem-row-end: E0; --stem-end: 9; }
+music-staff > music-note:has(> music-head[pitch^="D"][pitch$="0"])                           { --stem-row-end: D0; --stem-end: 8; }
+music-staff > music-note:has(> music-head[pitch^="C"][pitch$="0"])                           { --stem-row-end: C0; --stem-end: 7; }
+music-staff > music-note:has(> music-head[pitch^="B"][pitch$="-1"])                          { --stem-row-end: B-1; --stem-end: 6; }
+music-staff > music-note:has(> music-head[pitch^="A"][pitch$="-1"])                          { --stem-row-end: A-1; --stem-end: 5; }
+music-staff > music-note:has(> music-head[pitch^="G"][pitch$="-1"])                          { --stem-row-end: G-1; --stem-end: 4; }
+music-staff > music-note:has(> music-head[pitch^="F"][pitch$="-1"])                          { --stem-row-end: F-1; --stem-end: 3; }
+music-staff > music-note:has(> music-head[pitch^="E"][pitch$="-1"])                          { --stem-row-end: E-1; --stem-end: 2; }
+music-staff > music-note:has(> music-head[pitch^="D"][pitch$="-1"])                          { --stem-row-end: D-1; --stem-end: 1; }
+music-staff > music-note:has(> music-head[pitch^="C"][pitch$="-1"])                          { --stem-row-end: C-1; --stem-end: 0; }
+
+/* Default stem-down anchor: start at highest head and stretch past lowest */
+music-staff > music-note::before {
+    grid-row: var(--stem-row-start, 1);
+    align-self: center;
+    transform:
+        rotate(180deg)
+        translate(calc(-0.5em * var(--stem-width)), calc(1em * var(--stem-align-down)))
+        scale(1, calc(var(--stem-height) + (var(--stem-start, 0) - var(--stem-end, 0)) * 0.125 + var(--stem-align-down)));
+}
+
+/* Default stem-down flag anchor: start at highest head and drop past lowest */
+music-staff > music-note::after {
+    grid-row: var(--stem-row-start, 1);
+    align-self: center;
+    transform: translate(0, calc((var(--stem-height) + (var(--stem-start, 0) - var(--stem-end, 0)) * 0.125) * 1em));
+}
+
+/* Stem-up anchor: start at lowest head and stretch past highest */
+music-staff > music-note[stem="up"]::before {
+    grid-row: var(--stem-row-end, 1);
+    align-self: center;
+    transform:
+        translate(calc(-0.5em * var(--stem-width)), calc(-1em * var(--stem-align-up)))
+        scale(1, calc(var(--stem-height) + (var(--stem-start, 0) - var(--stem-end, 0)) * 0.125 - var(--stem-align-up)));
+}
+
+/* Stem-up flag anchor: start at lowest head and lift past highest */
+music-staff > music-note[stem="up"]::after {
+    grid-row: var(--stem-row-end, 1);
+    align-self: center;
+    transform: translate(0, calc((var(--stem-height) + (var(--stem-start, 0) - var(--stem-end, 0)) * 0.125) * -1em));
+}
+
 music-staff > .note {
     align-self: center;
 }
@@ -395,6 +602,45 @@ music-staff > .note {
 
 music-staff > music-accent {
     align-self: center;
+}
+
+/* Default (tenuto, staccato, staccatissimo, wedge) anchors on the outer notehead row */
+music-staff > music-note > music-accent {
+    grid-row: var(--stem-row-start, 1);
+    justify-self: center;
+    align-self: center;
+    translate: 0 -0.3125em;
+}
+
+music-staff > music-note[stem="up"] > music-accent {
+    grid-row: var(--stem-row-end, 1);
+    /* Specificity (0,1,3) overrides music-note[stem="up"] > * (0,1,1) justify-self: end */
+    justify-self: center;
+    translate: 0 0.3125em;
+}
+
+/* Accent (and omitted type) and marcato sit outside stave-top (row 10) or the highest head */
+music-staff > music-note > music-accent:not([type]),
+music-staff > music-note > music-accent[type="accent"],
+music-staff > music-note > music-accent[type="marcato"] {
+    /* Clamp to row 1..10 so high notes never hit invalid row 0 or negative rows */
+    grid-row: max(1, min(10, 1 + var(--stave-max) - var(--stem-start)));
+    /* Add an extra row of clearance only when the head sits above stave-top */
+    translate: 0 calc(-0.1875em - clamp(0, var(--stem-start) - var(--stave-max) + 9, 1) * 0.125em);
+}
+
+/* Stem-up accent mirrors outside stave-bottom (row 19) or the lowest head */
+music-staff > music-note[stem="up"] > music-accent:not([type]),
+music-staff > music-note[stem="up"] > music-accent[type="accent"] {
+    grid-row: max(19, 1 + var(--stave-max) - var(--stem-end));
+    /* Add an extra row of clearance only when the head sits below stave-bottom */
+    translate: 0 calc(0.1875em + clamp(0, var(--stave-max) - 18 - var(--stem-end), 1) * 0.125em);
+}
+
+/* Stem-up marcato stays above: lifts past stem tip or stave-top (row 10) */
+music-staff > music-note[stem="up"] > music-accent[type="marcato"] {
+    grid-row: var(--stem-row-start, 1);
+    translate: 0 calc(min(var(--stem-height) * -1em, (var(--stem-start) - var(--stave-max) + 9) * 0.125em) - 0.1875em);
 }
 
 music-staff > .chord {

@@ -1,4 +1,5 @@
 music-staff[type="alto"] {
+    --stave-max: 48; /* B5 */
     padding-top: 0.0625em;
     padding-bottom: 0.0625em;
     grid-template-rows:

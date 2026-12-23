@@ -1,0 +1,108 @@
+:root,
+:host {
+    /* Width of head of duration 1 */
+    --head-1-size: 0.3375;
+}
+
+music-head {
+    position: relative;
+    display: inline-block;
+
+    /* Guarantee that multi-char heads, like those with augmentation dots,
+       don't wrap */
+    white-space: nowrap;
+
+    backgroiund: green;
+}
+
+music-head[glyph="headX"] {
+    --stem-align-up:   0.18;
+    --stem-align-down: -0.14;
+}
+
+music-head[glyph="headDiamond"] {
+    margin-left: 0.04em;
+}
+
+.down-note:has([glyph="headDiamond"])::before {
+    margin-left: 0.04em;
+}
+
+
+/* SMuFL notehead glyphs via ::before, keyed on duration (matches stave.js getGlyphName) */
+
+/* Default: filled notehead (head1) for durations < 2 */
+music-head::before {
+    content: '\E0A4';
+}
+
+/* Half notehead (head2): 2 to < 4, plus triplet minim (4/3) */
+music-note[duration^="1.33"] > music-head:not([duration])::before,
+music-note[duration^="2"] > music-head:not([duration])::before,
+music-note[duration^="3"] > music-head:not([duration])::before,
+music-head[duration^="1.33"]::before,
+music-head[duration^="2"]::before,
+music-head[duration^="3"]::before {
+    content: '\E0A3';
+}
+
+/* Whole notehead (head4): >= 4, plus triplet semibreve (8/3) overriding duration^="2" */
+music-note[duration^="2.66"] > music-head:not([duration])::before,
+music-note[duration^="2.67"] > music-head:not([duration])::before,
+music-note[duration^="4"] > music-head:not([duration])::before,
+music-note[duration^="5"] > music-head:not([duration])::before,
+music-note[duration^="6"] > music-head:not([duration])::before,
+music-note[duration^="7"] > music-head:not([duration])::before,
+music-note[duration^="8"] > music-head:not([duration])::before,
+music-head[duration^="2.66"]::before,
+music-head[duration^="2.67"]::before,
+music-head[duration^="4"]::before,
+music-head[duration^="5"]::before,
+music-head[duration^="6"]::before,
+music-head[duration^="7"]::before,
+music-head[duration^="8"]::before {
+    content: '\E0A2';
+}
+
+
+/* SMuFL augmentation dots via ::after, keyed on duration */
+
+music-head::after {
+    /* Position past the head's right edge so dots never widen the head column */
+    position: absolute;
+    left: 100%;
+    top: 0;
+    transform: translate(0, 0.04em);
+}
+
+/* Single augmentation dot (durations 6, 3, 1.5, 0.75, 0.375, 0.1875) */
+music-note[duration^="6"] > music-head:not([duration])::after,
+music-note[duration="3"] > music-head:not([duration])::after,
+music-note[duration^="1.5"] > music-head:not([duration])::after,
+music-note[duration^="0.75"] > music-head:not([duration])::after,
+music-note[duration^="0.37"] > music-head:not([duration])::after,
+music-note[duration^="0.18"] > music-head:not([duration])::after,
+music-head[duration^="6"]::after,
+music-head[duration="3"]::after,
+music-head[duration^="1.5"]::after,
+music-head[duration^="0.75"]::after,
+music-head[duration^="0.37"]::after,
+music-head[duration^="0.18"]::after {
+    content: '\200A\E1E7';
+}
+
+/* Double augmentation dot (durations 7, 3.5, 1.75, 0.875, 0.4375, 0.21875) */
+music-note[duration^="7"] > music-head:not([duration])::after,
+music-note[duration="3.5"] > music-head:not([duration])::after,
+music-note[duration^="1.75"] > music-head:not([duration])::after,
+music-note[duration^="0.87"] > music-head:not([duration])::after,
+music-note[duration^="0.43"] > music-head:not([duration])::after,
+music-note[duration^="0.21"] > music-head:not([duration])::after,
+music-head[duration^="7"]::after,
+music-head[duration="3.5"]::after,
+music-head[duration^="1.75"]::after,
+music-head[duration^="0.87"]::after,
+music-head[duration^="0.43"]::after,
+music-head[duration^="0.21"]::after {
+    content: '\200A\E1E7\E1E7';
+}

@@ -1,0 +1,574 @@
+<style>
+    @import '../fonts/jazz.css';
+    @import '../attributes/beat.css';
+    @import '../attributes/divisor.css';
+    @import '../attributes/duration.css';
+    @import '../attributes/pitch.css';
+    @import './music-bar.css';
+    @import './music-clef.css';
+    @import './music-staff.css';
+    @import './music-acci.css';
+    @import './music-accent.css';
+    @import './music-head.css';
+    @import './music-note.css';
+    @import './music-rest.css';
+    @import './music-time.css';
+    @import './music-barrepeat.css';
+
+    .row { display: flex; align-items: center; gap: 1.5em; height: 4em; }
+
+    .orange-bg { background-color: #de97154f; }
+</style>
+
+<div class="row jazz-font">
+    <music-note duration="0.125" stem="up"><music-head duration="0.125"></music-head></music-note>
+    <music-note duration="0.25" stem="up"><music-head duration="0.25"></music-head></music-note>
+    <music-note duration="0.5" stem="up"><music-head duration="0.5"></music-head></music-note>
+    <music-note duration="0.75" stem="up"><music-head duration="0.75"></music-head></music-note>
+    <music-note duration="1" stem="up"><music-head duration="1"></music-head></music-note>
+    <music-note duration="1.5" stem="up"><music-head duration="1.5"></music-head></music-note>
+    <music-note duration="1.75" stem="up"><music-head duration="1.75"></music-head></music-note>
+    <music-note duration="2" stem="up"><music-head duration="2"></music-head></music-note>
+    <music-note duration="3" stem="up"><music-head duration="3"></music-head></music-note>
+    <music-note duration="4"><music-head duration="4"></music-head></music-note>
+    <music-note duration="6"><music-head duration="6"></music-head></music-note>
+</div>
+
+<div class="row jazz-font">
+    <music-note duration="0.125" stem="down"><music-head duration="0.125"></music-head></music-note>
+    <music-note duration="0.25" stem="down"><music-head duration="0.25"></music-head></music-note>
+    <music-note duration="0.5" stem="down"><music-head duration="0.5"></music-head></music-note>
+    <music-note duration="0.75" stem="down"><music-head duration="0.75"></music-head></music-note>
+    <music-note duration="1" stem="down"><music-head duration="1"></music-head></music-note>
+    <music-note duration="1.5" stem="down"><music-head duration="1.5"></music-head></music-note>
+    <music-note duration="2" stem="down"><music-head duration="2"></music-head></music-note>
+    <music-note duration="3" stem="down"><music-head duration="3"></music-head></music-note>
+    <music-note duration="1.3333" stem="down"><music-head duration="1.3333"></music-head></music-note>
+    <music-note duration="2.6667" stem="down"><music-head duration="2.6667"></music-head></music-note>
+</div>
+
+<hr/>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="6">
+        <music-head pitch="E5"></music-head>
+        <music-head pitch="G4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="6" stem="up">
+        <music-head pitch="C5"></music-head>
+        <music-head pitch="E4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="4">
+        <music-head pitch="E5"></music-head>
+        <music-head pitch="G4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="4" stem="up">
+        <music-head pitch="C5"></music-head>
+        <music-head pitch="E4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="3.5">
+        <music-head pitch="E5"></music-head>
+        <music-head pitch="G4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="3.5" stem="up">
+        <music-head pitch="C5"></music-head>
+        <music-head pitch="E4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="3">
+        <music-head pitch="E5"></music-head>
+        <music-head pitch="G4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="3" stem="up">
+        <music-head pitch="C5"></music-head>
+        <music-head pitch="E4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="2">
+        <music-head pitch="E5"></music-head>
+        <music-head pitch="G4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="2" stem="up">
+        <music-head pitch="C5"></music-head>
+        <music-head pitch="E4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1.75">
+        <music-head pitch="E5"></music-head>
+        <music-head pitch="G4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1.75" stem="up">
+        <music-head pitch="C5"></music-head>
+        <music-head pitch="E4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1.5">
+        <music-head pitch="E5"></music-head>
+        <music-head pitch="G4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1.5" stem="up">
+        <music-head pitch="C5"></music-head>
+        <music-head pitch="E4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1">
+        <music-head pitch="E5"></music-head>
+        <music-head pitch="G4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1" stem="up">
+        <music-head pitch="C5"></music-head>
+        <music-head pitch="E4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="0.875">
+        <music-head pitch="E5"></music-head>
+        <music-head pitch="G4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="0.875" stem="up">
+        <music-head pitch="C5"></music-head>
+        <music-head pitch="E4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="0.75">
+        <music-head pitch="E5"></music-head>
+        <music-head pitch="G4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="0.75" stem="up">
+        <music-head pitch="C5"></music-head>
+        <music-head pitch="E4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="0.5">
+        <music-head pitch="E5"></music-head>
+        <music-head pitch="G4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="0.5" stem="up">
+        <music-head pitch="C5"></music-head>
+        <music-head pitch="E4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="0.375">
+        <music-head pitch="E5"></music-head>
+        <music-head pitch="G4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="0.375" stem="up">
+        <music-head pitch="C5"></music-head>
+        <music-head pitch="E4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="0.25">
+        <music-head pitch="E5"></music-head>
+        <music-head pitch="G4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="0.25" stem="up">
+        <music-head pitch="C5"></music-head>
+        <music-head pitch="E4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="0.125">
+        <music-head pitch="E5"></music-head>
+        <music-head pitch="G4"></music-head>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="0.125" stem="up">
+        <music-head pitch="C5"></music-head>
+        <music-head pitch="E4"></music-head>
+    </music-note>
+</music-staff>
+
+<hr/>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1">
+        <music-head pitch="E5"></music-head>
+        <music-head pitch="G4"></music-head>
+        <music-accent type="tenuto"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1">
+        <music-head pitch="A5"></music-head>
+        <music-accent type="tenuto"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1" stem="up">
+        <music-head pitch="C5"></music-head>
+        <music-head pitch="E4"></music-head>
+        <music-accent type="tenuto"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1" stem="up">
+        <music-head pitch="C4"></music-head>
+        <music-accent type="tenuto"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1">
+        <music-head pitch="E5"></music-head>
+        <music-head pitch="G4"></music-head>
+        <music-accent type="marcato"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1">
+        <music-head pitch="A5"></music-head>
+        <music-accent type="marcato"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1" stem="up">
+        <music-head pitch="C5"></music-head>
+        <music-head pitch="E4"></music-head>
+        <music-accent type="marcato"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1" stem="up">
+        <music-head pitch="C4"></music-head>
+        <music-accent type="marcato"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1">
+        <music-head pitch="E5"></music-head>
+        <music-head pitch="G4"></music-head>
+        <music-accent type="accent"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1">
+        <music-head pitch="A5"></music-head>
+        <music-accent type="accent"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1" stem="up">
+        <music-head pitch="C5"></music-head>
+        <music-head pitch="E4"></music-head>
+        <music-accent type="accent"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1" stem="up">
+        <music-head pitch="C4"></music-head>
+        <music-accent type="accent"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1">
+        <music-head pitch="E5"></music-head>
+        <music-head pitch="G4"></music-head>
+        <music-accent type="staccato"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1">
+        <music-head pitch="A5"></music-head>
+        <music-accent type="staccato"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1" stem="up">
+        <music-head pitch="C5"></music-head>
+        <music-head pitch="E4"></music-head>
+        <music-accent type="staccato"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1" stem="up">
+        <music-head pitch="C4"></music-head>
+        <music-accent type="staccato"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1">
+        <music-head pitch="E5"></music-head>
+        <music-head pitch="G4"></music-head>
+        <music-accent type="staccatissimo"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1">
+        <music-head pitch="A5"></music-head>
+        <music-accent type="staccatissimo"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1" stem="up">
+        <music-head pitch="C5"></music-head>
+        <music-head pitch="E4"></music-head>
+        <music-accent type="staccatissimo"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1" stem="up">
+        <music-head pitch="C4"></music-head>
+        <music-accent type="staccatissimo"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1">
+        <music-head pitch="E5"></music-head>
+        <music-head pitch="G4"></music-head>
+        <music-accent type="wedge"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1">
+        <music-head pitch="A5"></music-head>
+        <music-accent type="wedge"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1" stem="up">
+        <music-head pitch="C5"></music-head>
+        <music-head pitch="E4"></music-head>
+        <music-accent type="wedge"></music-accent>
+    </music-note>
+</music-staff>
+
+<music-staff class="jazz-font orange-bg" type="treble">
+    <music-note duration="1" stem="up">
+        <music-head pitch="C4"></music-head>
+        <music-accent type="wedge"></music-accent>
+    </music-note>
+</music-staff>
+
+<hr/>
+
+<music-bar class="jazz-font orange-bg" duration="7">
+    <music-staff type="treble">
+        <music-note beat="0" duration="6">
+            <music-acci pitch="Eb5"></music-acci>
+            <music-head pitch="Eb5"></music-head>
+            <music-head pitch="G4"></music-head>
+        </music-note>
+        <music-note beat="1" duration="4">
+            <music-acci pitch="Eb5"></music-acci>
+            <music-head pitch="Eb5"></music-head>
+            <music-head pitch="G4"></music-head>
+        </music-note>
+        <music-note beat="2" duration="3.5">
+            <music-acci pitch="Eb5"></music-acci>
+            <music-head pitch="Eb5"></music-head>
+            <music-head pitch="G4"></music-head>
+        </music-note>
+        <music-note beat="3" duration="3">
+            <music-acci pitch="Eb5"></music-acci>
+            <music-head pitch="Eb5"></music-head>
+            <music-head pitch="G4"></music-head>
+        </music-note>
+        <music-note beat="4" duration="2">
+            <music-acci pitch="Eb5"></music-acci>
+            <music-head pitch="Eb5"></music-head>
+            <music-head pitch="G4"></music-head>
+        </music-note>
+        <music-note beat="5" duration="1.75">
+            <music-acci pitch="Eb5"></music-acci>
+            <music-head pitch="Eb5"></music-head>
+            <music-head pitch="G4"></music-head>
+        </music-note>
+        <music-note beat="6" duration="1.5">
+            <music-acci pitch="Eb5"></music-acci>
+            <music-head pitch="Eb5"></music-head>
+            <music-head pitch="G4"></music-head>
+        </music-note>
+    </music-staff>
+</music-bar>
+<music-bar class="jazz-font orange-bg" duration="7">
+    <music-staff type="treble">
+        <music-note beat="0" duration="1">
+            <music-head pitch="E5"></music-head>
+            <music-head pitch="G4"></music-head>
+        </music-note>
+        <music-note beat="1" duration="0.875">
+            <music-head pitch="E5"></music-head>
+            <music-head pitch="G4"></music-head>
+        </music-note>
+        <music-note beat="2" duration="0.75">
+            <music-head pitch="E5"></music-head>
+            <music-head pitch="G4"></music-head>
+        </music-note>
+        <music-note beat="3" duration="0.5">
+            <music-head pitch="E5"></music-head>
+            <music-head pitch="G4"></music-head>
+        </music-note>
+        <music-note beat="4" duration="0.375">
+            <music-head pitch="E5"></music-head>
+            <music-head pitch="G4"></music-head>
+        </music-note>
+        <music-note beat="5" duration="0.25">
+            <music-head pitch="E5"></music-head>
+            <music-head pitch="G4"></music-head>
+        </music-note>
+        <music-note beat="6" duration="0.125">
+            <music-head pitch="E5"></music-head>
+            <music-head pitch="G4"></music-head>
+        </music-note>
+    </music-staff>
+</music-bar>
+
+<music-bar class="jazz-font orange-bg" duration="7">
+    <music-staff type="treble">
+        <music-note beat="0" duration="6" stem="up">
+            <music-head pitch="C5"></music-head>
+            <music-head pitch="E4"></music-head>
+        </music-note>
+        <music-note beat="1" duration="4" stem="up">
+            <music-head pitch="C5"></music-head>
+            <music-head pitch="E4"></music-head>
+        </music-note>
+        <music-note beat="2" duration="3.5" stem="up">
+            <music-head pitch="C5"></music-head>
+            <music-head pitch="E4"></music-head>
+        </music-note>
+        <music-note beat="3" duration="3" stem="up">
+            <music-head pitch="C5"></music-head>
+            <music-head pitch="E4"></music-head>
+        </music-note>
+        <music-note beat="4" duration="2" stem="up">
+            <music-head pitch="C5"></music-head>
+            <music-head pitch="E4"></music-head>
+        </music-note>
+        <music-note beat="5" duration="1.75" stem="up">
+            <music-head pitch="C5"></music-head>
+            <music-head pitch="E4"></music-head>
+        </music-note>
+        <music-note beat="6" duration="1.5" stem="up">
+            <music-head pitch="C5"></music-head>
+            <music-head pitch="E4"></music-head>
+        </music-note>
+    </music-staff>
+</music-bar>
+<music-bar class="jazz-font orange-bg" duration="7">
+    <music-staff type="treble">
+        <music-note beat="0" duration="1" stem="up">
+            <music-acci pitch="C#5"></music-acci>
+            <music-head pitch="C#5"></music-head>
+            <music-head pitch="E4"></music-head>
+        </music-note>
+        <music-note beat="1" duration="0.875" stem="up">
+            <music-acci pitch="C#5"></music-acci>
+            <music-head pitch="C#5"></music-head>
+            <music-head pitch="E4"></music-head>
+        </music-note>
+        <music-note beat="2" duration="0.75" stem="up">
+            <music-acci pitch="C#5"></music-acci>
+            <music-head pitch="C#5"></music-head>
+            <music-head pitch="E4"></music-head>
+        </music-note>
+        <music-note beat="3" duration="0.5" stem="up">
+            <music-acci pitch="C#5"></music-acci>
+            <music-head pitch="C#5"></music-head>
+            <music-head pitch="E4"></music-head>
+        </music-note>
+        <music-note beat="4" duration="0.375" stem="up">
+            <music-acci pitch="C#5"></music-acci>
+            <music-head pitch="C#5"></music-head>
+            <music-head pitch="E4"></music-head>
+        </music-note>
+        <music-note beat="5" duration="0.25" stem="up">
+            <music-acci pitch="C#5"></music-acci>
+            <music-head pitch="C#5"></music-head>
+            <music-head pitch="E4"></music-head>
+        </music-note>
+        <music-note beat="6" duration="0.125" stem="up">
+            <music-acci pitch="C#5"></music-acci>
+            <music-head pitch="C#5"></music-head>
+            <music-head pitch="E4"></music-head>
+        </music-note>
+    </music-staff>
+</music-bar>

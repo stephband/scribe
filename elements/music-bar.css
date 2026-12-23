@@ -46,7 +46,7 @@ music-bar > music-staff {
     /* Make stave inherit the horizontal grid */
     grid-column: 1 / -1;
     grid-template-columns: subgrid;
-    column-gap: var(--bar-column-gap);
+    column-gap: var(--bar-column-gap, 0.015625em);
     align-content: stretch;
     align-items: stretch;
     justify-content: stretch;
@@ -233,11 +233,11 @@ music-bar music-clef[type="percussion"] + music-time {
 music-bar music-acci {
     grid-column-end: span 1;
     justify-self: end;
-    margin-left:  var(--acci-margin-left);
+    margin-left:  calc(1em * var(--acci-margin-left, 0.0875));
     /* Accidentals must have column gap and head margin on their right negated
        before adding the proper margin, becuase they are aligned to the end of
        the column before their head. */
-    margin-right: calc(-1 * var(--bar-column-gap) + 1em * var(--acci-margin-right));
+    margin-right: calc(-1 * var(--bar-column-gap, 0.015625em) + 1em * var(--acci-margin-right, 0.0833));
 }
 
 /* Specificity (0,2,1) beats music-bar [beat] (0,2,0) so in-bar accidentals sit in the preceding column */
@@ -260,6 +260,46 @@ music-bar .acci-cluster.acci-5 { margin-right: calc(-1 * var(--bar-column-gap) +
 
 
 /* Notes and ledges */
+
+/* Span accidental column (beat - 1) and head column (beat) as a horizontal subgrid */
+music-bar music-note {
+    grid-column-end: span 2;
+    grid-template-columns: subgrid;
+    column-gap: var(--bar-column-gap, 0.015625em);
+}
+
+/* Beat (0,1,2) overrides music-bar [beat] (0,1,1) to start in the accidental column */
+music-bar music-note[beat] {
+    grid-column-start: calc(var(--column-beat-0) + round(var(--beat) * var(--columns-per-beat)) - 1);
+}
+
+/* Note contents default to the head column (subgrid column 2) */
+music-bar music-note > * {
+    grid-column: 2;
+}
+
+/* Accidentals live in subgrid column 1, right-aligned against the head */
+music-bar music-note > music-acci,
+music-bar music-note[stem="up"] > music-acci {
+    grid-column: 1;
+    justify-self: end;
+}
+
+/* Stem-down stem and flag sit at the left edge of the head column (column 2) */
+music-bar music-note::before,
+music-bar music-note::after {
+    grid-column: 2;
+}
+
+/* Stem-up stem and flag shift x=0 to the right edge of the head column */
+music-bar music-note[stem="up"]::before,
+music-bar music-note[stem="up"]::after {
+    grid-column: 2;
+    justify-self: start;
+    position: relative;
+    left: 100%;
+    width: 0;
+}
 
 music-bar .note,
 music-bar .ledge {

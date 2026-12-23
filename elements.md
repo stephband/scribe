@@ -33,7 +33,7 @@
 | `<music-clef>`      | `type`         | Clef type `"treble"`, `"treble-up"`, `"treble-down"`, `"alto"`, `"tenor"`, `"bass"`, `"drum"`, or `"percussion"`. |
 | `<music-key>`       | `key`          | TBD.                                  |
 | `<music-time>`      | `signature`    | Time signature, eg. `"4/4"`, `"12/8"`, `"common"`, `"C"` or `"cut"`. |
-| `<music-accent>`    | `type`         | Articulation type `"accent"`, `"marcato"`, `"staccato"`, or `"tenuto"`. Defaults to `"accent"`. |
+| `<music-accent>`    | `type`         | Articulation type `"accent"`, `"marcato"`, `"staccato"`, `"staccatissimo"`, `"wedge"`, or `"tenuto"`. Defaults to `"accent"`. |
 |                     | `beat`         | Beat of accent inside a `<music-bar>`. Omit when nested inside a note element. |
 |                     | `pitch`        | **Optional** Pitch name placing the accent vertically inside a `<music-stave>`. |
 |                     | `stem`         | **Optional** `"up"` or `"down"`. Where omitted stem direction is set automatically. |

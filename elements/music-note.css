@@ -1,0 +1,215 @@
+
+:root,
+:host {
+    /* Default height of stem. Overridden note-by-note where notes are beamed */
+    --stem-height: 1;
+    /* According to spec, a stems registration x=0 should be the centre of
+       the stem. And its advance width may not correspond to its thickness
+       at all, so we cannot use it's right-hand edge as any kind of
+       registration. All we have to go on is x=0 , so we must know (or more
+       frustratingly, guess at) its thickness to draw it in the correct
+       position... and this changes from font to font. This is the thickness
+       for Jazz font (by eye). */
+    --stem-width: 0.033;
+    /* Alignment of root of stem relative to baseline - y position of point
+       where stem joins note head */
+    --stem-align-up: 0.03;
+    --stem-align-down: -0.04;
+}
+
+
+music-note {
+    display: inline-grid;
+    line-height: 0.25em;
+    white-space: nowrap;
+    grid-auto-columns: min-content;
+    column-gap: 0;
+    grid-auto-rows: 0.25em;
+    grid-auto-flow: column;
+    height: 0.25em;
+}
+
+/* Stack child elements (heads, accidentals, brackets) in column 1 */
+music-note > * {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+/* Stem-down (default) notes left-align heads against the stem */
+music-note > * {
+    justify-self: start;
+}
+
+/* Stem-up notes right-align heads against the stem */
+music-note[stem="up"] > * {
+    justify-self: end;
+}
+
+/* Ghost-note brackets sit either side of the head */
+music-note > .pre {
+    justify-self: start;
+    transform: translate(-0.1em, -0.02em) rotate(6deg);
+}
+
+music-note > .post {
+    justify-self: end;
+    transform: translate(0.1em, 0.02em) rotate(6deg);
+}
+
+/* Center X-noteheads within column 1 */
+music-note > music-head[glyph="headX"] {
+    width: 100%;
+    text-align: center;
+}
+
+/* Cluster-note offset for stem-up notes */
+music-note.cluster-note[stem="up"] > music-head {
+    grid-column: 2;
+    margin-left: calc(-0.6em * var(--stem-width));
+}
+
+
+/*
+Stems (music-note::before)
+*/
+
+music-note::before {
+    /* Stem down (default), anchored to left edge of head column */
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    align-self: stretch;
+    transform-origin: 0 50%;
+    transform:
+        /* Flip stem upside down */
+        rotate(180deg)
+        /* Shift away from left edge by half a stem thickness */
+        translate(calc(-0.5em * var(--stem-width)), calc(1em * var(--stem-align-down)))
+        /* Scale vertically to requested stem height */
+        scale(1, calc(var(--stem-height) + var(--stem-align-down)));
+    pointer-events: none;
+}
+
+/* Stem up, x=0 anchored to left edge of column 2 (right edge of head column) */
+music-note[stem="up"]::before {
+    grid-column: 2;
+    justify-self: start;
+    width: 0;
+    transform:
+        /* Align stem's right edge flush with notehead, shifted by stem-align-up */
+        translate(calc(-0.5em * var(--stem-width)), calc(-1em * var(--stem-align-up)))
+        /* Scale vertically to requested stem height */
+        scale(1, calc(var(--stem-height) - var(--stem-align-up)));
+}
+
+/* Show SMuFL stem glyph for durations < 4 */
+music-note[duration^="0"]::before,
+music-note[duration^="1"]::before,
+music-note[duration^="2"]::before,
+music-note[duration^="3"]::before {
+    content: '\E210';
+}
+
+/* Triplet semibreve (8/3) uses whole notehead and has no stem */
+music-note[duration^="2.66"]::before,
+music-note[duration^="2.67"]::before {
+    content: none;
+}
+
+/* Slight left offset for stem-down X-noteheads */
+music-note:not([stem="up"]) > music-head[glyph="headX"] {
+    margin-left: 0.02em;
+}
+
+music-note:not([stem="up"]):has(> music-head[glyph="headX"])::before {
+    margin-left: -0.02em;
+}
+
+
+/*
+Accents
+*/
+
+music-note > music-accent {
+    justify-self: center;
+    align-self: center;
+    grid-column: 1;
+    grid-row: 1;
+}
+
+music-note.top-note[stem="down"] > music-accent  { margin-bottom: 0.5em; }
+music-note.bottom-note[stem="up"] > music-accent { margin-top: 0.5em; }
+
+
+/*
+Flags (music-note::after)
+*/
+
+music-note::after {
+    /* Flag down (default) spans columns 1-2 so column 1 stays head-width */
+    grid-column: 1 / span 2;
+    grid-row: 1;
+    justify-self: start;
+    align-self: stretch;
+    margin-left: 0;
+    transform: translate(0, calc(var(--stem-height) * 1em));
+    pointer-events: none;
+}
+
+/* Flag up, placed in column 2 beside the stem */
+music-note[stem="up"]::after {
+    grid-column: 2;
+    /* Overlap stem by one stem thickness for 16th+ flags that carry stem stubs */
+    margin-left: calc(-1em * var(--stem-width));
+    transform: translate(0, calc(var(--stem-height) * -1em));
+}
+
+/* 8th note flags (0.875, 0.75, 0.5, and tuplets in (0.25, 0.5]) */
+music-note[duration="0.875"]::after,
+music-note[duration^="0.7"]::after,
+music-note[duration="0.5"]::after,
+music-note[duration^="0.4"]::after,
+music-note[duration^="0.3"]::after,
+music-note[duration^="0.28"]::after                    { content: '\E241'; }
+
+music-note[stem="up"][duration="0.875"]::after,
+music-note[stem="up"][duration^="0.7"]::after,
+music-note[stem="up"][duration="0.5"]::after,
+music-note[stem="up"][duration^="0.4"]::after,
+music-note[stem="up"][duration^="0.3"]::after,
+music-note[stem="up"][duration^="0.28"]::after         { content: '\E240'; }
+
+/* 16th note flags (0.375, 0.25, and tuplets in (0.125, 0.25]) */
+music-note[duration^="0.37"]::after,
+music-note[duration="0.25"]::after,
+music-note[duration="0.2"]::after,
+music-note[duration^="0.16"]::after,
+music-note[duration^="0.14"]::after                    { content: '\E243'; }
+
+music-note[stem="up"][duration^="0.37"]::after,
+music-note[stem="up"][duration="0.25"]::after,
+music-note[stem="up"][duration="0.2"]::after,
+music-note[stem="up"][duration^="0.16"]::after,
+music-note[stem="up"][duration^="0.14"]::after         { content: '\E242'; }
+
+/* 32nd note flags (0.1875, 0.125, and tuplets <= 0.125) */
+music-note[duration^="0.18"]::after,
+music-note[duration="0.125"]::after,
+music-note[duration^="0.11"]::after,
+music-note[duration="0.1"]::after,
+music-note[duration^="0.08"]::after                    { content: '\E245'; }
+
+music-note[stem="up"][duration^="0.18"]::after,
+music-note[stem="up"][duration="0.125"]::after,
+music-note[stem="up"][duration^="0.11"]::after,
+music-note[stem="up"][duration="0.1"]::after,
+music-note[stem="up"][duration^="0.08"]::after         { content: '\E244'; }
+
+/* Beamed notes get no flag */
+music-note[beam]::after { content: none !important; }
+
+/* Hide dots on stem-down cluster notes so they don't push the head off the stem */
+music-note.cluster-note:not([stem="up"]) > music-head::after {
+    display: none !important;
+    content: none !important;
+}
