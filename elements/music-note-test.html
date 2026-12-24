@@ -1,0 +1,198 @@
+<style>
+    @import '../fonts/jazz.css';
+    @import '../attributes/beat.css';
+    @import '../attributes/divisor.css';
+    @import '../attributes/duration.css';
+    @import '../attributes/pitch.css';
+    @import './music-bar.css';
+    @import './music-clef.css';
+    @import './music-staff.css';
+    @import './music-acci.css';
+    @import './music-accent.css';
+    @import './music-head.css';
+    @import './music-note.css';
+    @import './music-rest.css';
+    @import './music-time.css';
+    @import './music-barrepeat.css';
+
+    .row { display: flex; align-items: center; gap: 1.5em; height: 4em; }
+
+    .orange-bg { background-color: #de97154f; }
+</style>
+
+<!-- Test 1: border-style: solid + border-image-slice: 1 (all 4 sides outset) -->
+<div style="
+    margin: 4em;
+    width: 1em;
+    height: 1em;
+    background-color: green;
+    border-style: solid;
+    border-width: 1em;
+    border-image: linear-gradient(blue, red) 1;
+    border-image-outset: 1em;
+"></div>
+
+<!-- Test 2: border-width: 0 (zero layout space) + border-image-width + border-image-outset -->
+<div style="
+    margin: 4em;
+    width: 1em;
+    height: 1em;
+    background-color: green;
+    border-style: solid;
+    border-width: 0;
+    border-image-source: repeating-linear-gradient(to bottom, transparent 0, transparent 0.35em, black 0.35em, black 0.5em, transparent 0.5em, transparent 1em);
+    border-image-slice: 0 fill;
+    border-image-width: 0 0.5em;
+    border-image-outset: 0 0.5em;
+"></div>
+
+<!-- Test 3: border-image-slice: 0 50% fill with border-width: 0 (explicit side slices) -->
+<div style="
+    margin: 4em;
+    width: 1em;
+    height: 1em;
+    background-color: green;
+    border-style: solid;
+    border-width: 0;
+    border-image-source: repeating-linear-gradient(to bottom, transparent 0, transparent 0.35em, black 0.35em, black 0.5em, transparent 0.5em, transparent 1em);
+    border-image-slice: 0 50% fill;
+    border-image-width: 0 0.5em;
+    border-image-outset: 0 0.5em;
+"></div>
+
+<!-- Test 4: Automatic multi-line ledger stacks via border-image-outset (vertical + horizontal) -->
+<style>
+    /* Test-only pitch indices matching music-staff.css (treble: stave-top F5=45, stave-bottom E4=37) */
+    .ledge-head[pitch="A6"] { --pitch: 54; }
+    .ledge-head[pitch="G6"] { --pitch: 53; }
+    .ledge-head[pitch="D6"] { --pitch: 50; }
+    .ledge-head[pitch="C6"] { --pitch: 49; }
+    .ledge-head[pitch="A5"] { --pitch: 47; }
+    .ledge-head[pitch="C4"] { --pitch: 35; }
+    .ledge-head[pitch="A3"] { --pitch: 33; }
+    .ledge-head[pitch="G3"] { --pitch: 32; }
+    .ledge-head[pitch="D3"] { --pitch: 29; }
+    .ledge-head[pitch="C3"] { --pitch: 28; }
+
+    .ledge-head {
+        /* Keep music-head at its full 2-row (0.25em) hit zone */
+        --ledge-thickness: 0.03125em;
+        --upper-rows: max(0, var(--pitch) - var(--stave-max) + 9);
+        --lower-rows: max(0, var(--stave-max) - 17 - var(--pitch));
+        /* Offset by 2 rows (1 stave gap + half of 2-row box) to anchor gradient at G5 / D4 */
+        --ledge-top:    calc(max(0, var(--lower-rows) - 2) * 0.125em);
+        --ledge-bottom: calc(max(0, var(--upper-rows) - 2) * 0.125em);
+        /* Trim outer 0.5 row so space notes avoid the next ledger line; guard r <= 1 and /0 */
+        --upper-slice: calc(100% * clamp(0, var(--upper-rows) - 1, 1) * (var(--upper-rows) - 0.5) / max(1, var(--upper-rows)));
+        --lower-slice: calc(100% * clamp(0, var(--lower-rows) - 1, 1) * (var(--lower-rows) - 0.5) / max(1, var(--lower-rows)));
+
+        border-style: solid;
+        border-width: 0;
+        border-image-outset: var(--ledge-top) 0.125em var(--ledge-bottom) 0.125em;
+    }
+
+    /* Upper ledgers repeat upwards from G5 using only slice 7 (left/right = 0) */
+    .ledge-head[pitch$="5"],
+    .ledge-head[pitch$="6"] {
+        border-image-slice: 0 0 var(--upper-slice) 0;
+        border-image-width: 0 0 var(--upper-slice) 0;
+        border-image-source: repeating-linear-gradient(
+            to top,
+            transparent 0,
+            transparent calc(0.125em - 0.5 * var(--ledge-thickness)),
+            var(--stave-color, black) calc(0.125em - 0.5 * var(--ledge-thickness)),
+            var(--stave-color, black) calc(0.125em + 0.5 * var(--ledge-thickness)),
+            transparent calc(0.125em + 0.5 * var(--ledge-thickness)),
+            transparent 0.25em
+        );
+    }
+
+    /* Lower ledgers repeat downwards from D4 using only slice 2 (left/right = 0) */
+    .ledge-head[pitch$="3"],
+    .ledge-head[pitch$="4"] {
+        border-image-slice: var(--lower-slice) 0 0 0;
+        border-image-width: var(--lower-slice) 0 0 0;
+        border-image-source: repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent calc(0.125em - 0.5 * var(--ledge-thickness)),
+            var(--stave-color, black) calc(0.125em - 0.5 * var(--ledge-thickness)),
+            var(--stave-color, black) calc(0.125em + 0.5 * var(--ledge-thickness)),
+            transparent calc(0.125em + 0.5 * var(--ledge-thickness)),
+            transparent 0.25em
+        );
+    }
+
+    /* Keep hit-testing on music-head (0.25em) instead of the 2em SMuFL glyph box */
+    .ledge-head::before { position: relative; z-index: 1; pointer-events: none; }
+    .ledge-head::after  { z-index: 1; }
+</style>
+
+<div class="row jazz-font" style="padding: 2em;">
+    <music-staff class="orange-bg" type="treble">
+        <music-note duration="1">
+            <music-head class="ledge-head" pitch="A5" style="color: red;"></music-head>
+            <music-head class="ledge-head" pitch="C6"></music-head>
+        </music-note>
+    </music-staff>
+    <music-staff class="orange-bg" type="treble">
+        <music-note duration="1" stem="up">
+            <music-head class="ledge-head" pitch="C4" style="color: red;"></music-head>
+            <music-head class="ledge-head" pitch="A3"></music-head>
+        </music-note>
+    </music-staff>
+    <music-staff class="orange-bg" type="treble">
+        <music-note duration="1">
+            <music-head class="ledge-head" pitch="C6"></music-head>
+        </music-note>
+    </music-staff>
+    <music-staff class="orange-bg" type="treble">
+        <music-note duration="1" stem="up">
+            <music-head class="ledge-head" pitch="A3"></music-head>
+        </music-note>
+    </music-staff>
+    <music-staff class="orange-bg" type="treble">
+        <music-note duration="1">
+            <music-head class="ledge-head" pitch="D6"></music-head>
+        </music-note>
+    </music-staff>
+    <music-staff class="orange-bg" type="treble">
+        <music-note duration="1" stem="up">
+            <music-head class="ledge-head" pitch="G3"></music-head>
+        </music-note>
+    </music-staff>
+    <music-staff class="orange-bg" type="treble">
+        <music-note duration="1">
+            <music-head class="ledge-head" pitch="G6"></music-head>
+        </music-note>
+    </music-staff>
+    <music-staff class="orange-bg" type="treble">
+        <music-note duration="1" stem="up">
+            <music-head class="ledge-head" pitch="D3"></music-head>
+        </music-note>
+    </music-staff>
+    <music-staff class="orange-bg" type="treble">
+        <music-note duration="1">
+            <music-head class="ledge-head" pitch="A6"></music-head>
+        </music-note>
+    </music-staff>
+    <music-staff class="orange-bg" type="treble">
+        <music-note duration="1" stem="up">
+            <music-head class="ledge-head" pitch="C3"></music-head>
+        </music-note>
+    </music-staff>
+
+    <music-staff class="orange-bg" type="treble">
+        <music-note duration="1" stem="up">
+            <music-head class="ledge-head" pitch="A6"></music-head>
+            <music-head class="ledge-head" pitch="C3"></music-head>
+        </music-note>
+    </music-staff>
+
+    <music-staff class="orange-bg" type="treble">
+        <music-note duration="1">
+            <music-head class="ledge-head" pitch="A6"></music-head>
+            <music-head class="ledge-head" pitch="C3"></music-head>
+        </music-note>
+    </music-staff>
+</div>

@@ -1,6 +1,7 @@
 
 music-staff[type="grand"] {
     --stave-max: 54; /* A6 */
+    --ledge-bottom-pitch: 25; /* G2: bottom line of bass stave */
     padding-top: 0.0625em;
     padding-bottom: 0.0625em;
     /* Total 6em height */

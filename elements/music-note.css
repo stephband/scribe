@@ -134,7 +134,7 @@ music-note > music-accent {
     justify-self: center;
     align-self: center;
     grid-column: 1;
-    grid-row: 1;
+    /* Rely on music-note > * (0,0,1) for row 1 so music-staff music-accent (0,0,2) wins */
 }
 
 music-note.top-note[stem="down"] > music-accent  { margin-bottom: 0.5em; }

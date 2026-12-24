@@ -33,6 +33,10 @@ music-head[glyph="headDiamond"] {
 
 /* Default: filled notehead (head1) for durations < 2 */
 music-head::before {
+    /* Paint heads above sibling ledger lines; keep hit-testing on music-head */
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
     content: '\E0A4';
 }
 
@@ -72,6 +76,7 @@ music-head::after {
     position: absolute;
     left: 100%;
     top: 0;
+    z-index: 1;
     transform: translate(0, 0.04em);
 }
 

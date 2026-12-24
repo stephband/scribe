@@ -92,81 +92,81 @@ music-staff {
     );
 }
 
-music-staff [pitch^="G"][pitch$="9"] { grid-row: G9; }
-music-staff [pitch^="F"][pitch$="9"] { grid-row: F9; }
-music-staff [pitch^="E"][pitch$="9"] { grid-row: E9; }
-music-staff [pitch^="D"][pitch$="9"] { grid-row: D9; }
-music-staff [pitch^="C"][pitch$="9"] { grid-row: C9; }
-music-staff [pitch^="B"][pitch$="8"] { grid-row: B8; }
-music-staff [pitch^="A"][pitch$="8"] { grid-row: A8; }
-music-staff [pitch^="G"][pitch$="8"] { grid-row: G8; }
-music-staff [pitch^="F"][pitch$="8"] { grid-row: F8; }
-music-staff [pitch^="E"][pitch$="8"] { grid-row: E8; }
-music-staff [pitch^="D"][pitch$="8"] { grid-row: D8; }
-music-staff [pitch^="C"][pitch$="8"] { grid-row: C8; }
-music-staff [pitch^="B"][pitch$="7"] { grid-row: B7; }
-music-staff [pitch^="A"][pitch$="7"] { grid-row: A7; }
-music-staff [pitch^="G"][pitch$="7"] { grid-row: G7; }
-music-staff [pitch^="F"][pitch$="7"] { grid-row: F7; }
-music-staff [pitch^="E"][pitch$="7"] { grid-row: E7; }
-music-staff [pitch^="D"][pitch$="7"] { grid-row: D7; }
-music-staff [pitch^="C"][pitch$="7"] { grid-row: C7; }
-music-staff [pitch^="B"][pitch$="6"] { grid-row: B6; }
-music-staff [pitch^="A"][pitch$="6"] { grid-row: A6; }
-music-staff [pitch^="G"][pitch$="6"] { grid-row: G6; }
-music-staff [pitch^="F"][pitch$="6"] { grid-row: F6; }
-music-staff [pitch^="E"][pitch$="6"] { grid-row: E6; }
-music-staff [pitch^="D"][pitch$="6"] { grid-row: D6; }
-music-staff [pitch^="C"][pitch$="6"] { grid-row: C6; }
-music-staff [pitch^="B"][pitch$="5"] { grid-row: B5; }
-music-staff [pitch^="A"][pitch$="5"] { grid-row: A5; }
-music-staff [pitch^="G"][pitch$="5"] { grid-row: G5; }
-music-staff [pitch^="F"][pitch$="5"] { grid-row: F5; }
-music-staff [pitch^="E"][pitch$="5"] { grid-row: E5; }
-music-staff [pitch^="D"][pitch$="5"] { grid-row: D5; }
-music-staff [pitch^="C"][pitch$="5"] { grid-row: C5; }
-music-staff [pitch^="B"][pitch$="4"] { grid-row: B4; }
-music-staff [pitch^="A"][pitch$="4"] { grid-row: A4; }
-music-staff [pitch^="G"][pitch$="4"] { grid-row: G4; }
-music-staff [pitch^="F"][pitch$="4"] { grid-row: F4; }
-music-staff [pitch^="E"][pitch$="4"] { grid-row: E4; }
-music-staff [pitch^="D"][pitch$="4"] { grid-row: D4; }
-music-staff [pitch^="C"][pitch$="4"] { grid-row: C4; }
-music-staff [pitch^="B"][pitch$="3"] { grid-row: B3; }
-music-staff [pitch^="A"][pitch$="3"] { grid-row: A3; }
-music-staff [pitch^="G"][pitch$="3"] { grid-row: G3; }
-music-staff [pitch^="F"][pitch$="3"] { grid-row: F3; }
-music-staff [pitch^="E"][pitch$="3"] { grid-row: E3; }
-music-staff [pitch^="D"][pitch$="3"] { grid-row: D3; }
-music-staff [pitch^="C"][pitch$="3"] { grid-row: C3; }
-music-staff [pitch^="B"][pitch$="2"] { grid-row: B2; }
-music-staff [pitch^="A"][pitch$="2"] { grid-row: A2; }
-music-staff [pitch^="G"][pitch$="2"] { grid-row: G2; }
-music-staff [pitch^="F"][pitch$="2"] { grid-row: F2; }
-music-staff [pitch^="E"][pitch$="2"] { grid-row: E2; }
-music-staff [pitch^="D"][pitch$="2"] { grid-row: D2; }
-music-staff [pitch^="C"][pitch$="2"] { grid-row: C2; }
-music-staff [pitch^="B"][pitch$="1"] { grid-row: B1; }
-music-staff [pitch^="A"][pitch$="1"] { grid-row: A1; }
-music-staff [pitch^="G"][pitch$="1"] { grid-row: G1; }
-music-staff [pitch^="F"][pitch$="1"] { grid-row: F1; }
-music-staff [pitch^="E"][pitch$="1"] { grid-row: E1; }
-music-staff [pitch^="D"][pitch$="1"] { grid-row: D1; }
-music-staff [pitch^="C"][pitch$="1"] { grid-row: C1; }
-music-staff [pitch^="B"][pitch$="0"] { grid-row: B0; }
-music-staff [pitch^="A"][pitch$="0"] { grid-row: A0; }
-music-staff [pitch^="G"][pitch$="0"] { grid-row: G0; }
-music-staff [pitch^="F"][pitch$="0"] { grid-row: F0; }
-music-staff [pitch^="E"][pitch$="0"] { grid-row: E0; }
-music-staff [pitch^="D"][pitch$="0"] { grid-row: D0; }
-music-staff [pitch^="C"][pitch$="0"] { grid-row: C0; }
-music-staff [pitch^="B"][pitch$="-1"] { grid-row: B-1; }
-music-staff [pitch^="A"][pitch$="-1"] { grid-row: A-1; }
-music-staff [pitch^="G"][pitch$="-1"] { grid-row: G-1; }
-music-staff [pitch^="F"][pitch$="-1"] { grid-row: F-1; }
-music-staff [pitch^="E"][pitch$="-1"] { grid-row: E-1; }
-music-staff [pitch^="D"][pitch$="-1"] { grid-row: D-1; }
-music-staff [pitch^="C"][pitch$="-1"] { grid-row: C-1; }
+music-staff [pitch^="G"][pitch$="9"]  { grid-row: G9;  --pitch: 74; }
+music-staff [pitch^="F"][pitch$="9"]  { grid-row: F9;  --pitch: 73; }
+music-staff [pitch^="E"][pitch$="9"]  { grid-row: E9;  --pitch: 72; }
+music-staff [pitch^="D"][pitch$="9"]  { grid-row: D9;  --pitch: 71; }
+music-staff [pitch^="C"][pitch$="9"]  { grid-row: C9;  --pitch: 70; }
+music-staff [pitch^="B"][pitch$="8"]  { grid-row: B8;  --pitch: 69; }
+music-staff [pitch^="A"][pitch$="8"]  { grid-row: A8;  --pitch: 68; }
+music-staff [pitch^="G"][pitch$="8"]  { grid-row: G8;  --pitch: 67; }
+music-staff [pitch^="F"][pitch$="8"]  { grid-row: F8;  --pitch: 66; }
+music-staff [pitch^="E"][pitch$="8"]  { grid-row: E8;  --pitch: 65; }
+music-staff [pitch^="D"][pitch$="8"]  { grid-row: D8;  --pitch: 64; }
+music-staff [pitch^="C"][pitch$="8"]  { grid-row: C8;  --pitch: 63; }
+music-staff [pitch^="B"][pitch$="7"]  { grid-row: B7;  --pitch: 62; }
+music-staff [pitch^="A"][pitch$="7"]  { grid-row: A7;  --pitch: 61; }
+music-staff [pitch^="G"][pitch$="7"]  { grid-row: G7;  --pitch: 60; }
+music-staff [pitch^="F"][pitch$="7"]  { grid-row: F7;  --pitch: 59; }
+music-staff [pitch^="E"][pitch$="7"]  { grid-row: E7;  --pitch: 58; }
+music-staff [pitch^="D"][pitch$="7"]  { grid-row: D7;  --pitch: 57; }
+music-staff [pitch^="C"][pitch$="7"]  { grid-row: C7;  --pitch: 56; }
+music-staff [pitch^="B"][pitch$="6"]  { grid-row: B6;  --pitch: 55; }
+music-staff [pitch^="A"][pitch$="6"]  { grid-row: A6;  --pitch: 54; }
+music-staff [pitch^="G"][pitch$="6"]  { grid-row: G6;  --pitch: 53; }
+music-staff [pitch^="F"][pitch$="6"]  { grid-row: F6;  --pitch: 52; }
+music-staff [pitch^="E"][pitch$="6"]  { grid-row: E6;  --pitch: 51; }
+music-staff [pitch^="D"][pitch$="6"]  { grid-row: D6;  --pitch: 50; }
+music-staff [pitch^="C"][pitch$="6"]  { grid-row: C6;  --pitch: 49; }
+music-staff [pitch^="B"][pitch$="5"]  { grid-row: B5;  --pitch: 48; }
+music-staff [pitch^="A"][pitch$="5"]  { grid-row: A5;  --pitch: 47; }
+music-staff [pitch^="G"][pitch$="5"]  { grid-row: G5;  --pitch: 46; }
+music-staff [pitch^="F"][pitch$="5"]  { grid-row: F5;  --pitch: 45; }
+music-staff [pitch^="E"][pitch$="5"]  { grid-row: E5;  --pitch: 44; }
+music-staff [pitch^="D"][pitch$="5"]  { grid-row: D5;  --pitch: 43; }
+music-staff [pitch^="C"][pitch$="5"]  { grid-row: C5;  --pitch: 42; }
+music-staff [pitch^="B"][pitch$="4"]  { grid-row: B4;  --pitch: 41; }
+music-staff [pitch^="A"][pitch$="4"]  { grid-row: A4;  --pitch: 40; }
+music-staff [pitch^="G"][pitch$="4"]  { grid-row: G4;  --pitch: 39; }
+music-staff [pitch^="F"][pitch$="4"]  { grid-row: F4;  --pitch: 38; }
+music-staff [pitch^="E"][pitch$="4"]  { grid-row: E4;  --pitch: 37; }
+music-staff [pitch^="D"][pitch$="4"]  { grid-row: D4;  --pitch: 36; }
+music-staff [pitch^="C"][pitch$="4"]  { grid-row: C4;  --pitch: 35; }
+music-staff [pitch^="B"][pitch$="3"]  { grid-row: B3;  --pitch: 34; }
+music-staff [pitch^="A"][pitch$="3"]  { grid-row: A3;  --pitch: 33; }
+music-staff [pitch^="G"][pitch$="3"]  { grid-row: G3;  --pitch: 32; }
+music-staff [pitch^="F"][pitch$="3"]  { grid-row: F3;  --pitch: 31; }
+music-staff [pitch^="E"][pitch$="3"]  { grid-row: E3;  --pitch: 30; }
+music-staff [pitch^="D"][pitch$="3"]  { grid-row: D3;  --pitch: 29; }
+music-staff [pitch^="C"][pitch$="3"]  { grid-row: C3;  --pitch: 28; }
+music-staff [pitch^="B"][pitch$="2"]  { grid-row: B2;  --pitch: 27; }
+music-staff [pitch^="A"][pitch$="2"]  { grid-row: A2;  --pitch: 26; }
+music-staff [pitch^="G"][pitch$="2"]  { grid-row: G2;  --pitch: 25; }
+music-staff [pitch^="F"][pitch$="2"]  { grid-row: F2;  --pitch: 24; }
+music-staff [pitch^="E"][pitch$="2"]  { grid-row: E2;  --pitch: 23; }
+music-staff [pitch^="D"][pitch$="2"]  { grid-row: D2;  --pitch: 22; }
+music-staff [pitch^="C"][pitch$="2"]  { grid-row: C2;  --pitch: 21; }
+music-staff [pitch^="B"][pitch$="1"]  { grid-row: B1;  --pitch: 20; }
+music-staff [pitch^="A"][pitch$="1"]  { grid-row: A1;  --pitch: 19; }
+music-staff [pitch^="G"][pitch$="1"]  { grid-row: G1;  --pitch: 18; }
+music-staff [pitch^="F"][pitch$="1"]  { grid-row: F1;  --pitch: 17; }
+music-staff [pitch^="E"][pitch$="1"]  { grid-row: E1;  --pitch: 16; }
+music-staff [pitch^="D"][pitch$="1"]  { grid-row: D1;  --pitch: 15; }
+music-staff [pitch^="C"][pitch$="1"]  { grid-row: C1;  --pitch: 14; }
+music-staff [pitch^="B"][pitch$="0"]  { grid-row: B0;  --pitch: 13; }
+music-staff [pitch^="A"][pitch$="0"]  { grid-row: A0;  --pitch: 12; }
+music-staff [pitch^="G"][pitch$="0"]  { grid-row: G0;  --pitch: 11; }
+music-staff [pitch^="F"][pitch$="0"]  { grid-row: F0;  --pitch: 10; }
+music-staff [pitch^="E"][pitch$="0"]  { grid-row: E0;  --pitch: 9;  }
+music-staff [pitch^="D"][pitch$="0"]  { grid-row: D0;  --pitch: 8;  }
+music-staff [pitch^="C"][pitch$="0"]  { grid-row: C0;  --pitch: 7;  }
+music-staff [pitch^="B"][pitch$="-1"] { grid-row: B-1; --pitch: 6;  }
+music-staff [pitch^="A"][pitch$="-1"] { grid-row: A-1; --pitch: 5;  }
+music-staff [pitch^="G"][pitch$="-1"] { grid-row: G-1; --pitch: 4;  }
+music-staff [pitch^="F"][pitch$="-1"] { grid-row: F-1; --pitch: 3;  }
+music-staff [pitch^="E"][pitch$="-1"] { grid-row: E-1; --pitch: 2;  }
+music-staff [pitch^="D"][pitch$="-1"] { grid-row: D-1; --pitch: 1;  }
+music-staff [pitch^="C"][pitch$="-1"] { grid-row: C-1; --pitch: 0;  }
 
 music-staff [pitch="N127"] { grid-row: N127; }
 music-staff [pitch="N126"] { grid-row: N126; }
@@ -594,6 +594,45 @@ music-staff > music-note[stem="up"]::after {
     transform: translate(0, calc((var(--stem-height) + (var(--stem-start, 0) - var(--stem-end, 0)) * 0.125) * -1em));
 }
 
+/* Ledger lines on pitched staves (drum/percussion/chord excluded) */
+music-staff:is(
+    [type="treble"],
+    [type="treble+8ve"],
+    [type="treble-8ve"],
+    [type="bass"],
+    [type="alto"],
+    [type="tenor"],
+    [type="grand"]
+) music-head {
+    /* Distance in rows outside top line (max - 9) and bottom line (overridden on grand) */
+    --upper-rows: max(0, var(--pitch) - var(--stave-max) + 9);
+    --lower-rows: max(0, var(--ledge-bottom-pitch, calc(var(--stave-max) - 17)) - var(--pitch));
+    /* Offset by 2 rows (1 stave gap + half of 2-row box) to anchor gradient at outer space */
+    --ledge-top:    calc(max(0, var(--lower-rows) - 2) * 0.125em);
+    --ledge-bottom: calc(max(0, var(--upper-rows) - 2) * 0.125em);
+    /* Trim outer 0.5 row so space notes stop short of the next ledger; guard r <= 1 and /0 */
+    --upper-slice: calc(100% * clamp(0, var(--upper-rows) - 1, 1) * (var(--upper-rows) - 0.5) / max(1, var(--upper-rows)));
+    --lower-slice: calc(100% * clamp(0, var(--lower-rows) - 1, 1) * (var(--lower-rows) - 0.5) / max(1, var(--lower-rows)));
+    /* 0deg (to top) for upper ledgers, 180deg (to bottom) for lower ledgers */
+    --ledge-angle: calc(clamp(0, var(--lower-rows), 1) * 180deg);
+
+    border-style: solid;
+    border-width: 0;
+    border-image-outset: var(--ledge-top) 0.125em var(--ledge-bottom) 0.125em;
+    /* Keep left/right slices at 0 so only the active outer strip paints */
+    border-image-slice: var(--lower-slice) 0 var(--upper-slice) 0;
+    border-image-width: var(--lower-slice) 0 var(--upper-slice) 0;
+    border-image-source: repeating-linear-gradient(
+        var(--ledge-angle),
+        transparent 0,
+        transparent calc(0.125em - 0.5 * var(--line-thickness)),
+        var(--stave-color, black) calc(0.125em - 0.5 * var(--line-thickness)),
+        var(--stave-color, black) calc(0.125em + 0.5 * var(--line-thickness)),
+        transparent calc(0.125em + 0.5 * var(--line-thickness)),
+        transparent 0.25em
+    );
+}
+
 music-staff > .note {
     align-self: center;
 }
@@ -605,14 +644,15 @@ music-staff > music-accent {
 }
 
 /* Default (tenuto, staccato, staccatissimo, wedge) anchors on the outer notehead row */
-music-staff > music-note > music-accent {
+music-staff music-accent {
     grid-row: var(--stem-row-start, 1);
     justify-self: center;
     align-self: center;
     translate: 0 -0.3125em;
 }
 
-music-staff > music-note[stem="up"] > music-accent {
+music-staff music-accent[stem="up"],
+music-staff [stem="up"] > music-accent {
     grid-row: var(--stem-row-end, 1);
     /* Specificity (0,1,3) overrides music-note[stem="up"] > * (0,1,1) justify-self: end */
     justify-self: center;
@@ -620,9 +660,9 @@ music-staff > music-note[stem="up"] > music-accent {
 }
 
 /* Accent (and omitted type) and marcato sit outside stave-top (row 10) or the highest head */
-music-staff > music-note > music-accent:not([type]),
-music-staff > music-note > music-accent[type="accent"],
-music-staff > music-note > music-accent[type="marcato"] {
+music-staff music-accent:not([type]),
+music-staff music-accent[type="accent"],
+music-staff music-accent[type="marcato"] {
     /* Clamp to row 1..10 so high notes never hit invalid row 0 or negative rows */
     grid-row: max(1, min(10, 1 + var(--stave-max) - var(--stem-start)));
     /* Add an extra row of clearance only when the head sits above stave-top */
@@ -630,15 +670,15 @@ music-staff > music-note > music-accent[type="marcato"] {
 }
 
 /* Stem-up accent mirrors outside stave-bottom (row 19) or the lowest head */
-music-staff > music-note[stem="up"] > music-accent:not([type]),
-music-staff > music-note[stem="up"] > music-accent[type="accent"] {
+music-staff [stem="up"] > music-accent:not([type]),
+music-staff [stem="up"] > music-accent[type="accent"] {
     grid-row: max(19, 1 + var(--stave-max) - var(--stem-end));
     /* Add an extra row of clearance only when the head sits below stave-bottom */
     translate: 0 calc(0.1875em + clamp(0, var(--stave-max) - 18 - var(--stem-end), 1) * 0.125em);
 }
 
 /* Stem-up marcato stays above: lifts past stem tip or stave-top (row 10) */
-music-staff > music-note[stem="up"] > music-accent[type="marcato"] {
+music-staff [stem="up"] > music-accent[type="marcato"] {
     grid-row: var(--stem-row-start, 1);
     translate: 0 calc(min(var(--stem-height) * -1em, (var(--stem-start) - var(--stave-max) + 9) * 0.125em) - 0.1875em);
 }
